@@ -1,0 +1,434 @@
+<!doctype html>
+<!-- DIRECTION
+  Look: Warm Swiss-editorial physics poster on bone parchment (#f6f1e7), deep charcoal ink (#161412),
+        electric vermilion (#e84c22), and precision amber (#d97706). Zero dark-blue!
+  Type: Space Grotesk 800 headlines, Playfair Display italic emphasis, JetBrains Mono tabular readouts.
+  Motion: Crisp expo.out slams, tactile hard-shadow editorial cards, cover-left transitions.
+  Duration: 32.86s (9:16 vertical 1080x1920, 30fps).
+-->
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="32.86" data-safe-zone="shorts"
+      data-words="assets/words.json" data-bpm="120.036" data-beat-offset="0.484" data-bar-offset="1.983">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --card: #fffdf9;
+    --ink: #161412;
+    --muted: #6b645b;
+    --vermilion: #e84c22;
+    --amber: #d97706;
+    --gold: #f59e0b;
+    --display: "Space Grotesk", Inter, sans-serif;
+    --serif: "Playfair Display", Georgia, serif;
+    --mono: "JetBrains Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--display);
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--bg);
+    background-image:
+      linear-gradient(to right, rgba(22, 20, 18, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22, 20, 18, 0.055) 1px, transparent 1px);
+    background-size: 54px 54px;
+    z-index: 2;
+  }
+
+  /* Safe-zone upper header: y=235..460 */
+  .upper {
+    position: absolute;
+    left: 64px; right: 64px; top: 235px;
+    height: 235px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    z-index: 6;
+  }
+  .kicker {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--card);
+    background: var(--ink);
+    padding: 8px 22px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .h-main {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 76px;
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .h-main em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 700;
+    color: var(--vermilion);
+  }
+  .vermilion { color: var(--vermilion); }
+  .amber { color: var(--amber); }
+
+  /* Middle subject stage: y=475..1185 */
+  .stage {
+    position: absolute;
+    left: 56px; right: 56px; top: 475px;
+    height: 700px;
+    z-index: 4;
+  }
+
+  /* Tactile Swiss Editorial Card */
+  .swiss-card {
+    background: var(--card);
+    border: 3.5px solid var(--ink);
+    border-radius: 22px;
+    padding: 26px 30px;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .mono-label {
+    font-family: var(--mono);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* Word-by-word captions: y=1225..1440 */
+  #caps {
+    position: absolute;
+    left: 0; right: 0; top: 1225px;
+    height: 210px;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .cap {
+    position: absolute;
+    left: 56px; right: 56px; top: 0;
+    text-align: center;
+    isolation: isolate;
+    font-family: var(--display);
+    font-size: 68px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .cap .w {
+    display: inline-block;
+    padding: 0 0.14em;
+    color: #161412;
+  }
+  .pill {
+    position: absolute;
+    left: 0; top: 0.02em;
+    height: 1.08em;
+    border-radius: 0.2em;
+    z-index: -1;
+    background: #fbbf24;
+    border: 2.5px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+</style>
+</head>
+<body>
+  <audio id="voice" src="assets/narration.mp3" data-start="0"></audio>
+  <audio id="music" src="assets/music.mp3" data-start="0" data-volume="0.32" data-fade-in="0.5" data-fade-out="1.4" data-duck="0.28" loop></audio>
+  <audio src="assets/sfx-pop.wav" data-start="0.15" data-volume="0.45"></audio>
+  <audio src="assets/sfx-warp.wav" data-start="@bend" data-volume="0.50"></audio>
+  <audio src="assets/sfx-tick.wav" data-start="@brakes" data-volume="0.50"></audio>
+  <audio src="assets/sfx-laser.wav" data-start="@millimeter" data-volume="0.48"></audio>
+  <audio src="assets/sfx-chime.wav" data-start="@ankles-0.1" data-volume="0.55"></audio>
+
+  <div id="caps"></div>
+
+  <div data-sequence data-cuts="0 2.537 8.674 15.318 22.338" data-transition="cover-left 0.26">
+
+    <!-- SCENE 1: HOOK (0.00 -> 2.54) -->
+    <section class="scene" id="s1">
+      <div class="upper">
+        <div class="kicker">EVERYDAY RELATIVITY</div>
+        <h1 class="h-main">FEET ARE <em>YOUNGER</em></h1>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 968 680" width="968" height="680" style="overflow:visible">
+          <!-- Earth datum line -->
+          <line x1="60" y1="610" x2="908" y2="610" stroke="#161412" stroke-width="6" stroke-linecap="round"/>
+          <!-- Tall stylized person silhouette -->
+          <g transform="translate(310, 330)">
+            <g id="s1-person">
+              <circle cx="0" cy="-200" r="54" fill="#161412"/>
+              <rect x="-56" y="-130" width="112" height="220" rx="44" fill="#161412"/>
+              <rect x="-46" y="80" width="38" height="175" rx="18" fill="#161412"/>
+              <rect x="8" y="80" width="38" height="175" rx="18" fill="#161412"/>
+              <!-- Sneakers -->
+              <rect x="-52" y="236" width="66" height="36" rx="14" fill="#e84c22" stroke="#161412" stroke-width="5"/>
+              <rect x="6" y="236" width="66" height="36" rx="14" fill="#e84c22" stroke="#161412" stroke-width="5"/>
+            </g>
+          </g>
+          <!-- Head clock card -->
+          <g transform="translate(650, 145)">
+            <g id="s1-head-clk">
+              <rect x="-175" y="-58" width="350" height="116" rx="18" fill="#fffdf9" stroke="#161412" stroke-width="4"/>
+              <text x="0" y="-14" text-anchor="middle" fill="#6b645b" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">HEAD CLOCK</text>
+              <text x="0" y="34" text-anchor="middle" fill="#161412" font-family="JetBrains Mono, monospace" font-size="38" font-weight="800">FASTER ↑</text>
+            </g>
+          </g>
+          <!-- Foot clock card -->
+          <g transform="translate(650, 520)">
+            <g id="s1-foot-clk">
+              <rect x="-175" y="-58" width="350" height="116" rx="18" fill="#e84c22" stroke="#161412" stroke-width="4"/>
+              <text x="0" y="-14" text-anchor="middle" fill="#fffdf9" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">FEET CLOCK</text>
+              <text x="0" y="34" text-anchor="middle" fill="#fffdf9" font-family="JetBrains Mono, monospace" font-size="38" font-weight="800">SLOWER ↓</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 2: EINSTEIN'S GENERAL RELATIVITY (2.54 -> 8.67) -->
+    <section class="scene" id="s2">
+      <div class="upper">
+        <div class="kicker">GENERAL RELATIVITY</div>
+        <h2 class="h-main">GRAVITY BENDS <em>TIME</em></h2>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 968 680" width="968" height="680" style="overflow:visible">
+          <!-- Warped Spacetime Grid -->
+          <g id="s2-grid" stroke="#161412" stroke-width="3.5" fill="none" opacity="0.82">
+            <path d="M60,210 Q484,210 908,210"/>
+            <path d="M60,290 Q320,290 484,410 Q648,290 908,290"/>
+            <path d="M60,370 Q310,370 484,515 Q658,370 908,370"/>
+            <path d="M60,450 Q310,450 484,580 Q658,450 908,450"/>
+            <line x1="200" y1="180" x2="220" y2="540"/>
+            <line x1="340" y1="180" x2="380" y2="560"/>
+            <line x1="484" y1="180" x2="484" y2="590"/>
+            <line x1="628" y1="180" x2="588" y2="560"/>
+            <line x1="768" y1="180" x2="748" y2="540"/>
+          </g>
+          <!-- Earth Mass Sphere -->
+          <g transform="translate(484, 340)">
+            <g id="s2-earth">
+              <circle cx="0" cy="0" r="108" fill="#d97706" stroke="#161412" stroke-width="6"/>
+              <path d="M-55,-35 Q-10,-60 35,-20 Q15,25 -45,15 Z" fill="#161412" opacity="0.22"/>
+              <path d="M25,25 Q65,10 70,55 Q20,75 10,45 Z" fill="#161412" opacity="0.22"/>
+              <text x="0" y="10" text-anchor="middle" fill="#fffdf9" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">EARTH</text>
+            </g>
+          </g>
+          <!-- Analog Clock slowing down -->
+          <g transform="translate(765, 165)">
+            <g id="s2-clock">
+              <circle cx="0" cy="0" r="76" fill="#fffdf9" stroke="#161412" stroke-width="5"/>
+              <line x1="0" y1="0" x2="0" y2="-44" stroke="#161412" stroke-width="6" stroke-linecap="round"/>
+              <line id="s2-hand" x1="0" y1="0" x2="42" y2="0" stroke="#e84c22" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="7" fill="#161412"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 3: BRAKES ON YOUR SHOES (8.67 -> 15.32) -->
+    <section class="scene" id="s3">
+      <div class="upper">
+        <div class="kicker">GRAVITY WELL</div>
+        <h2 class="h-main">BRAKES ON YOUR <em>SHOES</em></h2>
+      </div>
+      <div class="stage" style="display:flex; flex-direction:column; gap:26px; justify-content:center;">
+        <div class="swiss-card" id="s3-sneaker-card" style="display:flex; align-items:center; justify-content:space-between;">
+          <div>
+            <div class="mono-label">AT GROUND LEVEL</div>
+            <div style="font-size:48px; font-weight:800; line-height:1.05; margin-top:8px;">
+              MAX GRAVITY<br><span class="vermilion">SLOWEST TIME</span>
+            </div>
+          </div>
+          <svg viewBox="0 0 260 170" width="260" height="170">
+            <!-- Chunky retro sneaker -->
+            <path d="M25,120 L25,75 L78,40 L125,75 L220,90 C238,94 242,120 232,135 L25,135 Z" fill="#e84c22" stroke="#161412" stroke-width="6" stroke-linejoin="round"/>
+            <rect x="20" y="122" width="218" height="22" rx="8" fill="#fffdf9" stroke="#161412" stroke-width="5"/>
+            <line x1="98" y1="62" x2="122" y2="54" stroke="#fffdf9" stroke-width="6" stroke-linecap="round"/>
+            <line x1="112" y1="74" x2="136" y2="66" stroke="#fffdf9" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div style="display:flex; gap:24px;">
+          <div class="swiss-card" id="s3-c1" style="flex:1; text-align:center;">
+            <div class="mono-label">HEAD LEVEL</div>
+            <div style="font-family:var(--mono); font-size:46px; font-weight:800; margin-top:10px;">100.000%</div>
+          </div>
+          <div class="swiss-card" id="s3-c2" style="flex:1; text-align:center; background:#e84c22; color:#fffdf9;">
+            <div class="mono-label" style="color:#fffdf9;">SHOE LEVEL</div>
+            <div style="font-family:var(--mono); font-size:46px; font-weight:800; margin-top:10px;">99.9999%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: NIST ATOMIC CLOCKS (15.32 -> 22.34) -->
+    <section class="scene" id="s4">
+      <div class="upper">
+        <div class="kicker">NIST EXPERIMENT</div>
+        <h2 class="h-main"><em>1 MM</em> APART</h2>
+      </div>
+      <div class="stage" style="display:flex; flex-direction:column; gap:24px; justify-content:center;">
+        <div class="swiss-card" id="s4-top" style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="mono-label">OPTICAL ATOMIC CLOCK A</div>
+            <div style="font-size:42px; font-weight:800; margin-top:6px;">HIGHER ELEVATION</div>
+          </div>
+          <div style="font-family:var(--mono); font-size:34px; font-weight:800; color:var(--amber);">TICK +</div>
+        </div>
+
+        <div id="s4-gap" style="display:flex; align-items:center; justify-content:center; gap:20px; padding:12px 0;">
+          <div style="height:4px; flex:1; background:var(--ink);"></div>
+          <div class="swiss-card" style="padding:14px 28px; background:var(--ink); color:#fffdf9; box-shadow:none;">
+            <span id="s4-dist" style="font-family:var(--mono); font-size:34px; font-weight:800;">&lt; 1 FOOT TO 1 MM</span>
+          </div>
+          <div style="height:4px; flex:1; background:var(--ink);"></div>
+        </div>
+
+        <div class="swiss-card" id="s4-bot" style="display:flex; justify-content:space-between; align-items:center; border-color:var(--vermilion);">
+          <div>
+            <div class="mono-label vermilion">OPTICAL ATOMIC CLOCK B</div>
+            <div style="font-size:42px; font-weight:800; margin-top:6px;">LOWER ELEVATION</div>
+          </div>
+          <div style="font-family:var(--mono); font-size:34px; font-weight:800; color:var(--vermilion);">TICK −</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: 90 BILLIONTHS OF A SECOND + PUNCHLINE (22.34 -> 32.86) -->
+    <section class="scene" id="s5">
+      <div class="upper">
+        <div class="kicker">80-YEAR LIFETIME</div>
+        <h2 class="h-main"><em>90</em> BILLIONTHS</h2>
+      </div>
+      <div class="stage" style="display:flex; flex-direction:column; gap:26px; justify-content:center;">
+        <div class="swiss-card" id="s5-stat" style="text-align:center;">
+          <div class="mono-label">TOTAL AGE DIFFERENCE</div>
+          <div style="font-family:var(--mono); font-size:112px; font-weight:800; line-height:1; color:var(--vermilion); font-variant-numeric:tabular-nums;" id="s5-num">0</div>
+          <div class="mono-label" style="margin-top:8px; color:var(--ink);">NANOSECONDS YOUNGER</div>
+        </div>
+
+        <div style="display:flex; gap:22px;">
+          <div class="swiss-card" id="s5-bad" style="flex:1; text-align:center;">
+            <div class="mono-label">ANTI-AGING</div>
+            <div style="font-size:44px; font-weight:800; margin-top:8px;">0 / 10</div>
+          </div>
+          <div class="swiss-card" id="s5-good" style="flex:1; text-align:center; background:var(--ink); color:#fffdf9;">
+            <div class="mono-label" style="color:var(--gold);">ANKLE BRAG</div>
+            <div style="font-size:44px; font-weight:800; margin-top:8px; color:var(--gold);">10 / 10 ✨</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Scene 1
+    gm.timeline('#s1')
+      .from('#s1-person', { y: 40, opacity: 0, duration: 0.45, ease: 'expo.out' }, 0)
+      .from('#s1-head-clk', { x: 60, opacity: 0, duration: 0.45, ease: 'back.out(1.6)' }, 0.15)
+      .from('#s1-foot-clk', { x: 60, opacity: 0, duration: 0.45, ease: 'back.out(1.6)' }, 0.35);
+
+    // Scene 2
+    gm.timeline('#s2')
+      .from('#s2-grid', { scaleY: 0.85, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0.1)
+      .from('#s2-earth', { scale: 0.6, opacity: 0, duration: 0.6, ease: 'back.out(1.5)' }, 0.2)
+      .from('#s2-clock', { scale: 0.5, opacity: 0, duration: 0.5, ease: 'back.out(1.6)' }, 0.4)
+      .to('#s2-hand', { rotate: 180, duration: 5.2, ease: 'power1.inOut' }, 0.5);
+
+    // Scene 3
+    gm.timeline('#s3')
+      .from('#s3-sneaker-card', { y: 40, opacity: 0, duration: 0.5, ease: 'expo.out' }, 0.15)
+      .from('#s3-c1', { y: 35, opacity: 0, duration: 0.45, ease: 'back.out(1.5)' }, 1.2)
+      .from('#s3-c2', { y: 35, opacity: 0, duration: 0.45, ease: 'back.out(1.6)' }, 2.6);
+
+    // Scene 4
+    gm.timeline('#s4')
+      .from('#s4-top', { x: -60, opacity: 0, duration: 0.45, ease: 'expo.out' }, 0.15)
+      .from('#s4-gap', { scale: 0.7, opacity: 0, duration: 0.4, ease: 'back.out(1.6)' }, 0.6)
+      .from('#s4-bot', { x: 60, opacity: 0, duration: 0.45, ease: 'expo.out' }, 0.3);
+
+    // Scene 5
+    gm.timeline('#s5')
+      .from('#s5-stat', { y: 40, opacity: 0, duration: 0.5, ease: 'expo.out' }, 0.15)
+      .to('#s5-num', { textContent: 90, duration: 1.8, ease: 'expo.out' }, 0.5)
+      .from('#s5-bad', { y: 35, opacity: 0, duration: 0.45, ease: 'back.out(1.5)' }, 5.0)
+      .from('#s5-good', { scale: 0.75, opacity: 0, duration: 0.5, ease: 'back.out(1.9)' }, 7.1);
+
+    // Word-by-word captions
+    gm.wait(
+      Promise.all([
+        fetch('assets/words.json').then(r => r.json()),
+        document.fonts.ready
+      ]).then(([rawWords]) => {
+        const words = rawWords.map(w => ({ text: w.word, start: w.start, end: w.end }));
+        const phrases = [[]];
+        words.forEach((w, i) => {
+          const cur = phrases.at(-1), prev = words[i - 1];
+          const curChars = cur.reduce((s, x) => s + x.text.length + 1, 0);
+          if (cur.length && (cur.length === 3 || curChars + w.text.length > 18 || w.start - prev.end > 0.28 || /[.!?,]$/.test(prev.text))) {
+            phrases.push([]);
+          }
+          phrases.at(-1).push(w);
+        });
+
+        const capsRoot = document.getElementById('caps');
+        const capEls = phrases.map(ph => {
+          const el = document.createElement('div');
+          el.className = 'cap';
+          el.setAttribute('data-check', 'quick-ok');
+          el.innerHTML = '<i class="pill"></i>' + ph.map(w => `<span class="w">${w.text}</span>`).join(' ');
+          capsRoot.append(el);
+          return el;
+        });
+
+        const tl = gm.timeline();
+        phrases.forEach((ph, p) => {
+          const el = capEls[p];
+          const spans = el.querySelectorAll('.w');
+          const pill = el.querySelector('.pill');
+          const next = phrases[p + 1];
+          const box = i => ({ x: spans[i].offsetLeft, width: spans[i].offsetWidth });
+
+          tl.fromTo(pill, { ...box(0), scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: 'back.out(2)' }, Math.max(0, ph[0].start - 0.04));
+          ph.forEach((w, i) => {
+            tl.fromTo(spans[i], { opacity: 0, y: 18, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.15, ease: 'back.out(2)' }, Math.max(0, w.start - 0.05));
+            if (i) tl.to(pill, { ...box(i), duration: 0.11, ease: 'power3.out' }, w.start - 0.06);
+            tl.to(spans[i], { scale: 1.07, duration: 0.04 }, w.start - 0.02)
+              .to(spans[i], { scale: 1, duration: 0.04 }, ph[i + 1] ? ph[i + 1].start - 0.04 : w.end + 0.08);
+          });
+          if (!next) {
+            tl.to(el, { opacity: 0, y: -30, duration: 0.22, ease: 'power2.in' }, ph.at(-1).end + 0.35);
+          } else {
+            const exitEnd = next[0].start - 0.05;
+            const exitDur = Math.min(0.10, Math.max(0.04, exitEnd - ph.at(-1).start - 0.05));
+            tl.to(el, { y: -28, opacity: 0, duration: exitDur, ease: 'power2.in' }, exitEnd - exitDur);
+          }
+        });
+      })
+    );
+  </script>
+</body>
+</html>

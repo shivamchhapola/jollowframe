@@ -1,0 +1,52 @@
+{
+  "id": "trh-005-time-dilation-feet",
+  "channel": "teeny-tiny-rabbit-holes",
+  "status": "scheduled",
+  "topic": {
+    "title_working": "Your Feet Are Younger Than Your Head",
+    "subject": "Gravitational time dilation at human scale and NIST atomic clock experiments",
+    "narrator": "quirky-humorous-host",
+    "genre_or_style": "swiss-editorial-diagram",
+    "verified_sources": [
+      "Chou et al. (2010), Science / NIST - Optical Clocks and Relativity",
+      "Bothwell et al. (2022), Nature - Resolving the gravitational redshift across a millimetre-scale atomic sample"
+    ]
+  },
+  "content": {
+    "script": "Right now, your feet are literally younger than your head. It sounds fake, but Einstein's general relativity says gravity doesn't just bend space—it slows down time. The closer you are to Earth's mass, the slower your clock ticks. Which means gravity is basically pulling the brakes on your shoes. Physicists actually proved this using optical atomic clocks separated by less than a foot—and later, a single millimeter. Over an 80-year life, your feet age about 90 billionths of a second less than your head. Terrible for an anti-aging routine... but great if you want to brag about your ankles.",
+    "target_duration_sec": 32.87,
+    "has_humor": true
+  },
+  "technical": {
+    "engine": "givemotion",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "duration_frames": 986
+  },
+  "upload": {
+    "title": "Your Feet Are Younger Than Your Head",
+    "description": "Right now, your feet are literally younger than your head.\n\nEinstein's general relativity says gravity slows down time—the closer you are to Earth's mass, the slower your clock ticks. NIST physicists proved this with optical atomic clocks separated by less than a foot, and even a single millimeter. Over an 80-year life, your feet end up ~90 billionths of a second younger.\n\nSources: Chou et al. (2010), Science / NIST; Bothwell et al. (2022), Nature\n\n#shorts #physics #relativity #science #space #facts #einstein #teenytinyrabbitholes",
+    "tags": [
+      "facts",
+      "physics",
+      "relativity",
+      "science",
+      "shorts",
+      "space"
+    ],
+    "privacy": "private",
+    "scheduled_time_utc": "2026-12-19T13:00:00Z",
+    "youtube_id": "ZgEAQp7OLc0",
+    "categoryId": "28",
+    "youtube_thumbnail_url": "https://i9.ytimg.com/vi/ZgEAQp7OLc0/maxresdefault.jpg?sqp=CPDWmNkG&rs=AOn4CLDZ0pk9Z3t3RBXibztkwsITpRImng",
+    "stats": {
+      "viewCount": 2,
+      "likeCount": 0,
+      "commentCount": 0
+    },
+    "last_synced_utc": "2026-12-19T07:00:32.216Z"
+  }
+}

@@ -1,0 +1,412 @@
+<!doctype html>
+<!-- YOUR FAULT, HONESTLY // STORY 01 EPISODE 01: NIGHT 1 — NEVER LOOK AT ITS EYES
+  Visual Style: Stable PS2-era low-poly 3D (360x640 internal target, zero wobble, calm hum).
+                Towering shadowed regular in the classic structured slate-charcoal trench coat.
+                Eyes stay completely hidden; camera frames past his shoulder toward the high whiteboard.
+  Audio: Unified clerk voice chain, 0.70s pause before "...or worse." (no robotic tagline).
+  Duration: 51.00s (9:16 vertical 1080x1920, 30fps).
+-->
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="51.00" data-safe-zone="shorts">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --cream: #f8fafc;
+    --yellow: #fde047;
+    --red: #ef4444;
+    --cyan: #38bdf8;
+    --mono: "JetBrains Mono", monospace;
+    --display: "Space Grotesk", Inter, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; width: 1080px; height: 1920px; overflow: hidden;
+    background: #05080b; color: var(--cream); font-family: var(--display);
+  }
+  canvas#c {
+    position: absolute; inset: 0;
+    width: 1080px; height: 1920px; display: block;
+    image-rendering: pixelated;
+  }
+  .scanlines {
+    position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 3px,
+      rgba(0, 0, 0, 0.14) 4px
+    );
+  }
+  .freeze-tint {
+    position: absolute; inset: 0; pointer-events: none; z-index: 4;
+    background: radial-gradient(circle at 50% 42%, rgba(239, 68, 68, 0.08), rgba(4, 7, 12, 0.65));
+    opacity: 0;
+  }
+
+  #hook-title {
+    position: absolute; left: 56px; right: 56px; top: 222px; z-index: 10;
+    text-align: center;
+  }
+  .hook-pill {
+    display: inline-block;
+    font-family: var(--mono); font-size: 24px; font-weight: 800;
+    letter-spacing: 0.14em; color: var(--yellow);
+    background: rgba(8, 12, 18, 0.90); border: 3px solid var(--yellow);
+    padding: 6px 20px; border-radius: 6px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.65);
+  }
+  #hook-title h1 {
+    display: inline-block;
+    margin: 8px 0 0; font-family: var(--display); font-size: 54px; font-weight: 800;
+    line-height: 1.04; letter-spacing: -0.02em; color: #fff;
+    background: rgba(5, 8, 12, 0.72); padding: 10px 22px; border-radius: 12px;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.95);
+  }
+  #hook-title em { font-style: normal; color: var(--red); }
+
+  #cam-hud {
+    position: absolute; left: 60px; top: 224px; z-index: 9;
+    font-family: var(--mono); font-size: 22px; font-weight: 700;
+    color: rgba(248, 250, 252, 0.92);
+    background: rgba(5, 8, 12, 0.72);
+    padding: 5px 14px; border-radius: 6px;
+  }
+  #rec-dot {
+    display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--red); margin-right: 10px; vertical-align: middle;
+  }
+
+  #dlg-wrap {
+    position: absolute; left: 58px; right: 58px; top: 1280px; z-index: 12;
+    pointer-events: none;
+  }
+  .dlg-box {
+    background: linear-gradient(180deg, rgba(10, 16, 24, 0.92), rgba(5, 9, 14, 0.96));
+    border: 3px solid rgba(248, 250, 252, 0.55);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.18);
+    border-radius: 12px;
+    padding: 20px 26px;
+    opacity: 0;
+  }
+  .dlg-box.entity {
+    border-color: var(--red);
+    background: linear-gradient(180deg, rgba(28, 6, 10, 0.94), rgba(10, 3, 5, 0.97));
+  }
+  .dlg-speaker {
+    font-family: var(--mono); font-size: 22px; font-weight: 800;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--yellow); margin-bottom: 8px;
+  }
+  .dlg-box.entity .dlg-speaker { color: var(--red); }
+  .dlg-text {
+    font-size: 40px; font-weight: 700; line-height: 1.18; color: #f8fafc;
+    text-wrap: balance;
+  }
+
+  #choices {
+    position: absolute; left: 56px; right: 56px; top: 775px; z-index: 15;
+    display: flex; flex-direction: column; gap: 18px;
+    opacity: 0;
+  }
+  .choice-tagline {
+    align-self: center;
+    font-family: var(--mono); font-size: 26px; font-weight: 800;
+    letter-spacing: 0.16em; color: rgba(248, 250, 252, 0.96);
+    text-transform: uppercase;
+    background: rgba(5, 8, 12, 0.88);
+    padding: 6px 18px; border-radius: 6px;
+  }
+  .choice-card {
+    display: flex; align-items: center; gap: 22px;
+    background: linear-gradient(180deg, rgba(12, 18, 26, 0.96), rgba(6, 10, 16, 0.98));
+    border: 4px solid var(--yellow); border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.8);
+  }
+  .choice-card.b { border-color: var(--cyan); }
+  .choice-key {
+    width: 78px; height: 78px; border-radius: 12px;
+    display: grid; place-items: center; flex-shrink: 0;
+    font-family: var(--mono); font-size: 48px; font-weight: 800;
+    background: var(--yellow); color: #05080b;
+  }
+  .choice-card.b .choice-key { background: var(--cyan); }
+  .choice-title { font-size: 40px; font-weight: 800; line-height: 1.08; color: #fff; }
+  .choice-sub { font-family: var(--mono); font-size: 24px; color: #cbd5e1; margin-top: 6px; }
+
+  #vote-cta {
+    text-align: center; margin-top: 4px;
+    font-family: var(--mono); font-size: 26px; font-weight: 800;
+    letter-spacing: 0.08em; color: var(--yellow);
+    background: rgba(5, 8, 12, 0.92); padding: 12px 20px; border-radius: 10px;
+    border: 2px solid rgba(253, 224, 71, 0.5);
+  }
+</style>
+</head>
+<body>
+  <audio id="amb" src="assets/ambience.mp3" data-start="0" data-volume="0.26" data-fade-in="0.4" data-fade-out="1.2" loop></audio>
+
+  <audio src="assets/sfx-door-chime.wav" data-start="0.18" data-volume="0.58"></audio>
+  <audio src="assets/sfx-sticky-note.wav" data-start="8.80" data-volume="0.52"></audio>
+  <audio src="assets/sfx-claw-tap.wav" data-start="17.15" data-volume="0.65"></audio>
+  <audio src="assets/sfx-keypad-beep.wav" data-start="22.75" data-volume="0.52"></audio>
+  <audio src="assets/sfx-boom-freeze.wav" data-start="46.85" data-volume="0.65"></audio>
+
+  <!-- Unified clerk voice + deep entity voice; real audible pauses on every '...' + dead-air dip before '...or worse.' -->
+  <audio src="assets/lines/line-01.wav" data-start="1.55" data-volume="1.0"></audio>
+  <audio src="assets/lines/v2/line-02.wav" data-start="4.00" data-volume="1.0"></audio>
+  <audio src="assets/lines/line-03.wav" data-start="9.05" data-volume="1.0"></audio>
+  <audio src="assets/lines/v2/line-04.wav" data-start="12.00" data-volume="1.0"></audio>
+  <audio src="assets/lines/v2/line-05.wav" data-start="17.40" data-volume="1.0"></audio>
+  <audio src="assets/lines/line-06.wav" data-start="24.35" data-volume="1.0"></audio>
+  <audio src="assets/lines/v2/line-07.wav" data-start="29.40" data-volume="1.0"></audio>
+  <audio src="assets/lines/v2/line-08a.wav" data-start="31.85" data-volume="1.0"></audio>
+  <audio src="assets/lines/v2/line-08b.wav" data-start="35.25" data-volume="1.0"></audio>
+  <audio src="assets/lines/line-09.wav" data-start="38.55" data-volume="1.0"></audio>
+  <audio src="assets/lines/line-10a.wav" data-start="41.45" data-volume="1.0"></audio>
+  <audio src="assets/lines/line-10b.wav" data-start="45.45" data-volume="1.0"></audio>
+
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div class="scanlines"></div>
+  <div class="freeze-tint" id="freeze-tint"></div>
+
+  <div id="cam-hud" data-check="carry-ok safe-ok"><span id="rec-dot"></span>CAM-01 &nbsp; 03:14 AM &nbsp; NIGHT 1</div>
+
+  <div id="hook-title">
+    <div class="hook-pill">YOUR FAULT, HONESTLY // EP 01</div>
+    <h1>RULE 1: <em>NEVER LOOK</em><br>DIRECTLY AT ITS EYES</h1>
+  </div>
+
+  <div id="dlg-wrap">
+    <div class="dlg-box" id="dlg-box">
+      <div class="dlg-speaker" id="dlg-speaker">YOU (CLERK)</div>
+      <div class="dlg-text" id="dlg-text"></div>
+    </div>
+  </div>
+
+  <div id="choices">
+    <div class="choice-tagline">YOUR FAULT, HONESTLY.</div>
+    <div class="choice-card a">
+      <div class="choice-key">A</div>
+      <div>
+        <div class="choice-title">Look up for the code</div>
+        <div class="choice-sub">Risk breaking Rule 1</div>
+      </div>
+    </div>
+    <div class="choice-card b">
+      <div class="choice-key">B</div>
+      <div>
+        <div class="choice-title">Give 2 free hot dogs</div>
+        <div class="choice-sub">Hope it just leaves</div>
+      </div>
+    </div>
+    <div id="vote-cta">COMMENT A OR B &bull; PART 2 TOMORROW</div>
+  </div>
+
+  <script type="module">
+    import * as THREE from './channel-lib/three/three.module.js';
+    import { createPSXContext } from './channel-lib/psx/psx-renderer.js';
+    import { createEntityRig, createClerkHandRig, poseEntity } from './channel-lib/psx/character-rig.js';
+    import { buildGasStationSet } from './story-lib/gas-station-set.js';
+
+    const canvas = document.getElementById('c');
+    const psx = createPSXContext({
+      canvas, width: 360, height: 640,
+      jitter: 0.16, dither: 0.35, bloom: 0.25, contrast: 1.10, vignette: 0.26
+    });
+    psx.setFog(0x13202a, 5.5, 20.0);
+    psx.setPointLight([0.0, 2.95, 1.5], 0xe6f7b0, 13.0);
+    psx.setPointLight2([1.15, 1.55, -0.35], 0xffa73d, 5.5);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x13202a);
+    const camera = new THREE.PerspectiveCamera(56, psx.viewAspect, 0.1, 40);
+
+    const store = buildGasStationSet(psx);
+    scene.add(store.root);
+
+    const todd = createEntityRig(psx);
+    scene.add(todd.root);
+
+    const clerkHand = createClerkHandRig(psx);
+    clerkHand.handGroup.visible = false;
+    scene.add(clerkHand.handGroup);
+
+    const dog2 = clerkHand.hotdog.clone();
+    dog2.position.set(0.11, 0.08, -0.07);
+    dog2.visible = false;
+    clerkHand.handGroup.add(dog2);
+
+    const LINES = [
+      { s: 1.55, e: 3.43, sp: 'clerk', label: 'YOU (CLERK)', txt: 'First night on the night shift.' },
+      { s: 4.00, e: 8.12, sp: 'clerk', label: 'YOU (CLERK)', txt: 'Nobody told me why the last guy quit… until this thing walked in.' },
+      { s: 9.05, e: 11.81, sp: 'clerk', label: 'YOU (CLERK)', txt: 'My manager left two rules on the register:' },
+      { s: 12.00, e: 16.89, sp: 'clerk', label: 'YOU (CLERK)', txt: 'never look directly at its eyes… and charge a buck fifty extra for cheese.' },
+      { s: 17.40, e: 21.62, sp: 'clerk', label: 'YOU (CLERK)', txt: 'It pointed right at the roller grill. Fine… one mystery hot dog.' },
+      { s: 24.35, e: 28.39, sp: 'entity', label: '??? (CUSTOMER)', txt: 'Two-for-one Tuesday deal. No cheese.' },
+      { s: 29.40, e: 31.23, sp: 'clerk', label: 'YOU (CLERK)', txt: "Wait… it's Wednesday." },
+      { s: 31.85, e: 34.78, sp: 'clerk', label: 'YOU (CLERK)', txt: 'And the register wants a manager override code…' },
+      { s: 35.25, e: 37.76, sp: 'clerk', label: 'YOU (CLERK)', txt: '…written on the whiteboard right behind its head.' },
+      { s: 38.55, e: 40.72, sp: 'clerk', label: 'YOU (CLERK)', txt: 'Look up for the code, I break Rule 1.' },
+      { s: 41.45, e: 44.75, sp: 'clerk', label: 'YOU (CLERK)', txt: 'Give it two free hot dogs, my manager fires me…' },
+      { s: 45.45, e: 46.36, sp: 'clerk', label: 'YOU (CLERK)', txt: '…or worse.' }
+    ];
+
+    const hookTitle = document.getElementById('hook-title');
+    const camHud = document.getElementById('cam-hud');
+    const recDot = document.getElementById('rec-dot');
+    const dlgBox = document.getElementById('dlg-box');
+    const dlgSpeaker = document.getElementById('dlg-speaker');
+    const dlgText = document.getElementById('dlg-text');
+    const choicesEl = document.getElementById('choices');
+    const freezeTint = document.getElementById('freeze-tint');
+
+    const smooth = (a, b, x) => {
+      const k = Math.max(0, Math.min(1, (x - a) / Math.max(0.0001, b - a)));
+      return k * k * (3 - 2 * k);
+    };
+
+    gm.onFrame((t) => {
+      store.animateProps(t);
+      recDot.style.opacity = Math.floor(t * 2) % 2 === 0 ? '1' : '0.35';
+
+      const titleFade = t < 4.0 ? 1 : Math.max(0, 1 - (t - 4.0) / 0.55);
+      hookTitle.style.opacity = String(titleFade);
+      hookTitle.style.transform = `translateY(${(1 - titleFade) * -28}px)`;
+      camHud.style.opacity = String(1 - titleFade);
+
+      const active = LINES.find((l) => t >= l.s - 0.08 && t <= l.e + 0.25);
+      if (active) {
+        dlgBox.style.opacity = '1';
+        dlgBox.classList.toggle('entity', active.sp === 'entity');
+        dlgSpeaker.textContent = active.label;
+        dlgText.textContent = active.txt;
+      } else {
+        dlgBox.style.opacity = '0';
+      }
+
+      clerkHand.handGroup.visible = false;
+      dog2.visible = false;
+      store.setKeypadState('idle');
+      freezeTint.style.opacity = '0';
+      choicesEl.style.opacity = '0';
+      camera.rotation.order = 'YXZ';
+
+      const breathX = Math.sin(t * 1.1) * 0.005;
+      const breathY = Math.sin(t * 1.6) * 0.005;
+
+      if (t < 8.75) {
+        // SHOTS 1 & 2: Counter-level POV as Todd enters through sliding doors (blocks digits behind his coat)
+        const doorAmt = t < 2.2 ? smooth(0.2, 1.3, t) : Math.max(0, 1 - smooth(5.6, 7.0, t));
+        store.doors.setOpen(doorAmt);
+        const walkP = smooth(1.6, 8.1, t);
+        const tz = 4.55 - walkP * 3.92;
+        const tx = 0.08;
+        todd.root.position.set(tx, 0, tz);
+        todd.root.rotation.y = Math.PI;
+        poseEntity(todd, {
+          walkPhase: t * 2.6,
+          stride: walkP < 0.99 && t > 1.6 ? 0.65 : 0,
+          hunch: 0.08,
+          showEyes: false
+        });
+        camera.position.set(0.30 + breathX, 1.38 + breathY, -1.35);
+        camera.lookAt(0.05, 1.00, 3.2 - walkP * 1.6);
+      } else if (t < 17.05) {
+        // SHOT 3: Downward close-up on Sticky Notes 1 & 2 (crops high whiteboard completely out of frame!)
+        store.doors.setOpen(0);
+        todd.root.position.set(0.10, 0, 0.56);
+        todd.root.rotation.y = Math.PI;
+        poseEntity(todd, { hunch: 0.12, showEyes: false });
+        camera.position.set(-0.73 + breathX, 1.72 + breathY, -1.24);
+        camera.lookAt(-0.73, 1.36, -0.60);
+      } else if (t < 21.95) {
+        // SHOT 4: Spindly clawed arm points RIGHT at the roller-grill hot dogs!
+        store.doors.setOpen(0);
+        todd.root.position.set(1.05, 0, 0.42);
+        todd.root.rotation.y = Math.PI;
+        const pointIn = smooth(17.05, 17.55, t);
+        poseEntity(todd, {
+          hunch: 0.14,
+          armRReach: 0.50 + pointIn * 0.42,
+          armRPointDown: 0.48,
+          showEyes: false
+        });
+        camera.position.set(0.55 + breathX, 1.50 + breathY, -1.48);
+        camera.lookAt(1.08, 1.24, -0.35);
+      } else if (t < 23.90) {
+        // SHOT 5: Rewards Keypad close-up as claw pokes it -> blinking red LED!
+        store.doors.setOpen(0);
+        todd.root.position.set(0.22, 0, 0.46);
+        todd.root.rotation.y = Math.PI;
+        const poke = smooth(22.1, 22.75, t);
+        poseEntity(todd, { hunch: 0.16, armRReach: 0.65 + poke * 0.18, armRPointDown: 0.55, showEyes: false });
+        if (t >= 22.75) {
+          store.setKeypadState(Math.floor(t * 6) % 2 === 0 ? 'error' : 'press');
+        }
+        camera.position.set(0.05 + breathX, 1.46, -0.88);
+        camera.lookAt(0.42, 1.22, -0.22);
+      } else if (t < 29.20) {
+        // SHOT 6: Strictly chest/torso height (head completely out of frame above top edge!) as voice booms from above
+        store.doors.setOpen(0);
+        todd.root.position.set(0.0, 0, 0.54);
+        todd.root.rotation.y = Math.PI;
+        poseEntity(todd, { hunch: 0.10, showEyes: false });
+        camera.position.set(0.10 + breathX, 1.38 + breathY, -1.16);
+        camera.lookAt(0.0, 1.38, 0.54);
+      } else if (t < 35.10) {
+        // SHOT 7A: Full CRT POS screen ("WED 03:14 AM" vs "TUE 2x1 PROMO" -> "NEED MGR CODE!") — holds through BOTH line-07 AND line-08a!
+        store.doors.setOpen(0);
+        todd.root.position.set(-0.22, 0, 0.54);
+        todd.root.rotation.y = Math.PI;
+        poseEntity(todd, { hunch: 0.10, showEyes: false });
+        camera.position.set(-0.35 + breathX, 1.48 + breathY, -1.52);
+        camera.lookAt(-0.35, 1.41, -0.58);
+      } else if (t < 38.30) {
+        // SHOT 7B: Cut UP past Todd's left shoulder right on "...written on the whiteboard right behind its head." (slightly lower camera!)
+        store.doors.setOpen(0);
+        todd.root.position.set(0.08, 0, 0.54);
+        todd.root.rotation.y = Math.PI;
+        poseEntity(todd, { hunch: 0.08, showEyes: false });
+        camera.position.set(0.60 + breathX, 1.42, -1.36);
+        camera.lookAt(0.36, 2.24, 4.95);
+      } else if (t < 41.25) {
+        // SHOT 8A: Downward close-up on RULE 1 sticky note (ZERO whiteboard visible behind the register!)
+        store.doors.setOpen(0);
+        todd.root.position.set(0.10, 0, 0.56);
+        todd.root.rotation.y = Math.PI;
+        poseEntity(todd, { hunch: 0.12, showEyes: false });
+        camera.position.set(-0.73 + breathX, 1.78 + breathY, -1.06);
+        camera.lookAt(-0.73, 1.46, -0.60);
+      } else if (t < 46.85) {
+        // SHOT 8B: Clerk holding TWO mystery hot dogs above dialogue box
+        store.doors.setOpen(0);
+        todd.root.position.set(0.12, 0, 0.56);
+        todd.root.rotation.y = Math.PI;
+        poseEntity(todd, { hunch: 0.14, showEyes: false });
+        clerkHand.handGroup.visible = true;
+        dog2.visible = true;
+        clerkHand.handGroup.position.set(0.14 + breathX, 1.32 + breathY, -0.78);
+        clerkHand.handGroup.rotation.set(0.18, -0.10, 0.05);
+        camera.position.set(0.16, 1.54, -1.42);
+        camera.lookAt(0.16, 1.28, -0.22);
+      } else {
+        // SHOT 9: PS2 Freeze-Frame glancing past shoulder toward high whiteboard + A/B Choice Cards
+        store.doors.setOpen(0);
+        todd.root.position.set(0.08, 0, 0.54);
+        todd.root.rotation.y = Math.PI;
+        poseEntity(todd, { hunch: 0.08, showEyes: false });
+        const zoom = smooth(46.85, 51.0, t) * 0.14;
+        camera.position.set(0.60, 1.42, -1.36 + zoom);
+        camera.lookAt(0.36, 2.24, 4.95);
+
+        freezeTint.style.opacity = String(smooth(46.85, 47.15, t));
+        choicesEl.style.opacity = String(smooth(46.95, 47.30, t));
+        const popScale = 0.90 + smooth(46.95, 47.30, t) * 0.10 + 0.012 * Math.sin(t * 2.8);
+        choicesEl.style.transform = `scale(${popScale})`;
+      }
+
+      psx.render(scene, camera, t);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "id": "yfh-001-night-shift-ep-01",
+  "channel": "your-fault-honestly",
+  "status": "scheduled",
+  "topic": {
+    "title_working": "Night 1: Never Look Directly at Its Eyes",
+    "subject": "Story 01 (The 3 AM Night-Shift Rulebook) — Episode 1 interactive PS1/PS2 horror-comedy Short",
+    "narrator": "clerk (en-US-AndrewMultilingualNeural) + entity (en-US-ChristopherNeural)",
+    "genre_or_style": "ps1-ps2-horror-comedy-interactive",
+    "story_id": "story-01-night-shift-rulebook",
+    "episode": 1,
+    "verified_sources": []
+  },
+  "content": {
+    "script": "First night on the night shift. Nobody told me why the last guy quit... until this thing walked in. My manager left two rules on the register: never look directly at its eyes... and charge a buck fifty extra for cheese. It pointed right at the roller grill. Fine... one mystery hot dog. [Entity:] Two-for-one Tuesday deal. No cheese. Wait... it's Wednesday. And the register wants a manager override code... written on the whiteboard right behind its head. Look up for the code, I break Rule 1. Give it two free hot dogs, my manager fires me... or worse.",
+    "target_duration_sec": 51,
+    "has_humor": true
+  },
+  "technical": {
+    "engine": "givemotion",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "duration_frames": 1530,
+    "source_path": "stories/story-01-night-shift-rulebook/episodes/ep-01/src/ep-01.html"
+  },
+  "upload": {
+    "title": "Night 1 at a 3 AM Gas Station... (Your Fault, Honestly #1)",
+    "description": "First night on the 3 AM shift. Two sticky notes on the register: NEVER look directly at its eyes, and $1.50 extra for cheese. Now it wants a Tuesday 2-for-1 deal... on a Wednesday. What do I do?\n\nA: Look up for the override code (risk breaking Rule 1)\nB: Give it 2 free hot dogs (hope it just leaves)\n\nVote A or B in the comments — top comment decides Part 2!\n\n#shorts #horrorcomedy #ps1 #ps2 #interactive #creepy #storytime #yourfaulthonestly",
+    "tags": [
+      "shorts",
+      "horror comedy",
+      "ps1 horror",
+      "ps2 graphics",
+      "interactive story",
+      "comments decide",
+      "gas station horror",
+      "your fault honestly"
+    ],
+    "categoryId": "24",
+    "privacy": "private",
+    "scheduled_time_utc": "2026-12-19T13:00:00.000Z",
+    "youtube_id": "nhrDgzpsxiw"
+  }
+}

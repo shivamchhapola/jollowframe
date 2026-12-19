@@ -1,0 +1,17 @@
+{
+  "channelId": "teeny-tiny-rabbit-holes",
+  "name": "Teeny Tiny Rabbit Holes",
+  "description": "Interesting discoveries, strange facts, science, history, mysteries, and unusual phenomena.",
+  "targetFrequencyPerDay": 3,
+  "defaultNarrator": {
+    "profileId": "curious-science-host",
+    "voice": "default-warm-male",
+    "tone": "conversational, witty, scientifically accurate"
+  },
+  "visualDefaults": {
+    "aspectRatio": "9:16",
+    "resolution": [1080, 1920],
+    "fps": 60,
+    "allowedStyles": ["2d-vector", "low-poly-3d", "stylized-diagram"]
+  }
+}

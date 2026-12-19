@@ -1,0 +1,572 @@
+[
+  {
+    "word": "There",
+    "start": 0.1,
+    "end": 0.18,
+    "token": "@there"
+  },
+  {
+    "word": "are",
+    "start": 0.18,
+    "end": 0.24,
+    "token": "@are"
+  },
+  {
+    "word": "actual",
+    "start": 0.24,
+    "end": 0.4,
+    "token": "@actual"
+  },
+  {
+    "word": "lakes",
+    "start": 0.4,
+    "end": 0.72,
+    "token": "@lakes"
+  },
+  {
+    "word": "at",
+    "start": 0.72,
+    "end": 0.98,
+    "token": "@at"
+  },
+  {
+    "word": "the",
+    "start": 0.98,
+    "end": 1.08,
+    "token": "@the"
+  },
+  {
+    "word": "bottom",
+    "start": 1.08,
+    "end": 1.26,
+    "token": "@bottom"
+  },
+  {
+    "word": "of",
+    "start": 1.26,
+    "end": 1.42,
+    "token": "@of"
+  },
+  {
+    "word": "the",
+    "start": 1.42,
+    "end": 1.48,
+    "token": "@the#2"
+  },
+  {
+    "word": "ocean",
+    "start": 1.48,
+    "end": 1.62,
+    "token": "@ocean"
+  },
+  {
+    "word": "They're",
+    "start": 2.04,
+    "end": 2.1,
+    "token": "@theyre"
+  },
+  {
+    "word": "called",
+    "start": 2.1,
+    "end": 2.2,
+    "token": "@called"
+  },
+  {
+    "word": "brine",
+    "start": 2.2,
+    "end": 2.44,
+    "token": "@brine"
+  },
+  {
+    "word": "pools",
+    "start": 2.44,
+    "end": 2.64,
+    "token": "@pools"
+  },
+  {
+    "word": "They're",
+    "start": 3.22,
+    "end": 3.38,
+    "token": "@theyre#2"
+  },
+  {
+    "word": "so",
+    "start": 3.38,
+    "end": 3.48,
+    "token": "@so"
+  },
+  {
+    "word": "incredibly",
+    "start": 3.48,
+    "end": 4.0,
+    "token": "@incredibly"
+  },
+  {
+    "word": "salty",
+    "start": 4.0,
+    "end": 4.4,
+    "token": "@salty"
+  },
+  {
+    "word": "that",
+    "start": 4.4,
+    "end": 4.48,
+    "token": "@that"
+  },
+  {
+    "word": "their",
+    "start": 4.48,
+    "end": 4.68,
+    "token": "@their"
+  },
+  {
+    "word": "water",
+    "start": 4.68,
+    "end": 4.82,
+    "token": "@water"
+  },
+  {
+    "word": "is",
+    "start": 4.82,
+    "end": 5.18,
+    "token": "@is"
+  },
+  {
+    "word": "denser",
+    "start": 5.18,
+    "end": 5.4,
+    "token": "@denser"
+  },
+  {
+    "word": "than",
+    "start": 5.4,
+    "end": 5.48,
+    "token": "@than"
+  },
+  {
+    "word": "the",
+    "start": 5.98,
+    "end": 6.16,
+    "token": "@the#3"
+  },
+  {
+    "word": "seawater",
+    "start": 6.16,
+    "end": 6.198,
+    "token": "@seawater"
+  },
+  {
+    "word": "around",
+    "start": 6.198,
+    "end": 6.258,
+    "token": "@around"
+  },
+  {
+    "word": "them",
+    "start": 6.258,
+    "end": 6.318,
+    "token": "@them"
+  },
+  {
+    "word": "Instead",
+    "start": 6.46,
+    "end": 6.58,
+    "token": "@instead"
+  },
+  {
+    "word": "of",
+    "start": 6.58,
+    "end": 6.7,
+    "token": "@of#2"
+  },
+  {
+    "word": "mixing",
+    "start": 6.7,
+    "end": 6.84,
+    "token": "@mixing"
+  },
+  {
+    "word": "with",
+    "start": 6.84,
+    "end": 7.06,
+    "token": "@with"
+  },
+  {
+    "word": "the",
+    "start": 7.06,
+    "end": 7.14,
+    "token": "@the#4"
+  },
+  {
+    "word": "ocean",
+    "start": 7.14,
+    "end": 7.4,
+    "token": "@ocean#2"
+  },
+  {
+    "word": "this",
+    "start": 7.78,
+    "end": 7.9,
+    "token": "@this"
+  },
+  {
+    "word": "super-salty",
+    "start": 7.9,
+    "end": 8.34,
+    "token": "@supersalty"
+  },
+  {
+    "word": "water",
+    "start": 8.34,
+    "end": 8.66,
+    "token": "@water#2"
+  },
+  {
+    "word": "sinks",
+    "start": 8.66,
+    "end": 8.9,
+    "token": "@sinks"
+  },
+  {
+    "word": "into",
+    "start": 8.9,
+    "end": 9.08,
+    "token": "@into"
+  },
+  {
+    "word": "depressions",
+    "start": 9.08,
+    "end": 9.52,
+    "token": "@depressions"
+  },
+  {
+    "word": "on",
+    "start": 9.52,
+    "end": 9.66,
+    "token": "@on"
+  },
+  {
+    "word": "the",
+    "start": 9.66,
+    "end": 9.74,
+    "token": "@the#5"
+  },
+  {
+    "word": "seafloor",
+    "start": 9.74,
+    "end": 10.14,
+    "token": "@seafloor"
+  },
+  {
+    "word": "forming",
+    "start": 10.36,
+    "end": 10.68,
+    "token": "@forming"
+  },
+  {
+    "word": "what",
+    "start": 10.68,
+    "end": 10.82,
+    "token": "@what"
+  },
+  {
+    "word": "looks",
+    "start": 10.82,
+    "end": 10.96,
+    "token": "@looks"
+  },
+  {
+    "word": "like",
+    "start": 10.96,
+    "end": 11.12,
+    "token": "@like"
+  },
+  {
+    "word": "an",
+    "start": 11.12,
+    "end": 11.2,
+    "token": "@an"
+  },
+  {
+    "word": "actual",
+    "start": 11.2,
+    "end": 11.42,
+    "token": "@actual#2"
+  },
+  {
+    "word": "lake",
+    "start": 11.42,
+    "end": 11.68,
+    "token": "@lake"
+  },
+  {
+    "word": "But",
+    "start": 12.2,
+    "end": 12.26,
+    "token": "@but"
+  },
+  {
+    "word": "here's",
+    "start": 12.26,
+    "end": 12.46,
+    "token": "@heres"
+  },
+  {
+    "word": "where",
+    "start": 12.46,
+    "end": 12.58,
+    "token": "@where"
+  },
+  {
+    "word": "things",
+    "start": 12.58,
+    "end": 12.72,
+    "token": "@things"
+  },
+  {
+    "word": "get",
+    "start": 12.72,
+    "end": 12.88,
+    "token": "@get"
+  },
+  {
+    "word": "strange",
+    "start": 12.88,
+    "end": 13.16,
+    "token": "@strange"
+  },
+  {
+    "word": "For",
+    "start": 13.72,
+    "end": 13.78,
+    "token": "@for"
+  },
+  {
+    "word": "many",
+    "start": 13.78,
+    "end": 13.94,
+    "token": "@many"
+  },
+  {
+    "word": "sea",
+    "start": 13.94,
+    "end": 14.1,
+    "token": "@sea"
+  },
+  {
+    "word": "creatures",
+    "start": 14.1,
+    "end": 14.32,
+    "token": "@creatures"
+  },
+  {
+    "word": "entering",
+    "start": 14.76,
+    "end": 14.98,
+    "token": "@entering"
+  },
+  {
+    "word": "one",
+    "start": 14.98,
+    "end": 15.2,
+    "token": "@one"
+  },
+  {
+    "word": "of",
+    "start": 15.2,
+    "end": 15.28,
+    "token": "@of#3"
+  },
+  {
+    "word": "these",
+    "start": 15.28,
+    "end": 15.38,
+    "token": "@these"
+  },
+  {
+    "word": "pools",
+    "start": 15.38,
+    "end": 15.54,
+    "token": "@pools#2"
+  },
+  {
+    "word": "can",
+    "start": 15.54,
+    "end": 15.82,
+    "token": "@can"
+  },
+  {
+    "word": "be",
+    "start": 15.82,
+    "end": 15.9,
+    "token": "@be"
+  },
+  {
+    "word": "deadly",
+    "start": 15.9,
+    "end": 16.1,
+    "token": "@deadly"
+  },
+  {
+    "word": "Yet",
+    "start": 16.6,
+    "end": 16.66,
+    "token": "@yet"
+  },
+  {
+    "word": "around",
+    "start": 16.66,
+    "end": 16.72,
+    "token": "@around#2"
+  },
+  {
+    "word": "their",
+    "start": 16.72,
+    "end": 16.9,
+    "token": "@their#2"
+  },
+  {
+    "word": "edges",
+    "start": 16.9,
+    "end": 17.18,
+    "token": "@edges"
+  },
+  {
+    "word": "entire",
+    "start": 17.48,
+    "end": 17.74,
+    "token": "@entire"
+  },
+  {
+    "word": "communities",
+    "start": 17.74,
+    "end": 18.2,
+    "token": "@communities"
+  },
+  {
+    "word": "of",
+    "start": 18.2,
+    "end": 18.46,
+    "token": "@of#4"
+  },
+  {
+    "word": "unusual",
+    "start": 18.46,
+    "end": 18.7,
+    "token": "@unusual"
+  },
+  {
+    "word": "organisms",
+    "start": 18.7,
+    "end": 19.22,
+    "token": "@organisms"
+  },
+  {
+    "word": "thrive",
+    "start": 19.22,
+    "end": 19.54,
+    "token": "@thrive"
+  },
+  {
+    "word": "Imagine",
+    "start": 20.2,
+    "end": 20.26,
+    "token": "@imagine"
+  },
+  {
+    "word": "swimming",
+    "start": 20.26,
+    "end": 20.5,
+    "token": "@swimming"
+  },
+  {
+    "word": "thousands",
+    "start": 20.5,
+    "end": 20.84,
+    "token": "@thousands"
+  },
+  {
+    "word": "of",
+    "start": 20.84,
+    "end": 21.18,
+    "token": "@of#5"
+  },
+  {
+    "word": "metres",
+    "start": 21.18,
+    "end": 21.36,
+    "token": "@metres"
+  },
+  {
+    "word": "underwater",
+    "start": 21.36,
+    "end": 21.76,
+    "token": "@underwater"
+  },
+  {
+    "word": "and",
+    "start": 22.34,
+    "end": 22.44,
+    "token": "@and"
+  },
+  {
+    "word": "suddenly",
+    "start": 22.44,
+    "end": 22.7,
+    "token": "@suddenly"
+  },
+  {
+    "word": "finding",
+    "start": 22.7,
+    "end": 22.96,
+    "token": "@finding"
+  },
+  {
+    "word": "a",
+    "start": 22.96,
+    "end": 23.16,
+    "token": "@a"
+  },
+  {
+    "word": "lake",
+    "start": 23.16,
+    "end": 23.3,
+    "token": "@lake#2"
+  },
+  {
+    "word": "at",
+    "start": 23.3,
+    "end": 23.42,
+    "token": "@at#2"
+  },
+  {
+    "word": "the",
+    "start": 23.42,
+    "end": 23.5,
+    "token": "@the#6"
+  },
+  {
+    "word": "bottom",
+    "start": 23.5,
+    "end": 23.74,
+    "token": "@bottom#2"
+  },
+  {
+    "word": "of",
+    "start": 23.74,
+    "end": 23.88,
+    "token": "@of#6"
+  },
+  {
+    "word": "the",
+    "start": 23.88,
+    "end": 23.94,
+    "token": "@the#7"
+  },
+  {
+    "word": "ocean",
+    "start": 23.94,
+    "end": 24.16,
+    "token": "@ocean#3"
+  }
+]

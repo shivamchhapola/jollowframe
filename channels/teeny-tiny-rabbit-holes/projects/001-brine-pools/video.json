@@ -1,0 +1,55 @@
+{
+  "id": "trh-001-brine-pools",
+  "channel": "teeny-tiny-rabbit-holes",
+  "status": "published",
+  "topic": {
+    "title_working": "The Lakes Hiding at the Bottom of the Ocean",
+    "subject": "Underwater brine pools, extreme salinity, density differences",
+    "narrator": "curious-science-host",
+    "genre_or_style": "2d-vector-educational",
+    "verified_sources": [
+      "NOAA Ocean Explorer"
+    ]
+  },
+  "content": {
+    "script": "At the bottom of the ocean, there are literal lakes...",
+    "target_duration_sec": 30,
+    "has_humor": false
+  },
+  "technical": {
+    "engine": "givemotion",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 60,
+    "duration_frames": 1800
+  },
+  "upload": {
+    "title": "The Lakes Hiding at the Bottom of the Ocean",
+    "description": "There are lakes thousands of metres beneath the ocean's surface. They're called brine pools, and their extremely salty water is so dense that it settles on the ocean floor instead of mixing with the surrounding seawater.\n\nEven stranger, some unusual organisms thrive around their edges.\n\nA strange discovery from the depths of our oceans.\n\nSubscribe to Tiny Rabbit Holes for more fascinating science, strange discoveries, and things you probably didn't know existed.\n\n#BrinePools #OceanMysteries #Shorts",
+    "tags": [
+      "brine pools",
+      "underwater lakes",
+      "ocean mysteries",
+      "deep sea",
+      "deep sea creatures",
+      "ocean science",
+      "marine biology",
+      "strange ocean discoveries",
+      "science facts",
+      "mysterious places underwater"
+    ],
+    "privacy": "public",
+    "scheduled_time_utc": null,
+    "youtube_id": "CVuzLrMQSHE",
+    "categoryId": "27",
+    "youtube_thumbnail_url": "https://i.ytimg.com/vi/CVuzLrMQSHE/maxresdefault.jpg",
+    "stats": {
+      "viewCount": 882,
+      "likeCount": 4,
+      "commentCount": 0
+    },
+    "last_synced_utc": "2026-12-19T07:00:32.217Z"
+  }
+}

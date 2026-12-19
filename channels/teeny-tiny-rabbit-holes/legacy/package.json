@@ -1,0 +1,16 @@
+{
+  "name": "teenytinyrabithole",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "narration": "python scripts/generate_narration.py",
+    "render": "npx givemotion render index.html -o out/video.mp4 --quality high --motion-blur auto"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "givemotion": "^0.1.9"
+  }
+}

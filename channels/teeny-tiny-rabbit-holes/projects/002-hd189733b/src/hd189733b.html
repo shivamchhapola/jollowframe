@@ -1,0 +1,871 @@
+<!doctype html>
+<!-- DIRECTION
+  Look: Premium modern 2D illustrated science explainer in deep cosmic indigo-navy (#07102a),
+        electric cobalt blue (#1d4ed8), bright cyan (#22d3ee), atmospheric violet (#7c3aed),
+        and warm starlight orange (#ff7b36). Layered flat vector artwork with glowing atmospheric
+        rims, faceted glass shards, and directional wind streaks. No photorealism, no 3D, no whiteboard.
+  Type: Space Grotesk 700/800 and Bebas Neue 400 for bold kinetic headlines, Inter 700 for word-synced
+        captions (66px), JetBrains Mono 700 for scientific telemetry (tabular-nums).
+  Layout: 1080x1920 vertical 9:16 (safe zone top 220px, bottom 380px, sides 60px).
+        Upper Band (y 240-465) = kinetic headlines & telemetry kickers;
+        Center Stage (y 475-1195) = rich layered 2D vector illustrations & diagrams;
+        Caption Band (y 1270-1410) = word-by-word highlight-pill captions;
+        Lower Abyssal Space (y 1200-1920) = layered nebula strata & starfield.
+  Science: Sideways glass rain is explicitly presented as an atmospheric possibility ("MIGHT RAIN GLASS",
+           "POSSIBLE GLASS DROPLETS", "ATMOSPHERIC MODEL"), never as directly observed rainfall.
+
+  SHOT LIST (29.20s @ 1080x1920, 30fps)
+  0.00 - 2.86s   S1 Hook: Blue gas giant & warm orange star -> sudden burst of diagonal glass shards.
+  2.86 - 9.36s   S2 Exoplanet Intro: HD 189733 b orbiting orange star -> 0->63 light-year cosmic arc from Earth.
+  9.36 - 13.96s  S3 Scorching Heat: Calm blue horizon -> surging orange thermal waves & 1,000 C gauge.
+  13.96 - 18.97s S4 Silicate Condensation: Layered atmosphere -> rising SiO2 specks condense into glass droplets.
+  18.97 - 24.26s S5 Sideways Storm: Planet limb + 0->5,400 MPH gauge -> wind ribbons & horizontal glass streaks.
+  24.26 - 29.20s S6 Finale: Majestic rotating blue planet & starlight glint -> "EXTREME WEATHER" cosmic hold.
+-->
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="29.2" data-safe-zone="shorts"
+      data-words="assets/hd189733b/words.json" data-bpm="116.015" data-beat-offset="0.504" data-bar-offset="2.056">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #07102a;
+    --bg-mid: #0d1b45;
+    --cobalt: #1d4ed8;
+    --blue-bright: #2563eb;
+    --cyan: #22d3ee;
+    --violet: #7c3aed;
+    --violet-soft: #a855f7;
+    --orange: #ff7b36;
+    --amber: #ffb347;
+    --ink: #f4f8ff;
+    --muted: #9eb8e8;
+    --display: "Space Grotesk", Inter, sans-serif;
+    --cond: "Bebas Neue", Impact, sans-serif;
+    --body: Inter, system-ui, sans-serif;
+    --mono: "JetBrains Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+  }
+
+  /* Persistent living cosmic backdrop */
+  #spaceBg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: radial-gradient(120% 80% at 50% 35%, #112258 0%, #07102a 68%, #04091a 100%);
+  }
+  .nebula {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  #neb1 {
+    width: 1100px; height: 1100px; left: -340px; top: -180px;
+    background: radial-gradient(closest-side, rgba(124, 58, 237, 0.24), transparent);
+  }
+  #neb2 {
+    width: 1000px; height: 1000px; right: -320px; top: 820px;
+    background: radial-gradient(closest-side, rgba(34, 211, 238, 0.18), transparent);
+  }
+  #neb3 {
+    width: 820px; height: 820px; left: 160px; top: 360px;
+    background: radial-gradient(closest-side, rgba(255, 123, 54, 0.10), transparent);
+  }
+  #starField {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .star-dot {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .neb-wave {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 620px;
+    pointer-events: none;
+  }
+
+  /* Shared 3-band Shorts layout */
+  .scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: radial-gradient(120% 80% at 50% 35%, #112258 0%, #07102a 68%, #04091a 100%);
+  }
+  .upper {
+    position: absolute;
+    left: 64px; right: 64px; top: 240px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    z-index: 5;
+  }
+  .stage {
+    position: absolute;
+    left: 60px; right: 60px; top: 470px;
+    height: 730px;
+    z-index: 3;
+  }
+  .stage-bleed {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .kicker {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(13, 27, 69, 0.9);
+    border: 2px solid rgba(34, 211, 238, 0.55);
+    padding: 8px 24px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .h-main {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 96px;
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .h-cond {
+    margin: 0;
+    font-family: var(--cond);
+    font-size: 132px;
+    line-height: 0.90;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .c { color: var(--cyan); }
+  .o { color: var(--orange); }
+  .v { color: var(--violet-soft); }
+  .a { color: var(--amber); }
+
+  .pill-tag {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 800;
+    padding: 10px 26px;
+    border-radius: 14px;
+    background: rgba(7, 16, 42, 0.92);
+    border: 2.5px solid var(--cyan);
+    color: var(--ink);
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    z-index: 6;
+  }
+
+  /* Scene-specific accents */
+  #s3HeatGlow {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 980px;
+    background: radial-gradient(85% 65% at 50% 95%, rgba(255, 123, 54, 0.52) 0%, rgba(124, 58, 237, 0.25) 45%, transparent 80%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .gauge-readout {
+    font-family: var(--mono);
+    font-size: 74px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Word-by-word Captions (y: 1270..1410, strictly invisible before enterT) */
+  #caps {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+  }
+  .cap {
+    position: absolute;
+    left: 60px; right: 60px; top: 1270px;
+    text-align: center;
+    isolation: isolate;
+    font-family: var(--display);
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .cap .w {
+    display: inline-block;
+    padding: 4px 16px;
+    margin: 0 3px;
+    color: #f4f8ff;
+    text-shadow: 0 6px 22px rgba(4, 9, 26, 0.92);
+  }
+  .cap .pill {
+    position: absolute;
+    left: 0; top: 2px;
+    height: calc(100% - 4px);
+    border-radius: 16px;
+    z-index: -1;
+    background: var(--cyan);
+    box-shadow: 0 8px 30px rgba(34, 211, 238, 0.45);
+  }
+</style>
+</head>
+<body>
+
+  <!-- Separate Audio Tracks (Narration + Ducking Music + 5 SFX cues) -->
+  <audio src="assets/hd189733b/narration.mp3" data-start="0"></audio>
+  <audio id="music" src="assets/hd189733b/music.mp3" data-volume="0.38" data-fade-in="0.4" data-fade-out="1.4" data-duck="0.34" loop></audio>
+  <audio src="assets/hd189733b/sfx-glass.wav" data-start="1.32" data-duration="1.2" data-volume="0.42"></audio>
+  <audio src="assets/hd189733b/sfx-whoosh.wav" data-start="2.76" data-duration="0.65" data-volume="0.28"></audio>
+  <audio src="assets/hd189733b/sfx-heat.wav" data-start="10.80" data-duration="1.0" data-volume="0.36"></audio>
+  <audio src="assets/hd189733b/sfx-glass.wav" data-start="16.50" data-duration="1.1" data-volume="0.30"></audio>
+  <audio src="assets/hd189733b/sfx-wind.wav" data-start="21.00" data-duration="1.4" data-volume="0.40"></audio>
+  <audio src="assets/hd189733b/sfx-finale.wav" data-start="24.30" data-duration="1.8" data-volume="0.36"></audio>
+
+  <!-- Living Deep-Space Background -->
+  <div id="spaceBg">
+    <div class="nebula" id="neb1"></div>
+    <div class="nebula" id="neb2"></div>
+    <div class="nebula" id="neb3"></div>
+    <div id="starField"></div>
+    <svg class="neb-wave" viewBox="0 0 1080 620" width="1080" height="620">
+      <path d="M0,260 Q280,195 540,265 T1080,225 L1080,620 L0,620 Z" fill="#111d4a" opacity="0.65"/>
+      <path d="M0,390 Q360,330 720,395 T1080,365 L1080,620 L0,620 Z" fill="#091334" opacity="0.88"/>
+      <path d="M0,500 Q400,460 800,505 T1080,490 L1080,620 L0,620 Z" fill="#050b20"/>
+    </svg>
+  </div>
+
+  <!-- 6-Scene Narrative Sequence -->
+  <main data-sequence
+        data-cuts="0 2.86 9.36 13.96 18.97 24.26"
+        data-cut-align="middle">
+
+    <!-- SCENE 1: HOOK — BLUE PLANET + SUDDEN GLASS SHARDS (0.00 -> 2.86s) -->
+    <section class="scene" id="s1">
+      <div class="upper">
+        <div class="kicker" id="s1Kick" data-check="quick-ok">EXOPLANET DISCOVERY</div>
+        <h1 class="h-cond" id="s1Title" data-expect="in-by 0.45; hold 2.1">
+          MIGHT RAIN <span class="o">GLASS</span>
+        </h1>
+      </div>
+      <div class="stage" data-camera="push 1.07, shake 7 1.38-1.75">
+        <svg viewBox="0 0 960 730" width="960" height="730" style="overflow:visible">
+          <defs>
+            <radialGradient id="p1Grad" cx="38%" cy="40%" r="62%">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="45%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#1e1b4b"/>
+            </radialGradient>
+            <radialGradient id="starGlow1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffb347" stop-opacity="0.95"/>
+              <stop offset="45%" stop-color="#ff7b36" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ff7b36" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="p1Clip">
+              <circle cx="460" cy="390" r="245"/>
+            </clipPath>
+          </defs>
+
+          <!-- Host Star casting warm orange beam -->
+          <g id="s1Star">
+            <circle cx="775" cy="115" r="145" fill="url(#starGlow1)"/>
+            <polygon points="775,115 620,250 700,450" fill="#ff7b36" opacity="0.10"/>
+            <circle cx="775" cy="115" r="42" fill="#ff7b36"/>
+            <circle cx="775" cy="115" r="24" fill="#ffd99a"/>
+          </g>
+
+          <!-- Blue Gas Giant with Violet Rim & Swirling Bands -->
+          <circle cx="460" cy="390" r="268" fill="none" stroke="#7c3aed" stroke-width="18" opacity="0.35"/>
+          <circle cx="460" cy="390" r="245" fill="url(#p1Grad)"/>
+          <g clip-path="url(#p1Clip)">
+            <g id="s1Clouds">
+              <path d="M160,270 Q340,225 520,275 T880,255 L880,315 Q680,340 500,305 T160,320 Z" fill="#22d3ee" opacity="0.38"/>
+              <path d="M150,365 Q360,335 550,385 T880,360 L880,415 Q660,440 460,400 T150,418 Z" fill="#7c3aed" opacity="0.42"/>
+              <path d="M160,465 Q370,435 560,485 T880,455 L880,520 Q640,545 450,505 T160,525 Z" fill="#22d3ee" opacity="0.32"/>
+              <ellipse cx="520" cy="335" rx="68" ry="26" fill="#0d1b45" opacity="0.38"/>
+              <ellipse cx="520" cy="335" rx="44" ry="14" fill="#22d3ee" opacity="0.42"/>
+            </g>
+            <!-- Warm orange crescent highlight facing host star -->
+            <path d="M460,145 A245,245 0 0,1 675,510 A232,232 0 0,0 440,152 Z" fill="#ff7b36" opacity="0.90"/>
+          </g>
+          <circle cx="460" cy="390" r="246" fill="none" stroke="#22d3ee" stroke-width="4" opacity="0.5"/>
+
+          <!-- Fast-moving glass shards + diagonal motion streaks (erupt at 1.32s) -->
+          <g id="s1GlassStorm" opacity="0"></g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 2: HD 189733 b — ORBIT + 63 LIGHT-YEARS FROM EARTH (2.86 -> 9.36s) -->
+    <section class="scene" id="s2" data-transition="push-left 0.28">
+      <div class="upper">
+        <div class="kicker">HD 189733 b</div>
+        <div style="position:relative; width:100%; height:115px; display:grid; place-items:center">
+          <h2 class="h-main" id="s2T1" style="position:absolute; font-size:90px; white-space:nowrap" data-expect="in-by 3.45; hold 2.2">
+            DEEP <span class="c">BLUE</span> GIANT
+          </h2>
+          <h2 class="h-main" id="s2T2" style="position:absolute; font-size:88px; white-space:nowrap; opacity:0" data-expect="in-by 6.45; hold 2.2">
+            <span class="o" id="s2LyCount">0</span> LIGHT-YEARS
+          </h2>
+        </div>
+      </div>
+      <div class="stage" data-camera="push 1.05">
+        <svg viewBox="0 0 960 730" width="960" height="730" style="overflow:visible">
+          <defs>
+            <radialGradient id="p2Grad" cx="38%" cy="38%" r="65%">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="55%" stop-color="#1d4ed8"/>
+              <stop offset="100%" stop-color="#1e1b4b"/>
+            </radialGradient>
+            <clipPath id="p2Clip">
+              <circle cx="0" cy="0" r="88"/>
+            </clipPath>
+          </defs>
+
+          <!-- Sub-beat 2A: Orbital system around animated host star -->
+          <g id="s2OrbitView">
+            <ellipse cx="480" cy="365" rx="345" ry="155" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="14 14" opacity="0.7"/>
+            <ellipse cx="480" cy="365" rx="345" ry="155" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.35"/>
+            <path id="s2OrbitPath" d="M135,365 A345,155 0 1,1 825,365 A345,155 0 1,1 135,365" fill="none" stroke="none"/>
+
+            <!-- Animated Orange Star in Center -->
+            <g id="s2Star">
+              <circle cx="480" cy="365" r="130" fill="#ff7b36" opacity="0.18"/>
+              <circle cx="480" cy="365" r="85" fill="#ff7b36" opacity="0.35"/>
+              <circle cx="480" cy="365" r="56" fill="#ff7b36"/>
+              <circle cx="480" cy="365" r="34" fill="#ffd99a"/>
+            </g>
+
+            <!-- Orbiting Gas Giant -->
+            <g id="s2Orbiter">
+              <circle cx="0" cy="0" r="100" fill="#7c3aed" opacity="0.3"/>
+              <circle cx="0" cy="0" r="88" fill="url(#p2Grad)"/>
+              <g clip-path="url(#p2Clip)">
+                <path d="M-110,-32 Q-20,-52 70,-28 L90,-6 Q0,-26 -110,-6 Z" fill="#22d3ee" opacity="0.45"/>
+                <path d="M-110,18 Q-10,-4 85,22 L90,46 Q-5,24 -110,44 Z" fill="#7c3aed" opacity="0.45"/>
+              </g>
+              <circle cx="0" cy="0" r="88" fill="none" stroke="#22d3ee" stroke-width="4"/>
+            </g>
+          </g>
+
+          <!-- Sub-beat 2B: 63 Light-Years Distance Arc (Earth -> HD 189733 b) -->
+          <g id="s2DistView" opacity="0">
+            <path d="M135,515 Q480,155 825,225" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="10 12" opacity="0.35"/>
+            <path id="s2LightArc" d="M135,515 Q480,155 825,225" fill="none" stroke="#ffb347" stroke-width="8" stroke-linecap="round"/>
+
+            <!-- Earth Node -->
+            <g id="s2Earth" transform="translate(135, 515)">
+              <circle cx="0" cy="0" r="54" fill="#22d3ee" opacity="0.24"/>
+              <circle cx="0" cy="0" r="36" fill="#2563eb" stroke="#22d3ee" stroke-width="5"/>
+              <path d="M-16,-10 Q0,-22 14,-8 Q6,6 -12,12 Z" fill="#22d3ee" opacity="0.75"/>
+              <text x="0" y="76" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">EARTH</text>
+            </g>
+
+            <!-- Target Exoplanet Node -->
+            <g id="s2Target" transform="translate(825, 225)">
+              <circle cx="0" cy="0" r="88" fill="#7c3aed" opacity="0.28"/>
+              <circle cx="0" cy="0" r="68" fill="url(#p2Grad)" stroke="#ff7b36" stroke-width="5"/>
+              <text x="0" y="108" text-anchor="middle" fill="#ff7b36" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">HD 189733 b</text>
+            </g>
+          </g>
+        </svg>
+        <div class="pill-tag" id="s2Badge" style="left:50%; bottom:32px; transform:translateX(-50%); border-color:#7c3aed;">GAS GIANT · CLOSE ORBIT</div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: SCORCHING 1,000°C ATMOSPHERE (9.36 -> 13.96s) -->
+    <section class="scene" id="s3" data-transition="cover-up 0.26">
+      <div id="s3HeatGlow"></div>
+      <div class="upper">
+        <div class="kicker" style="color:var(--orange); border-color:rgba(255,123,54,0.6)">THERMAL PROFILE</div>
+        <div style="position:relative; width:100%; height:115px; display:grid; place-items:center">
+          <h2 class="h-main" id="s3T1" style="position:absolute; font-size:90px; white-space:nowrap" data-expect="in-by 9.95; hold 1.3">
+            LOOKS <span class="c">CALM</span>
+          </h2>
+          <h2 class="h-main" id="s3T2" style="position:absolute; font-size:90px; white-space:nowrap; opacity:0" data-expect="in-by 12.1; hold 1.5">
+            <span class="o">SCORCHING</span> HEAT
+          </h2>
+        </div>
+      </div>
+      <div class="stage" data-camera="push 1.06">
+        <svg viewBox="0 0 960 730" width="960" height="730" style="overflow:visible">
+          <defs>
+            <linearGradient id="heatWaveGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#ff7b36" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#ffb347" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Layered curving planetary horizon & thermal flames -->
+          <path id="s3Strata1" d="M-40,420 Q480,315 1000,420 L1000,760 L-40,760 Z" fill="#1d4ed8" opacity="0.55"/>
+          <path id="s3Strata2" d="M-40,470 Q480,375 1000,470 L1000,760 L-40,760 Z" fill="#7c3aed" opacity="0.55"/>
+          <path id="s3ThermalBase" d="M-40,545 Q240,455 480,535 T1000,520 L1000,760 L-40,760 Z" fill="url(#heatWaveGrad)" opacity="0"/>
+
+          <!-- Animated rising thermal wave arcs (flanking the gauge cleanly) -->
+          <g id="s3HeatLines" opacity="0">
+            <path d="M125,620 Q95,510 155,415 T130,225" fill="none" stroke="#ff7b36" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
+            <path d="M235,640 Q265,530 215,435 T245,275" fill="none" stroke="#ffb347" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+            <path d="M725,640 Q695,530 745,435 T715,275" fill="none" stroke="#ffb347" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+            <path d="M835,620 Q805,510 865,415 T840,225" fill="none" stroke="#ff7b36" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
+          </g>
+
+          <!-- Circular Thermal Gauge -->
+          <g id="s3Gauge" transform="translate(480, 265)">
+            <circle cx="0" cy="0" r="185" fill="#07102a" fill-opacity="0.96" stroke="#1e3a8a" stroke-width="16"/>
+            <circle cx="0" cy="0" r="185" fill="none" stroke="#22d3ee" stroke-width="16" stroke-dasharray="1162" stroke-dashoffset="0" opacity="0.25"/>
+            <path id="s3TempArc" d="M-158,96 A185,185 0 1,1 158,96" fill="none" stroke="#ff7b36" stroke-width="18" stroke-linecap="round"/>
+            <text id="s3TempNum" x="0" y="18" text-anchor="middle" fill="#ffb347" class="gauge-readout">200°C</text>
+            <text x="0" y="72" text-anchor="middle" fill="#9eb8e8" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700">ATMOSPHERE PEAK</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 4: SILICATE PARTICLES CONDENSING INTO GLASS DROPLETS (13.96 -> 18.97s) -->
+    <section class="scene" id="s4" data-transition="push-up 0.24">
+      <div class="upper">
+        <div class="kicker" style="color:var(--violet-soft); border-color:rgba(168,85,247,0.6)">ATMOSPHERIC MODEL</div>
+        <div style="position:relative; width:100%; height:115px; display:grid; place-items:center">
+          <h2 class="h-main" id="s4T1" style="position:absolute; font-size:90px; white-space:nowrap" data-expect="in-by 14.5; hold 1.6">
+            <span class="o">SILICATE</span> PARTICLES
+          </h2>
+          <h2 class="h-main" id="s4T2" style="position:absolute; font-size:84px; white-space:nowrap; opacity:0" data-expect="in-by 17.0; hold 1.5">
+            POSSIBLE <span class="c">GLASS</span> DROPLETS
+          </h2>
+        </div>
+      </div>
+      <div class="stage" data-camera="push 1.05">
+        <svg viewBox="0 0 960 730" width="960" height="730" style="overflow:visible">
+          <!-- Layered atmospheric cross-section (Style Frame 2 DNA) -->
+          <path d="M-40,120 Q480,55 1000,120 L1000,760 L-40,760 Z" fill="#4c1d95" opacity="0.55"/>
+          <path d="M-40,210 Q480,140 1000,210 L1000,760 L-40,760 Z" fill="#1d4ed8" opacity="0.72"/>
+          <path d="M-40,335 Q480,275 1000,335 L1000,760 L-40,760 Z" fill="#22d3ee" opacity="0.28"/>
+          <path d="M-40,515 Q480,445 1000,515 L1000,760 L-40,760 Z" fill="#0d1b45" opacity="0.92"/>
+          <path d="M-40,545 Q480,480 1000,545 L1000,760 L-40,760 Z" fill="#ff7b36" opacity="0.25"/>
+
+          <!-- Rising Silicate Dust Specks (SiO2) -->
+          <g id="s4Dust"></g>
+
+          <!-- Condensed Faceted Glass Droplets -->
+          <g id="s4Droplets"></g>
+        </svg>
+        <div class="pill-tag" id="s4Badge" style="left:50%; bottom:34px; transform:translateX(-50%); border-color:#a855f7; color:#22d3ee;">INFERRED CONDENSATION · SiO₂</div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: 5,400 MPH SIDEWAYS GLASS STORM (18.97 -> 24.26s) -->
+    <section class="scene" id="s5" data-transition="push-left 0.24">
+      <div class="upper">
+        <div class="kicker" style="color:var(--cyan); border-color:rgba(34,211,238,0.6)">WIND VELOCITY</div>
+        <div style="position:relative; width:100%; height:115px; display:grid; place-items:center">
+          <h2 class="h-main" id="s5T1" style="position:absolute; font-size:90px; white-space:nowrap" data-expect="in-by 19.55; hold 1.6">
+            <span class="c" id="s5Mph">0</span> MPH WINDS
+          </h2>
+          <h2 class="h-main" id="s5T2" style="position:absolute; font-size:88px; white-space:nowrap; opacity:0" data-expect="in-by 22.0; hold 1.8">
+            <span class="o">SIDEWAYS</span> STORM
+          </h2>
+        </div>
+      </div>
+      <div class="stage" data-camera="push 1.06, shake 8 1.8-3.8">
+        <svg viewBox="0 0 960 730" width="960" height="730" style="overflow:visible">
+          <defs>
+            <linearGradient id="limb5" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#1d4ed8"/>
+              <stop offset="80%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <!-- Sweeping Planet Limb on Left Edge (Style Frame 3 DNA) -->
+          <path d="M-90,10 Q250,365 -90,720 Z" fill="url(#limb5)" opacity="0.9"/>
+          <path d="M-90,10 Q250,365 -90,720" fill="none" stroke="#22d3ee" stroke-width="10"/>
+
+          <!-- High-speed Wind Ribbons blasting left -> right -->
+          <g id="s5Ribbons">
+            <path id="s5R1" d="M60,180 Q380,120 660,190 T1060,160" fill="none" stroke="#22d3ee" stroke-width="24" stroke-linecap="round" opacity="0.82"/>
+            <path id="s5R2" d="M90,295 Q420,350 700,285 T1060,310" fill="none" stroke="#7c3aed" stroke-width="28" stroke-linecap="round" opacity="0.78"/>
+            <path id="s5R3" d="M110,415 Q430,365 730,425 T1060,400" fill="none" stroke="#ff7b36" stroke-width="20" stroke-linecap="round" opacity="0.85"/>
+            <path id="s5R4" d="M75,540 Q400,595 710,535 T1060,555" fill="none" stroke="#22d3ee" stroke-width="18" stroke-linecap="round" opacity="0.72"/>
+          </g>
+
+          <!-- Sideways Flying Faceted Glass Needles + Motion Trails -->
+          <g id="s5Needles"></g>
+        </svg>
+        <div class="pill-tag" id="s5Badge" style="left:50%; bottom:34px; transform:translateX(-50%); border-color:#ff7b36; color:#ffb347;">POSSIBLE HORIZONTAL GLASS RAIN</div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: FINALE — BEAUTIFUL BLUE WORLD, EXTREME WEATHER (24.26 -> 29.20s) -->
+    <section class="scene" id="s6" data-transition="push-up 0.26">
+      <div class="upper">
+        <div class="kicker" id="s6Kick">HD 189733 b</div>
+        <div style="position:relative; width:100%; height:120px; display:grid; place-items:center">
+          <h2 class="h-cond" id="s6T1" style="position:absolute; font-size:112px; white-space:nowrap" data-expect="in-by 24.9; hold 1.2">
+            BEAUTIFUL <span class="c">BLUE WORLD</span>
+          </h2>
+          <h2 class="h-cond" id="s6T2" style="position:absolute; font-size:112px; white-space:nowrap; opacity:0" data-expect="in-by 26.8; hold 2.0">
+            EXTREME <span class="o">WEATHER</span>
+          </h2>
+        </div>
+      </div>
+      <div class="stage" data-camera="push 1.07">
+        <svg viewBox="0 0 960 730" width="960" height="730" style="overflow:visible">
+          <defs>
+            <radialGradient id="p6Grad" cx="38%" cy="40%" r="62%">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="48%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#1e1b4b"/>
+            </radialGradient>
+            <clipPath id="p6Clip">
+              <circle cx="480" cy="390" r="240"/>
+            </clipPath>
+          </defs>
+          <!-- Distant Orange Star -->
+          <circle cx="805" cy="115" r="78" fill="#ff7b36" opacity="0.22"/>
+          <circle cx="805" cy="115" r="30" fill="#ff7b36"/>
+          <circle cx="805" cy="115" r="16" fill="#ffd99a"/>
+
+          <!-- Serene Blue Planet with Violet Aura -->
+          <circle cx="480" cy="390" r="268" fill="none" stroke="#7c3aed" stroke-width="16" opacity="0.40"/>
+          <circle cx="480" cy="390" r="240" fill="url(#p6Grad)"/>
+          <g clip-path="url(#p6Clip)">
+            <g id="s6Clouds">
+              <path d="M180,280 Q360,235 540,285 T900,265 L900,320 Q700,345 520,310 T180,325 Z" fill="#22d3ee" opacity="0.38"/>
+              <path d="M170,400 Q370,365 560,410 T900,385 L900,445 Q680,470 480,430 T170,450 Z" fill="#7c3aed" opacity="0.40"/>
+              <path d="M180,505 Q390,475 580,520 T900,490 L900,555 Q660,575 470,535 T180,555 Z" fill="#22d3ee" opacity="0.30"/>
+            </g>
+            <path d="M480,150 A240,240 0 0,1 690,510 A228,228 0 0,0 460,157 Z" fill="#ff7b36" opacity="0.88"/>
+          </g>
+          <circle cx="480" cy="390" r="242" fill="none" stroke="#22d3ee" stroke-width="4" opacity="0.55"/>
+
+          <!-- Subtle shimmering glass orbit glint + expanding cosmic ring -->
+          <circle id="s6Ring" cx="480" cy="390" r="275" fill="none" stroke="#22d3ee" stroke-width="4" stroke-dasharray="28 22" opacity="0.55"/>
+          <g id="s6Glints"></g>
+        </svg>
+        <div class="pill-tag" id="s6Badge" style="left:50%; bottom:30px; transform:translateX(-50%); border-color:#22d3ee;">63 LIGHT-YEARS AWAY · SCORCHING GAS GIANT</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Word-Synchronized Captions -->
+  <div id="caps" data-check="pace-ignore quick-ok"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+// 1. Living Starfield + Nebula Drift
+gm.to('#neb1', { x: 160, y: 120, scale: 1.12, duration: 5.5, ease: 'sine.inOut', repeat: -1, yoyo: true });
+gm.to('#neb2', { x: -150, y: -120, scale: 1.1, duration: 6.0, ease: 'sine.inOut', repeat: -1, yoyo: true });
+
+const starField = $('#starField');
+const stars = Array.from({ length: 42 }, (_, i) => {
+  const el = document.createElement('i');
+  el.className = 'star-dot';
+  el.setAttribute('data-check', 'overlap-ok');
+  const sz = 3 + (i % 4) * 2;
+  el.style.width = `${sz}px`;
+  el.style.height = `${sz}px`;
+  el.style.background = i % 7 === 0 ? 'var(--orange)' : (i % 3 === 0 ? 'var(--cyan)' : '#f4f8ff');
+  starField.append(el);
+  const ry = gm.random('sty' + i);
+  const yPos = ry < 0.25 ? 40 + ry * 680 : 480 + (ry - 0.25) * 1850;
+  return {
+    el,
+    x: gm.random('stx' + i) * 1040 + 20,
+    y: yPos,
+    speed: 6 + gm.random('stv' + i) * 14,
+    phase: gm.random('stp' + i) * 6.28,
+  };
+});
+gm.onFrame((t) => {
+  stars.forEach((s) => {
+    const px = gm.wrap(s.x - t * s.speed, -10, 1090);
+    s.el.style.transform = `translate(${px.toFixed(1)}px, ${s.y.toFixed(1)}px)`;
+    s.el.style.opacity = (0.28 + 0.68 * (0.5 + 0.5 * Math.sin(t * 2.4 + s.phase))).toFixed(2);
+  });
+});
+
+// Helper: create faceted glass diamond polygon + motion streak
+function makeGlassShard(parent, cx, cy, size, angleDeg, color = '#e0f2fe') {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${angleDeg})`);
+  const trail = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  trail.setAttribute('x1', -size * 3.8);
+  trail.setAttribute('y1', '0');
+  trail.setAttribute('x2', -size * 0.4);
+  trail.setAttribute('y2', '0');
+  trail.setAttribute('stroke', '#22d3ee');
+  trail.setAttribute('stroke-width', Math.max(2.5, size * 0.16));
+  trail.setAttribute('stroke-linecap', 'round');
+  trail.setAttribute('opacity', '0.72');
+
+  const body = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+  body.setAttribute('points', `${size * 1.3},0 0,${-size * 0.45} ${-size * 0.9},0 0,${size * 0.45}`);
+  body.setAttribute('fill', color);
+  body.setAttribute('stroke', '#f4f8ff');
+  body.setAttribute('stroke-width', '2');
+
+  const facet = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+  facet.setAttribute('points', `${size * 1.3},0 0,${-size * 0.45} ${-size * 0.2},0`);
+  facet.setAttribute('fill', '#ffffff');
+  facet.setAttribute('opacity', '0.65');
+
+  g.append(trail, body, facet);
+  parent.appendChild(g);
+  return g;
+}
+
+// 2. Scene 1: Blue Planet suddenly covered in fast-moving glass shards
+const s1Storm = $('#s1GlassStorm');
+const s1Shards = Array.from({ length: 20 }, (_, i) => {
+  const sx = 60 + (i % 5) * 185 + gm.random('s1x' + i) * 60;
+  const sy = 130 + Math.floor(i / 5) * 135 + gm.random('s1y' + i) * 55;
+  const sz = 16 + (i % 4) * 7;
+  const el = makeGlassShard(s1Storm, sx, sy, sz, 28, i % 3 === 0 ? '#a5f3fc' : '#e0f2fe');
+  return { el, sx, sy, spd: 520 + (i % 4) * 170 };
+});
+gm.timeline('#s1')
+  .from('#s1Kick', { y: -25, opacity: 0, duration: 0.32, ease: 'expo.out' }, 0.04)
+  .from('#s1Title', { y: 40, opacity: 0, duration: 0.38, ease: 'expo.out' }, 0.08)
+  .fromTo('#s1Star', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: 'back.out(1.6)' }, 0.12)
+  .to('#s1GlassStorm', { opacity: 1, duration: 0.22, ease: 'expo.out' }, 1.28);
+gm.burst('#s1', { at: 1.35, kind: 'sparks', x: '48%', y: '54%', count: 48, colors: ['#22d3ee', '#f4f8ff', '#a855f7'], speed: 1100, duration: 0.9 });
+gm.onFrame('#s1', (local) => {
+  $('#s1Clouds').style.transform = `translateX(${(Math.sin(local * 1.6) * 26).toFixed(1)}px)`;
+  if (local >= 1.25) {
+    const dt = local - 1.25;
+    s1Shards.forEach((sh) => {
+      const dx = gm.wrap(dt * sh.spd, -180, 960);
+      const dy = dx * 0.53;
+      sh.el.setAttribute('transform', `translate(${(sh.sx + dx - 280).toFixed(1)}, ${(sh.sy + dy - 140).toFixed(1)}) rotate(28)`);
+    });
+  }
+});
+
+// 3. Scene 2: HD 189733 b Orbit -> 63 Light-Years Arc (cleanly landed by 6.35s)
+gm.path.travel('#s2Orbiter', '#s2OrbitPath', { stops: [[0, 0], [3.1, 0.56]], ease: 'sine.inOut' });
+gm.timeline('#s2')
+  .from('#s2T1', { y: 35, opacity: 0, duration: 0.34, ease: 'expo.out' }, 0.08)
+  .from('#s2Badge', { y: 24, opacity: 0, duration: 0.32, ease: 'out-quart' }, 0.20)
+  .to('#s2OrbitView', { opacity: 0, scale: 0.92, duration: 0.30, ease: 'in-quad' }, 2.75)
+  .to('#s2T1', { y: -35, opacity: 0, duration: 0.22, ease: 'in-quad' }, 2.75)
+  .fromTo('#s2T2', { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: 'expo.out' }, 3.05)
+  .fromTo('#s2DistView', { opacity: 0 }, { opacity: 1, duration: 0.34, ease: 'out-quart' }, 3.05)
+  .fromTo('#s2LightArc', { draw: 0 }, { draw: 1, duration: 1.55, ease: 'out-cubic' }, 3.20);
+gm.onFrame('#s2', (local) => {
+  const starPulse = 1 + 0.10 * Math.sin(local * 4.5);
+  $('#s2Star').style.transform = `scale(${starPulse.toFixed(3)})`;
+  $('#s2Star').style.transformOrigin = '480px 365px';
+  const ly = Math.round(gm.interpolate(local, [3.15, 4.75], [0, 63], { easing: 'out-cubic' }));
+  const el = $('#s2LyCount');
+  if (el) el.textContent = String(ly);
+});
+
+// 4. Scene 3: Calm -> Scorching 1,000 C Thermal Swell
+const t3 = gm.timing('#s3').start;
+const w1000 = gm.word('1000') - t3;
+gm.timeline('#s3')
+  .from('#s3T1', { y: 35, opacity: 0, duration: 0.34, ease: 'expo.out' }, 0.08)
+  .to('#s3T1', { y: -35, opacity: 0, duration: 0.24, ease: 'in-quad' }, Math.max(1.8, w1000 - 1.0))
+  .fromTo('#s3T2', { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: 'expo.out' }, Math.max(2.05, w1000 - 0.72))
+  .to('#s3HeatGlow', { opacity: 1, duration: 1.2, ease: 'out-cubic' }, 1.2)
+  .to('#s3ThermalBase', { opacity: 0.95, duration: 1.0, ease: 'out-cubic' }, 1.2)
+  .to('#s3HeatLines', { opacity: 1, duration: 0.7, ease: 'out-cubic' }, 1.4)
+  .fromTo('#s3TempArc', { draw: 0.15 }, { draw: 0.92, duration: 1.85, ease: 'out-cubic' }, Math.max(1.5, w1000 - 1.15));
+gm.onFrame('#s3', (local) => {
+  const startT = Math.max(1.5, w1000 - 1.15);
+  const temp = Math.round(gm.interpolate(local, [startT, startT + 1.85], [200, 1000], { easing: 'out-cubic' }));
+  const el = $('#s3TempNum');
+  if (el) el.textContent = temp.toLocaleString('en-US') + '°C';
+  $('#s3HeatLines').style.transform = `translateY(${(Math.sin(local * 5.2) * 14).toFixed(1)}px)`;
+});
+
+// 5. Scene 4: Silicate Particles Condensing into Glass Droplets
+const t4 = gm.timing('#s4').start;
+const wCond = gm.word('condense') - t4;
+const s4DustG = $('#s4Dust');
+const s4DropG = $('#s4Droplets');
+const dustNodes = Array.from({ length: 24 }, (_, i) => {
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  const cx = 110 + (i % 6) * 145 + gm.random('dx' + i) * 40;
+  const cy = 480 - Math.floor(i / 6) * 75 + gm.random('dy' + i) * 30;
+  c.setAttribute('cx', cx);
+  c.setAttribute('cy', cy);
+  c.setAttribute('r', 5 + (i % 3) * 3);
+  c.setAttribute('fill', i % 2 === 0 ? '#ffb347' : '#ff7b36');
+  s4DustG.appendChild(c);
+  return { el: c, cx, cy, ph: i * 0.6 };
+});
+const dropNodes = Array.from({ length: 12 }, (_, i) => {
+  const cx = 150 + (i % 4) * 215 + (i % 2) * 35;
+  const cy = 185 + Math.floor(i / 4) * 105;
+  const el = makeGlassShard(s4DropG, cx, cy, 28 + (i % 3) * 7, -90, '#e0f2fe');
+  el.setAttribute('opacity', '0');
+  return { el, cx, cy, ph: i * 0.8 };
+});
+gm.timeline('#s4')
+  .from('#s4T1', { y: 35, opacity: 0, duration: 0.34, ease: 'expo.out' }, 0.08)
+  .to('#s4T1', { y: -35, opacity: 0, duration: 0.24, ease: 'in-quad' }, Math.max(2.0, wCond - 0.35))
+  .fromTo('#s4T2', { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: 'expo.out' }, Math.max(2.26, wCond - 0.05))
+  .from('#s4Badge', { y: 24, opacity: 0, duration: 0.34, ease: 'out-quart' }, 0.25)
+  .to('#s4Dust', { opacity: 0.25, duration: 0.9, ease: 'in-out-sine' }, Math.max(2.1, wCond - 0.2))
+  .to('#s4Droplets g', { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.7)', stagger: 0.06 }, Math.max(2.2, wCond - 0.1));
+gm.onFrame('#s4', (local) => {
+  dustNodes.forEach((d) => {
+    const dy = -local * 26 + Math.sin(local * 3.2 + d.ph) * 10;
+    d.el.setAttribute('transform', `translate(0, ${dy.toFixed(1)})`);
+  });
+  dropNodes.forEach((dr) => {
+    const dy = Math.sin(local * 2.8 + dr.ph) * 10;
+    dr.el.setAttribute('transform', `translate(${dr.cx}, ${(dr.cy + dy).toFixed(1)}) rotate(-90)`);
+  });
+});
+
+// 6. Scene 5: 5,400 MPH Sideways Glass Storm
+const t5 = gm.timing('#s5').start;
+const wSide = gm.word('sideways') - t5;
+const s5NeedlesG = $('#s5Needles');
+const needles = Array.from({ length: 18 }, (_, i) => {
+  const x0 = -120 + (i % 6) * 200;
+  const y0 = 135 + Math.floor(i / 6) * 175 + (i % 2) * 45;
+  const sz = 18 + (i % 4) * 7;
+  const el = makeGlassShard(s5NeedlesG, x0, y0, sz, 0, i % 3 === 0 ? '#c4b5fd' : '#e0f2fe');
+  return { el, x0, y0, spd: 820 + (i % 5) * 210 };
+});
+gm.timeline('#s5')
+  .from('#s5T1', { y: 35, opacity: 0, duration: 0.34, ease: 'expo.out' }, 0.08)
+  .to('#s5T1', { y: -35, opacity: 0, duration: 0.22, ease: 'in-quad' }, 2.35)
+  .fromTo('#s5T2', { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: 'expo.out' }, 2.60)
+  .fromTo(['#s5R1', '#s5R2', '#s5R3', '#s5R4'], { draw: 0 }, { draw: 1, duration: 0.75, ease: 'out-cubic', stagger: 0.08 }, 0.25)
+  .from('#s5Badge', { y: 24, opacity: 0, duration: 0.34, ease: 'out-quart' }, 0.35);
+gm.onFrame('#s5', (local) => {
+  const mph = Math.round(gm.interpolate(local, [0.25, 2.05], [0, 5400], { easing: 'out-cubic' }));
+  const el = $('#s5Mph');
+  if (el) el.textContent = mph.toLocaleString('en-US');
+  needles.forEach((n) => {
+    const x = gm.wrap(n.x0 + local * n.spd, -180, 1140);
+    n.el.setAttribute('transform', `translate(${x.toFixed(1)}, ${n.y0}) rotate(0)`);
+  });
+});
+
+// 7. Scene 6: Finale — Serene Blue Planet + Extreme Weather Hold
+const s6GlintsG = $('#s6Glints');
+const glints = Array.from({ length: 10 }, (_, i) => {
+  const cx = 190 + (i % 5) * 145;
+  const cy = 230 + Math.floor(i / 5) * 290;
+  const el = makeGlassShard(s6GlintsG, cx, cy, 14 + (i % 3) * 4, 18, '#e0f2fe');
+  return { el, cx, cy, spd: 320 + (i % 3) * 110 };
+});
+gm.timeline('#s6')
+  .from('#s6Kick', { y: -25, opacity: 0, duration: 0.32, ease: 'expo.out' }, 0.06)
+  .from('#s6T1', { y: 40, opacity: 0, duration: 0.36, ease: 'expo.out' }, 0.12)
+  .to('#s6T1', { y: -35, opacity: 0, duration: 0.22, ease: 'in-quad' }, 2.35)
+  .fromTo('#s6T2', { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: 'expo.out' }, 2.60)
+  .from('#s6Badge', { y: 24, opacity: 0, duration: 0.36, ease: 'out-quart' }, 0.35);
+gm.onFrame('#s6', (local) => {
+  $('#s6Clouds').style.transform = `translateX(${(Math.sin(local * 1.4) * 32).toFixed(1)}px)`;
+  const ring = $('#s6Ring');
+  if (ring) ring.style.transform = `rotate(${(local * 24).toFixed(1)}deg)`;
+  if (ring) ring.style.transformOrigin = '480px 390px';
+  glints.forEach((g) => {
+    const x = gm.wrap(g.cx + local * g.spd, 120, 860);
+    g.el.setAttribute('transform', `translate(${x.toFixed(1)}, ${g.cy}) rotate(18)`);
+  });
+});
+
+// 8. Word-Synchronized Animated Captions (strictly hidden before enterT, zero overlap)
+gm.wait(fetch('assets/hd189733b/words.json').then((r) => r.json()).then((rawWords) => {
+  const words = rawWords.map((w) => ({ text: w.word, start: w.start, end: w.end }));
+  const phrases = [[]];
+  words.forEach((w, i) => {
+    const cur = phrases.at(-1);
+    const prev = words[i - 1];
+    const charsSoFar = cur.reduce((sum, x) => sum + x.text.length + 1, 0);
+    if (
+      cur.length &&
+      (cur.length >= 3 ||
+        charsSoFar + w.text.length > 20 ||
+        (prev && w.start - prev.end > 0.22))
+    ) {
+      phrases.push([]);
+    }
+    phrases.at(-1).push(w);
+  });
+
+  const capsEl = $('#caps');
+  const capDivs = phrases.map((ph) => {
+    const el = document.createElement('div');
+    el.className = 'cap';
+    el.innerHTML = '<i class="pill"></i>' + ph.map((w) => `<span class="w">${w.text}</span>`).join(' ');
+    capsEl.append(el);
+    return el;
+  });
+
+  return document.fonts.ready.then(() => {
+    const tl = gm.timeline('#caps', { global: true });
+    const exitTimes = phrases.map((ph, p) => {
+      const next = phrases[p + 1];
+      if (!next) return { at: ph.at(-1).end + 0.35, dur: 0.16 };
+      const gap = next[0].start - ph.at(-1).end;
+      if (gap >= 0.16) return { at: next[0].start - 0.10, dur: 0.06 };
+      return { at: ph.at(-1).end, dur: 0.03 };
+    });
+
+    phrases.forEach((ph, p) => {
+      const el = capDivs[p];
+      const spans = el.querySelectorAll('.w');
+      const pill = el.querySelector('.pill');
+      const box = (i) => ({ x: spans[i].offsetLeft - 7, width: spans[i].offsetWidth + 14 });
+      const prevFinish = p > 0 ? exitTimes[p - 1].at + exitTimes[p - 1].dur : 0;
+      const enterT = p > 0 ? Math.max(prevFinish + 0.008, ph[0].start - 0.04) : Math.max(0.01, ph[0].start - 0.04);
+
+      const wOn = [];
+      ph.forEach((w, i) => {
+        if (i === 0) wOn.push(enterT);
+        else wOn.push(Math.max(wOn[i - 1] + 0.055, w.start - 0.025));
+      });
+
+      tl.set(el, { opacity: 0 }, 0);
+      tl.fromTo(el, { opacity: 0, y: 12, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.06, ease: 'out-expo' }, enterT);
+      tl.set(pill, { ...box(0) }, enterT);
+      tl.set(spans[0], { color: '#07102a' }, enterT);
+
+      ph.forEach((w, i) => {
+        if (i > 0) {
+          tl.to(spans[i - 1], { color: '#f4f8ff', duration: 0.02 }, wOn[i]);
+          tl.to(pill, { ...box(i), duration: 0.045, ease: 'out-expo' }, wOn[i]);
+          tl.to(spans[i], { color: '#07102a', duration: 0.02 }, wOn[i] + 0.02);
+        }
+      });
+
+      const ex = exitTimes[p];
+      tl.to(el, { y: -18, opacity: 0, duration: ex.dur, ease: 'power2.in' }, ex.at);
+    });
+  });
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "VideoManifest",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "channel": { "type": "string" },
+    "status": { 
+      "type": "string",
+      "enum": ["concept", "scripted", "audio_ready", "code_built", "rendered", "qc_passed", "scheduled", "published"]
+    },
+    "topic": {
+      "type": "object",
+      "properties": {
+        "title_working": { "type": "string" },
+        "subject": { "type": "string" },
+        "narrator": { "type": "string" },
+        "genre_or_style": { "type": "string" },
+        "verified_sources": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title_working", "subject"]
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "script": { "type": "string" },
+        "target_duration_sec": { "type": "number" },
+        "has_humor": { "type": "boolean" }
+      }
+    },
+    "technical": {
+      "type": "object",
+      "properties": {
+        "engine": { "type": "string" },
+        "resolution": { "type": "array", "items": { "type": "number" } },
+        "fps": { "type": "number" },
+        "duration_frames": { "type": "number" }
+      }
+    },
+    "upload": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "privacy": { "type": "string" },
+        "scheduled_time_utc": { "type": ["string", "null"] },
+        "youtube_id": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "required": ["id", "channel", "status", "topic"]
+}

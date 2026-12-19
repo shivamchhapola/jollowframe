@@ -1,0 +1,55 @@
+{
+  "id": "trh-002-hd189733b",
+  "channel": "teeny-tiny-rabbit-holes",
+  "status": "published",
+  "topic": {
+    "title_working": "This Planet Might Have Glass Rain",
+    "subject": "Exoplanet extreme winds and silicate particles",
+    "narrator": "deep-cosmic-host",
+    "genre_or_style": "stylized-3d-space",
+    "verified_sources": [
+      "NASA Exoplanet Exploration"
+    ]
+  },
+  "content": {
+    "script": "Imagine a world where it rains glass sideways...",
+    "target_duration_sec": 30,
+    "has_humor": false
+  },
+  "technical": {
+    "engine": "givemotion",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 60,
+    "duration_frames": 1800
+  },
+  "upload": {
+    "title": "This Planet Might Have Glass Rain",
+    "description": "A beautiful blue planet with some truly terrifying weather.\n\nHD 189733 b is a gas giant about 63 light-years away. Its atmosphere is scorching hot, and scientists think silicate particles could form tiny glass droplets carried sideways by winds reaching thousands of miles per hour.\n\nSpace is stranger than you think.\n\nSubscribe to Tiny Rabbit Holes for more strange science and discoveries.\n\n#Space #Exoplanets #Shorts",
+    "tags": [
+      "HD 189733 b",
+      "glass rain planet",
+      "exoplanets",
+      "strange planets",
+      "space facts",
+      "astronomy",
+      "universe facts",
+      "NASA discoveries",
+      "science shorts",
+      "planets beyond our solar system"
+    ],
+    "privacy": "public",
+    "scheduled_time_utc": null,
+    "youtube_id": "YNc8Z_q7MYk",
+    "categoryId": "27",
+    "youtube_thumbnail_url": "https://i.ytimg.com/vi/YNc8Z_q7MYk/maxresdefault.jpg",
+    "stats": {
+      "viewCount": 599,
+      "likeCount": 9,
+      "commentCount": 0
+    },
+    "last_synced_utc": "2026-12-19T07:00:32.217Z"
+  }
+}

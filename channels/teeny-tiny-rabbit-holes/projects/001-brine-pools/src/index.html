@@ -1,0 +1,1307 @@
+<!doctype html>
+<!-- DIRECTION
+  Look: Modern minimalist 2D motion graphics and flat vector ocean-science diagrams in deep navy (#061326),
+        cyan (#22d3ee), turquoise (#14b8a6), coral (#ff5d6c), and yellow (#ffd23f), with stylized duotone
+        ROV documentary viewfinder inserts. No photorealism, no 3D, no whiteboard style.
+  Type: Space Grotesk 700 and Bebas Neue 400 for bold kinetic headlines (88-200px), Inter 700/800 for
+        diagrams and word-synced captions (68px), JetBrains Mono 700 for depth/salinity telemetry (>=30px).
+  Layout: Full-bleed 9:16 vertical ocean canvas (safe zone top 220px, bottom 380px, sides 60px).
+        Upper Band (y 245-465) = kinetic headlines/badges;
+        Center Stage (y 475-1185) = full-width flat-vector diagrams, illustrations, and ROV inserts;
+        Caption Band (y 1265-1420) = crisp word-by-word highlight-pill captions;
+        Lower Abyssal Floor (y 1200-1920) = subtle layered seafloor strata and depth texture (zero key text in bottom 380px).
+  Motion: Crisp expo.out / back.out(1.6) landings, sine.inOut ambient waves & organism sway, fast 0.18-0.24s
+        transitions placed cleanly between sentences so no wipe ever bleeds into adjacent holds.
+  Signature: The luminous yellow-cyan halocline shoreline recurs from Beat 1 depth cutaway, to Beat 4 crater
+        cross-section, to Beat 6 toxic barrier, to Beat 8's dramatic ocean-floor lake finale.
+
+  SHOT LIST (24.80s @ 1080x1920, 30fps)
+  0.00 - 1.94s  S1 Hook: Depth counter dives 0 -> 3,200 M, "ACTUAL LAKES" + clipped ocean cutaway + ripples.
+  1.94 - 3.12s  S2 Intro: push-up into "BRINE POOLS" + flat ROV bathymetry documentary insert (25.4% SALINITY).
+  3.12 - 6.32s  S3 Density: push-left into Seawater (3.5%) vs Brine (25.4%) columns; crystals pack & tip by 4.0s.
+  6.32 - 12.10s S4 Crater: wipe-down into full crater cross-section; bouncing currents, cascading droplets, rising lake.
+  12.10 - 13.62s S5 Pivot: cover-up full-canvas kinetic poster "BUT HERE'S / WHERE THINGS / GET STRANGE".
+  13.62 - 16.42s S6 Deadly: push-left into toxic boundary diagram; fish plunges -> coral shock + "0% OXYGEN · EXTREME SALT".
+  16.42 - 19.82s S7 Thrive: wipe-right into full-bleed 1080px rim oasis; coral tube worms, mussels, glowing blooms.
+  19.82 - 24.80s S8 Finale: push-up into 3,200 M ROV abyssal descent (19.8-22.0s) -> dramatic ocean-floor lake canyon.
+-->
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="24.8" data-safe-zone="shorts"
+      data-words="assets/words.json" data-bpm="120.033" data-beat-offset="0.239" data-bar-offset="0.239">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --navy: #061326;
+    --navy-mid: #0b203c;
+    --navy-light: #13345e;
+    --cyan: #22d3ee;
+    --turquoise: #14b8a6;
+    --coral: #ff5d6c;
+    --yellow: #ffd23f;
+    --ink: #f4f8ff;
+    --muted: #9ec0e0;
+    --display: "Space Grotesk", Inter, sans-serif;
+    --cond: "Bebas Neue", Impact, sans-serif;
+    --body: Inter, system-ui, sans-serif;
+    --mono: "JetBrains Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--ink);
+    font-family: var(--body);
+  }
+
+  /* Persistent ambient ocean background + lower-third abyssal depth strata */
+  #ambient {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #071e3a 0%, #061326 48%, #040d1b 100%);
+  }
+  .blob {
+    position: absolute;
+    width: 1200px;
+    height: 1200px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  #ab1 {
+    left: -420px;
+    top: -180px;
+    background: radial-gradient(closest-side, rgba(20, 184, 166, 0.24), transparent);
+  }
+  #ab2 {
+    right: -460px;
+    top: 760px;
+    background: radial-gradient(closest-side, rgba(34, 211, 238, 0.20), transparent);
+  }
+  #grid {
+    position: absolute;
+    inset: -100px;
+    opacity: 0.06;
+    background:
+      linear-gradient(rgba(34, 211, 238, 0.55) 1px, transparent 1px) 0 0 / 90px 90px,
+      linear-gradient(90deg, rgba(34, 211, 238, 0.55) 1px, transparent 1px) 0 0 / 90px 90px;
+    mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 100%);
+  }
+  .abyss-floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 620px;
+    pointer-events: none;
+  }
+  #marineSnow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .snow {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--cyan);
+  }
+  .grain {
+    position: absolute;
+    inset: -50%;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    animation: grainShift 0.5s steps(5) infinite;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  @keyframes grainShift {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-4%, 3%); }
+    50% { transform: translate(3%, -4%); }
+    75% { transform: translate(-2%, 5%); }
+    100% { transform: translate(4%, -2%); }
+  }
+
+  /* Shared 3-band layout + full-bleed floor layer */
+  .scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .upper {
+    position: absolute;
+    left: 68px;
+    right: 68px;
+    top: 248px;
+    height: 215px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    z-index: 4;
+  }
+  .stage {
+    position: absolute;
+    left: 70px;
+    right: 70px;
+    top: 475px;
+    height: 700px;
+    z-index: 3;
+  }
+  .stage-bleed {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 475px;
+    height: 1445px;
+    z-index: 2;
+  }
+  .kicker {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(11, 32, 60, 0.94);
+    border: 2px solid rgba(34, 211, 238, 0.5);
+    padding: 8px 24px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .h-main {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 102px;
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .y { color: var(--yellow); }
+  .c { color: var(--cyan); }
+  .t { color: var(--turquoise); }
+  .r { color: var(--coral); }
+  .gm-word, .gm-char { display: inline-block; }
+
+  .rec-dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--coral);
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+
+  /* Lower-third architectural depth backdrop (visible across all scenes for vertical richness) */
+  .lower-strata {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 680px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Scene 1: Hook */
+  #s1 { background: linear-gradient(180deg, #0b2e3d 0%, #061326 44%, #040d1b 100%); }
+  #s1 .h-hook {
+    font-family: var(--cond);
+    font-size: 164px;
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+  #s1 .sub-pill {
+    margin-top: 12px;
+    font-family: var(--display);
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--navy);
+    background: var(--cyan);
+    padding: 10px 30px;
+    border-radius: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Scene 2: Brine Pools + Doc Insert */
+  #s2 { background: radial-gradient(90% 55% at 50% 45%, #0c3144 0%, #061326 70%); }
+  .doc-frame {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 24px;
+    height: 635px;
+    background: #071932;
+    border: 3px solid var(--cyan);
+    border-radius: 26px;
+    padding: 20px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .doc-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+  .doc-rec { color: var(--coral); display: inline-flex; align-items: center; }
+  .doc-video-wrap {
+    width: 100%;
+    height: 454px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(34, 211, 238, 0.35);
+    background: #041020;
+  }
+  .doc-video-wrap video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .doc-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2px;
+  }
+  .doc-meta {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .doc-badge {
+    background: var(--yellow);
+    color: var(--navy);
+    font-family: var(--mono);
+    font-size: 30px;
+    font-weight: 800;
+    padding: 8px 24px;
+    border-radius: 12px;
+  }
+
+  /* Scene 3: Density Lab */
+  #s3 { background: linear-gradient(180deg, #061326 0%, #0b203c 100%); }
+  #denserPill {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    background: var(--yellow);
+    color: var(--navy);
+    font-family: var(--display);
+    font-size: 40px;
+    font-weight: 800;
+    padding: 12px 36px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Scene 4: Crater Cross Section */
+  #s4 { background: linear-gradient(180deg, #071b36 0%, #061326 100%); }
+  .diag-pill {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 30px;
+    font-weight: 800;
+    padding: 10px 26px;
+    border-radius: 12px;
+    background: rgba(6, 19, 38, 0.96);
+    border: 2.5px solid var(--cyan);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* Scene 5: Strange Pivot (Full-frame kinetic typography poster) */
+  #s5 { background: radial-gradient(85% 65% at 50% 45%, #34162d 0%, #061326 75%); }
+  .pv-band-top {
+    position: absolute;
+    left: -100px;
+    right: -100px;
+    top: 230px;
+    height: 36px;
+    background: repeating-linear-gradient(-45deg, var(--yellow) 0 28px, transparent 28px 56px);
+    opacity: 0.25;
+  }
+  .pv-band-bot {
+    position: absolute;
+    left: -100px;
+    right: -100px;
+    top: 1125px;
+    height: 36px;
+    background: repeating-linear-gradient(-45deg, var(--coral) 0 28px, transparent 28px 56px);
+    opacity: 0.28;
+  }
+  .pivot-wrap {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    top: 320px;
+    height: 760px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+    z-index: 4;
+  }
+  .pv-kicker {
+    font-family: var(--mono);
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--cyan);
+  }
+  .pv-line1 {
+    font-family: var(--display);
+    font-size: 108px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.96;
+  }
+  .pv-impact {
+    background: var(--coral);
+    color: var(--navy);
+    font-family: var(--cond);
+    font-size: 215px;
+    line-height: 0.88;
+    letter-spacing: 0.03em;
+    padding: 20px 54px 10px;
+    border-radius: 26px;
+    box-shadow: 0 22px 60px rgba(255, 93, 108, 0.35);
+  }
+
+  /* Scene 6: Deadly */
+  #s6 { background: linear-gradient(180deg, #061326 0%, #1d0c1c 100%); }
+  .toxic-badge {
+    position: absolute;
+    left: 50%;
+    top: 100px;
+    transform: translateX(-50%);
+    background: var(--coral);
+    color: var(--navy);
+    font-family: var(--mono);
+    font-size: 36px;
+    font-weight: 800;
+    padding: 12px 32px;
+    border-radius: 14px;
+    white-space: nowrap;
+  }
+  .ox-badge {
+    position: absolute;
+    left: 50%;
+    bottom: 62px;
+    transform: translateX(-50%);
+    background: rgba(6, 19, 38, 0.95);
+    border: 3px solid var(--coral);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 32px;
+    font-weight: 800;
+    padding: 12px 28px;
+    border-radius: 14px;
+    white-space: nowrap;
+  }
+
+  /* Scene 7: Thrive (Full-bleed 1080px terrain) */
+  #s7 { background: radial-gradient(90% 65% at 35% 55%, #0c394c 0%, #061326 78%); }
+  .rim-pill {
+    position: absolute;
+    left: 72px;
+    top: 500px;
+    background: rgba(6, 19, 38, 0.94);
+    border: 2.5px solid var(--turquoise);
+    color: var(--yellow);
+    font-family: var(--mono);
+    font-size: 30px;
+    font-weight: 800;
+    padding: 10px 24px;
+    border-radius: 12px;
+    z-index: 4;
+  }
+
+  /* Scene 8: Descent + Grand Ocean-Floor Lake Finale */
+  #s8 { background: linear-gradient(180deg, #051225 0%, #071e3a 55%, #040d1b 100%); }
+  .depth-num {
+    font-family: var(--mono);
+    font-size: 108px;
+    font-weight: 800;
+    color: var(--yellow);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .s8-doc {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 24px;
+    height: 615px;
+    background: #071932;
+    border: 3px solid var(--yellow);
+    border-radius: 26px;
+    padding: 20px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .s8-doc video {
+    width: 100%;
+    height: 446px;
+    border-radius: 16px;
+    object-fit: cover;
+    display: block;
+    border: 2px solid rgba(255, 210, 63, 0.45);
+  }
+  .s8-payoff-upper {
+    position: absolute;
+    left: 68px;
+    right: 68px;
+    top: 245px;
+    text-align: center;
+    z-index: 5;
+    opacity: 0;
+  }
+  .s8-payoff-kicker {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+    background: rgba(20, 184, 166, 0.34);
+    border: 2px solid var(--cyan);
+    padding: 8px 26px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .s8-payoff-title {
+    font-family: var(--cond);
+    font-size: 184px;
+    line-height: 0.88;
+    color: var(--yellow);
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+  #s8LakeWorld {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  /* Word-by-word Captions (Dedicated Band y 1265-1410, dark subtle backdrop pilling) */
+  #caps {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+  }
+  .cap {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    top: 1270px;
+    text-align: center;
+    isolation: isolate;
+    font-family: var(--display);
+    font-size: 68px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .cap .w {
+    display: inline-block;
+    padding: 4px 16px;
+    margin: 0 3px;
+    color: #f4f8ff;
+    text-shadow: 0 6px 22px rgb(4 12 24 / 0.88);
+  }
+  .cap .pill {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    height: calc(100% - 4px);
+    border-radius: 16px;
+    z-index: -1;
+    background: var(--yellow);
+    box-shadow: 0 8px 32px rgba(255, 210, 63, 0.45);
+  }
+</style>
+</head>
+<body>
+
+  <!-- Audio tracks -->
+  <audio src="assets/narration.mp3" data-start="0"></audio>
+  <audio id="music" src="assets/music.mp3" data-volume="0.40" data-fade-in="0.3" data-fade-out="1.2" data-duck="0.35" loop></audio>
+  <audio src="assets/sfx-sonar.wav" data-start="0.05" data-duration="1.3" data-volume="0.34"></audio>
+  <audio src="assets/sfx-whoosh.wav" data-start="1.80" data-duration="0.55" data-volume="0.28"></audio>
+  <audio src="assets/sfx-sink.wav" data-start="8.55" data-duration="0.9" data-volume="0.42"></audio>
+  <audio src="assets/sfx-warn.wav" data-start="12.20" data-duration="0.85" data-volume="0.34"></audio>
+  <audio src="assets/sfx-warn.wav" data-start="15.35" data-duration="0.85" data-volume="0.36"></audio>
+  <audio src="assets/sfx-thrive.wav" data-start="17.35" data-duration="1.0" data-volume="0.35"></audio>
+  <audio src="assets/sfx-sonar.wav" data-start="22.10" data-duration="1.3" data-volume="0.38"></audio>
+
+  <!-- Living Deep Ocean Background -->
+  <div id="ambient">
+    <div class="blob" id="ab1"></div>
+    <div class="blob" id="ab2"></div>
+    <div id="grid"></div>
+    <svg class="abyss-floor" viewBox="0 0 1080 620" width="1080" height="620">
+      <path d="M0,250 Q260,210 540,260 T1080,235 L1080,620 L0,620 Z" fill="#081b35" opacity="0.7"/>
+      <path d="M0,360 Q320,310 640,365 T1080,340 L1080,620 L0,620 Z" fill="#051225" opacity="0.85"/>
+      <path d="M0,480 Q420,445 840,485 T1080,475 L1080,620 L0,620 Z" fill="#040d1b"/>
+    </svg>
+    <div id="marineSnow"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- 8-Scene Narrative Sequence (transitions strictly between sentences so no hold frame ever gets clipped) -->
+  <main data-sequence
+        data-cuts="0 1.94 3.12 6.32 12.10 13.62 16.42 19.82"
+        data-cut-align="middle">
+
+    <!-- SCENE 1: HOOK (0.00 -> 2.06s) -->
+    <section class="scene" id="s1">
+      <div class="upper">
+        <div class="kicker" id="s1Kicker" data-check="quick-ok">0 M</div>
+        <h1 class="h-hook" id="s1Title" data-expect="in-by 0.4; hold 1.3">
+          <span class="y" id="s1W1">ACTUAL</span> <span id="s1W2">LAKES</span>
+        </h1>
+        <div class="sub-pill" id="s1Sub" data-check="quick-ok">ON THE SEAFLOOR</div>
+      </div>
+      <div class="stage" data-camera="push 1.05">
+        <svg viewBox="0 0 940 700" width="940" height="700" style="overflow:visible">
+          <defs>
+            <linearGradient id="s1Col" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.38"/>
+              <stop offset="65%" stop-color="#0b203c" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#061326" stop-opacity="0.96"/>
+            </linearGradient>
+            <clipPath id="s1LakeClip">
+              <rect x="70" y="30" width="720" height="630" rx="28"/>
+            </clipPath>
+            <clipPath id="s1BasinClip">
+              <path d="M210,510 L650,510 L570,575 L290,575 Z"/>
+            </clipPath>
+          </defs>
+          <rect x="70" y="30" width="720" height="630" rx="28" fill="url(#s1Col)" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="3"/>
+          <g clip-path="url(#s1LakeClip)">
+            <path id="s1Wave" d="M70,85 Q190,55 310,85 T550,85 T790,85 L790,30 L70,30 Z" fill="#14b8a6" opacity="0.58"/>
+            <line x1="835" y1="55" x2="835" y2="615" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+            <line id="s1DropLine" x1="430" y1="85" x2="430" y2="532" stroke="#ffd23f" stroke-width="5" stroke-dasharray="10 12" stroke-linecap="round"/>
+            <circle id="s1Beacon" cx="430" cy="85" r="18" fill="#ffd23f"/>
+            <path d="M70,510 L210,510 L290,575 L570,575 L650,510 L790,510 L790,660 L70,660 Z" fill="#12345e"/>
+            <g clip-path="url(#s1BasinClip)">
+              <path id="s1Lake" d="M245,532 L615,532 L570,575 L290,575 Z" fill="#14b8a6" style="transform-origin: 430px 575px"/>
+              <path id="s1Surface" d="M252,532 Q341,526 430,532 T608,532" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/>
+              <ellipse id="s1Ping" cx="430" cy="536" rx="40" ry="10" fill="none" stroke="#22d3ee" stroke-width="4" opacity="0"/>
+            </g>
+          </g>
+          <line x1="835" y1="55" x2="835" y2="615" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+          <g fill="#9ec0e0" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700">
+            <text x="854" y="65">0M</text>
+            <text x="854" y="250">1K</text>
+            <text x="854" y="435">2K</text>
+            <text x="854" y="620" fill="#ffd23f">3.2K</text>
+          </g>
+        </svg>
+      </div>
+      <svg class="lower-strata" viewBox="0 0 1080 680" width="1080" height="680">
+        <path d="M0,380 Q270,330 540,390 T1080,360 L1080,680 L0,680 Z" fill="#081c36" opacity="0.75"/>
+        <path d="M0,510 Q360,465 720,515 T1080,490 L1080,680 L0,680 Z" fill="#051123"/>
+      </svg>
+    </section>
+
+    <!-- SCENE 2: INTRO + DOCUMENTARY INSERT #1 (1.82 -> 3.24s) -->
+    <section class="scene" id="s2" data-transition="push-up 0.24">
+      <div class="upper">
+        <div class="kicker" data-check="quick-ok">PHENOMENON // 01</div>
+        <h2 class="h-main" id="s2Title" data-expect="in-by 2.25; hold 0.8">
+          <span class="c">BRINE</span> <span class="y">POOLS</span>
+        </h2>
+      </div>
+      <div class="stage" data-camera="push 1.04">
+        <div class="doc-frame" id="s2Card">
+          <div class="doc-bar" data-check="quick-ok">
+            <span class="doc-rec"><i class="rec-dot"></i>ROV BATHYMETRY</span>
+            <span>3,200 M</span>
+          </div>
+          <div class="doc-video-wrap">
+            <video src="assets/rov-archive.mp4" data-from="0" muted loop></video>
+          </div>
+          <div class="doc-footer" data-check="quick-ok">
+            <span class="doc-meta">GULF SEAFLOOR</span>
+            <span class="doc-badge" id="s2Badge">25.4% SALINITY</span>
+          </div>
+        </div>
+      </div>
+      <svg class="lower-strata" viewBox="0 0 1080 680" width="1080" height="680">
+        <path d="M0,410 Q300,365 600,415 T1080,385 L1080,680 L0,680 Z" fill="#081c36" opacity="0.72"/>
+      </svg>
+    </section>
+
+    <!-- SCENE 3: DENSITY LAB DIAGRAM (3.00 -> 6.44s) -->
+    <section class="scene" id="s3" data-transition="push-left 0.24">
+      <div class="upper">
+        <div class="kicker">DENSITY PHYSICS</div>
+        <h2 class="h-main" id="s3Title" data-expect="in-by 3.5; hold 2.2">
+          ULTRA <span class="y">SALTY</span>
+        </h2>
+      </div>
+      <div class="stage" data-camera="push 1.04">
+        <svg viewBox="0 0 940 700" width="940" height="700" style="overflow:visible">
+          <polygon points="470,515 415,610 525,610" fill="#ffd23f"/>
+          <g id="s3Beam" style="transform-origin: 470px 515px">
+            <rect x="130" y="495" width="680" height="18" rx="9" fill="#9ec0e0"/>
+            <!-- Left column: Seawater -->
+            <g id="s3LeftCol">
+              <text x="255" y="74" text-anchor="middle" fill="#22d3ee" font-family="Space Grotesk, sans-serif" font-size="36" font-weight="700">SEAWATER</text>
+              <text x="255" y="122" text-anchor="middle" fill="#f4f8ff" font-family="JetBrains Mono, monospace" font-size="42" font-weight="800">3.5%</text>
+              <rect x="135" y="145" width="240" height="340" rx="22" fill="#0b203c" stroke="#22d3ee" stroke-width="5"/>
+              <rect x="148" y="215" width="214" height="257" rx="14" fill="#22d3ee" fill-opacity="0.35"/>
+              <line x1="148" y1="215" x2="362" y2="215" stroke="#22d3ee" stroke-width="5"/>
+              <circle cx="210" cy="285" r="10" fill="#f4f8ff" opacity="0.7"/>
+              <circle cx="295" cy="340" r="10" fill="#f4f8ff" opacity="0.7"/>
+              <circle cx="235" cy="405" r="10" fill="#f4f8ff" opacity="0.7"/>
+            </g>
+            <!-- Right column: Brine Pool -->
+            <g id="s3RightCol">
+              <text x="685" y="74" text-anchor="middle" fill="#ffd23f" font-family="Space Grotesk, sans-serif" font-size="36" font-weight="700">BRINE POOL</text>
+              <text id="s3Pct" x="685" y="122" text-anchor="middle" fill="#ffd23f" font-family="JetBrains Mono, monospace" font-size="42" font-weight="800">3.5%</text>
+              <rect x="565" y="145" width="240" height="340" rx="22" fill="#0b203c" stroke="#ffd23f" stroke-width="6"/>
+              <rect x="578" y="195" width="214" height="277" rx="14" fill="#14b8a6" fill-opacity="0.65"/>
+              <line x1="578" y1="195" x2="792" y2="195" stroke="#ffd23f" stroke-width="6"/>
+              <g id="s3Crystals"></g>
+            </g>
+          </g>
+        </svg>
+        <div id="denserPill">DENSER &amp; HEAVIER</div>
+      </div>
+      <svg class="lower-strata" viewBox="0 0 1080 680" width="1080" height="680">
+        <path d="M0,430 Q350,385 680,430 T1080,410 L1080,680 L0,680 Z" fill="#081c36" opacity="0.7"/>
+      </svg>
+    </section>
+
+    <!-- SCENE 4: ANIMATED CRATER CROSS-SECTION (6.20 -> 12.22s) -->
+    <section class="scene" id="s4" data-transition="wipe-down 0.24">
+      <div class="upper">
+        <div class="kicker">SEAFLOOR CROSS-SECTION</div>
+        <div style="position:relative; width:100%; height:110px; display:grid; place-items:center">
+          <h2 class="h-main" id="s4T1" style="position:absolute; font-size: 94px; white-space: nowrap;" data-expect="in-by 6.7; hold 1.1">
+            WON'T <span class="c">MIX</span>
+          </h2>
+          <h2 class="h-main" id="s4T2" style="position:absolute; font-size: 94px; white-space: nowrap; opacity:0;" data-check="quick-ok">
+            SUPER-SALTY <span class="y">SINKS</span>
+          </h2>
+          <h2 class="h-main" id="s4T3" style="position:absolute; font-size: 94px; white-space: nowrap; opacity:0;" data-expect="in-by 10.6; hold 1.1">
+            FORMS A <span class="t">LAKE</span>
+          </h2>
+        </div>
+      </div>
+      <div class="stage" data-camera="push 1.05">
+        <svg viewBox="0 0 940 700" width="940" height="700" style="overflow:visible">
+          <defs>
+            <clipPath id="craterClip">
+              <path d="M185,345 L755,345 L670,385 L595,535 L345,535 L270,385 Z"/>
+            </clipPath>
+            <linearGradient id="brineFillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#0e7490"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Sweeping upper seawater current bands -->
+          <rect id="s4CurrBand1" x="40" y="75" width="380" height="66" rx="33" fill="#22d3ee" opacity="0.24"/>
+          <rect id="s4CurrBand2" x="520" y="150" width="380" height="66" rx="33" fill="#14b8a6" opacity="0.24"/>
+
+          <!-- Halocline shield bar & active deflection arcs -->
+          <rect id="s4Shield" x="90" y="252" width="760" height="14" rx="7" fill="#22d3ee" opacity="0.78" style="transform-origin: 470px 259px"/>
+          <g id="s4Deflect">
+            <path id="s4BounceL" d="M90,120 Q245,245 340,145" fill="none" stroke="#22d3ee" stroke-width="11" stroke-linecap="round"/>
+            <path id="s4BounceR" d="M850,120 Q695,245 600,145" fill="none" stroke="#22d3ee" stroke-width="11" stroke-linecap="round"/>
+            <polygon id="s4ArrL" points="348,136 314,142 334,170" fill="#22d3ee"/>
+            <polygon id="s4ArrR" points="592,136 626,142 606,170" fill="#22d3ee"/>
+          </g>
+
+          <!-- Clean pouring brine stream lines (retract completely into crater without leaving a stump) -->
+          <path id="s4StreamPath" d="M470,75 C460,195 480,310 470,455" fill="none" stroke="none"/>
+          <path id="s4StreamA" d="M452,75 C444,195 462,310 452,445" fill="none" stroke="#ffd23f" stroke-width="14" stroke-linecap="round" opacity="0.92"/>
+          <path id="s4StreamB" d="M488,75 C478,195 496,310 488,445" fill="none" stroke="#22d3ee" stroke-width="12" stroke-linecap="round" opacity="0.88"/>
+
+          <!-- Seafloor geological strata cross-section -->
+          <path d="M20,340 L185,345 L270,385 L345,535 L595,535 L670,385 L755,345 L920,340 L920,665 L20,665 Z" fill="#0b203c"/>
+          <path d="M20,415 L230,425 L315,575 L625,575 L710,425 L920,415 L920,665 L20,665 Z" fill="#12345e"/>
+          <path d="M20,340 L185,345 L270,385 L345,535 L595,535 L670,385 L755,345 L920,340"
+                fill="none" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="5" stroke-linejoin="round"/>
+
+          <!-- Rising Brine Lake cleanly clipped inside crater interior -->
+          <g clip-path="url(#craterClip)">
+            <rect id="s4PoolBody" x="220" y="380" width="500" height="185" fill="url(#brineFillGrad)" style="transform-origin: 470px 540px"/>
+            <rect id="s4LakeGlow" x="180" y="380" width="260" height="185" fill="#ffd23f" fill-opacity="0.38" opacity="0"/>
+            <path id="s4WaveTop" d="M250,380 Q360,370 470,380 T690,380" fill="none" stroke="#ffd23f" stroke-width="12" stroke-linecap="round"/>
+          </g>
+          <ellipse id="s4PoolRipple1" cx="470" cy="392" rx="60" ry="12" fill="none" stroke="#ffd23f" stroke-width="8" opacity="0"/>
+          <ellipse id="s4PoolRipple2" cx="470" cy="392" rx="60" ry="12" fill="none" stroke="#22d3ee" stroke-width="8" opacity="0"/>
+        </svg>
+        <div class="diag-pill" id="s4LakeTag" style="left: 50%; bottom: 44px; transform: translateX(-50%); border-color: #ffd23f; color: #ffd23f;">ACTUAL BRINE LAKE</div>
+      </div>
+      <svg class="lower-strata" viewBox="0 0 1080 680" width="1080" height="680">
+        <path d="M0,435 Q360,395 720,445 T1080,420 L1080,680 L0,680 Z" fill="#081c36" opacity="0.72"/>
+      </svg>
+    </section>
+
+    <!-- SCENE 5: THE STRANGE PIVOT (11.98 -> 13.74s) -->
+    <section class="scene" id="s5" data-transition="cover-up 0.24" data-camera="push 1.05">
+      <div class="pv-band-top"></div>
+      <div class="pv-band-bot"></div>
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;pointer-events:none">
+        <circle id="s5Ring1" cx="540" cy="700" r="160" fill="none" stroke="#ff5d6c" stroke-width="12" opacity="0"/>
+        <circle id="s5Ring2" cx="540" cy="700" r="160" fill="none" stroke="#ffd23f" stroke-width="7" opacity="0"/>
+      </svg>
+      <div class="pivot-wrap" id="s5HeroWrap">
+        <div class="pv-kicker" id="s5Kick">DEEP OCEAN TWIST</div>
+        <div class="pv-line1" id="s5L1" data-expect="in-by 12.5; hold 0.8">THINGS GET</div>
+        <div class="pv-impact" id="s5L2" data-check="quick-ok">STRANGE</div>
+      </div>
+      <svg class="lower-strata" viewBox="0 0 1080 680" width="1080" height="680">
+        <path d="M0,440 Q320,390 640,445 T1080,420 L1080,680 L0,680 Z" fill="#180a1c" opacity="0.72"/>
+      </svg>
+    </section>
+
+    <!-- SCENE 6: DEADLY TO SEA CREATURES (13.50 -> 16.54s) -->
+    <section class="scene" id="s6" data-transition="push-left 0.24">
+      <div class="upper">
+        <div class="kicker" style="color:var(--coral); border-color:rgba(255,93,108,0.55)">BIOLOGICAL HAZARD</div>
+        <div style="position:relative; width:100%; height:110px; display:grid; place-items:center">
+          <h2 class="h-main" id="s6T1" style="position:absolute; font-size: 106px; white-space: nowrap;" data-expect="in-by 14.0; hold 0.9">
+            <span class="y">DANGER</span>
+          </h2>
+          <h2 class="h-main" id="s6T2" style="position:absolute; font-size: 98px; white-space: nowrap; opacity:0;" data-expect="in-by 15.5; hold 0.7">
+            <span class="r">DEADLY</span> WATERS
+          </h2>
+        </div>
+      </div>
+      <div class="stage" data-camera="push 1.05, shake 9 1.6-1.95">
+        <svg viewBox="0 0 940 700" width="940" height="700" style="overflow:visible">
+          <rect x="30" y="30" width="880" height="310" rx="22" fill="#0b203c" fill-opacity="0.55"/>
+          <rect id="s6TopSweep" x="30" y="65" width="440" height="82" rx="41" fill="#22d3ee" opacity="0.24"/>
+          <path id="s6BrineZone" d="M30,340 Q250,322 470,340 T910,340 L910,640 Q910,665 885,665 L55,665 Q30,665 30,640 Z"
+                fill="#14b8a6" fill-opacity="0.34"/>
+          <path id="s6DangerWave" d="M30,340 Q250,322 470,340 T910,340 L910,640 Q910,665 885,665 L55,665 Q30,665 30,640 Z"
+                fill="#ff5d6c" fill-opacity="0.52" opacity="0"/>
+          <path id="s6Boundary" d="M30,340 Q250,322 470,340 T910,340" fill="none" stroke="#ff5d6c" stroke-width="10" stroke-linecap="round"/>
+          <path d="M30,358 Q250,340 470,358 T910,358" fill="none" stroke="#ffd23f" stroke-width="4" stroke-dasharray="16 14" opacity="0.8"/>
+
+          <g id="s6SafeFish" opacity="0.85">
+            <polygon points="-44,0 -72,-18 -72,18" fill="#14b8a6"/>
+            <ellipse cx="0" cy="0" rx="46" ry="25" fill="#9ec0e0"/>
+            <circle cx="20" cy="-5" r="5" fill="#061326"/>
+          </g>
+
+          <path id="s6FishPath" d="M130,175 C280,130 390,235 470,350 C540,445 630,505 715,525" fill="none" stroke="#22d3ee" stroke-width="5" stroke-dasharray="8 14" opacity="0.45"/>
+
+          <g id="s6Fish">
+            <g id="s6FishBody">
+              <polygon points="-86,0 -136,-42 -136,42" fill="#ffd23f"/>
+              <ellipse cx="0" cy="0" rx="96" ry="50" fill="#22d3ee"/>
+              <polygon points="-16,-48 20,-78 36,-42" fill="#ff5d6c"/>
+              <circle id="s6EyeAlive" cx="50" cy="-12" r="10.5" fill="#061326"/>
+              <g id="s6EyeDead" opacity="0" stroke="#061326" stroke-width="6" stroke-linecap="round">
+                <line x1="39" y1="-23" x2="61" y2="-1"/><line x1="61" y1="-23" x2="39" y2="-1"/>
+              </g>
+            </g>
+          </g>
+
+          <circle id="s6Shock1" cx="470" cy="345" r="30" fill="none" stroke="#ff5d6c" stroke-width="14" opacity="0"/>
+          <circle id="s6Shock2" cx="470" cy="345" r="30" fill="none" stroke="#ffd23f" stroke-width="10" opacity="0"/>
+        </svg>
+        <div class="toxic-badge" id="s6WarnBadge" data-check="quick-ok">TOXIC SHOCK</div>
+        <div class="ox-badge" id="s6OxBadge">0% OXYGEN · EXTREME SALT</div>
+      </div>
+      <svg class="lower-strata" viewBox="0 0 1080 680" width="1080" height="680">
+        <path d="M0,435 Q360,395 720,445 T1080,420 L1080,680 L0,680 Z" fill="#170a18" opacity="0.72"/>
+      </svg>
+    </section>
+
+    <!-- SCENE 7: THRIVING EDGE COMMUNITIES (16.34 -> 19.92s, full-bleed 1080px!) -->
+    <section class="scene" id="s7" data-transition="wipe-right 0.20">
+      <div class="upper">
+        <div class="kicker" style="color:var(--yellow); border-color:rgba(255,210,63,0.5)">EXTREMOPHILE OASIS</div>
+        <div style="position:relative; width:100%; height:110px; display:grid; place-items:center">
+          <h2 class="h-main" id="s7T1" style="position:absolute; font-size: 98px; white-space: nowrap;" data-expect="in-by 16.9; hold 0.9">
+            ON THE <span class="t">EDGES</span>
+          </h2>
+          <h2 class="h-main" id="s7T2" style="position:absolute; font-size: 98px; white-space: nowrap; opacity:0;" data-expect="in-by 18.6; hold 0.9">
+            LIFE <span class="y">THRIVES</span>
+          </h2>
+        </div>
+      </div>
+      <div class="stage-bleed" data-camera="push 1.05">
+        <svg viewBox="0 0 1080 1445" width="1080" height="1445" style="overflow:visible">
+          <!-- Full-bleed stepped seafloor rim spanning 0 -> 1080px -->
+          <path d="M0,420 L485,420 L635,500 L1080,500 L1080,1445 L0,1445 Z" fill="#0c2645"/>
+          <path d="M635,500 L1080,500 L1080,665 L735,665 Z" fill="#14b8a6" fill-opacity="0.56"/>
+          <line x1="630" y1="500" x2="1080" y2="500" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/>
+          <path id="s7RimGlow" d="M0,420 L485,420 L635,500" fill="none" stroke="#ffd23f" stroke-width="11" stroke-linecap="round"/>
+          <path d="M0,695 Q360,655 720,705 T1080,680 L1080,1445 L0,1445 Z" fill="#071932"/>
+
+          <!-- Nutrient currents spanning full 1080px width -->
+          <path id="s7Curr1" d="M0,220 Q280,145 520,255 T1080,210" fill="none" stroke="#22d3ee" stroke-opacity="0.58" stroke-width="9" stroke-linecap="round"/>
+          <path id="s7Curr2" d="M0,140 Q340,80 610,165 T1080,115" fill="none" stroke="#ffd23f" stroke-opacity="0.48" stroke-width="8" stroke-linecap="round"/>
+
+          <!-- Tube Worm Cluster 1 (left rim) -->
+          <g id="worms1" transform="translate(215 420)">
+            <g class="worm" style="transform-origin: 0 0">
+              <path d="M-65,0 Q-76,-125 -60,-255" fill="none" stroke="#f4f8ff" stroke-width="26" stroke-linecap="round"/>
+              <ellipse cx="-60" cy="-268" rx="32" ry="42" fill="#ff5d6c"/>
+              <ellipse cx="-60" cy="-278" rx="16" ry="23" fill="#ffd23f"/>
+            </g>
+            <g class="worm" style="transform-origin: 0 0">
+              <path d="M5,0 Q20,-150 8,-305" fill="none" stroke="#22d3ee" stroke-width="28" stroke-linecap="round"/>
+              <ellipse cx="8" cy="-318" rx="36" ry="46" fill="#ff5d6c"/>
+              <ellipse cx="8" cy="-330" rx="17" ry="25" fill="#ffd23f"/>
+            </g>
+            <g class="worm" style="transform-origin: 0 0">
+              <path d="M78,0 Q92,-105 82,-215" fill="none" stroke="#f4f8ff" stroke-width="24" stroke-linecap="round"/>
+              <ellipse cx="82" cy="-226" rx="28" ry="36" fill="#ff5d6c"/>
+              <ellipse cx="82" cy="-234" rx="14" ry="19" fill="#ffd23f"/>
+            </g>
+          </g>
+
+          <!-- Golden Vent Mussels Cluster (mid rim) -->
+          <g id="mussels" transform="translate(465 422)">
+            <ellipse class="mussel" cx="-55" cy="-20" rx="46" ry="27" transform="rotate(-18 -55 -20)" fill="#ffd23f"/>
+            <ellipse class="mussel" cx="-8" cy="-32" rx="50" ry="29" transform="rotate(10 -8 -32)" fill="#14b8a6" stroke="#ffd23f" stroke-width="5"/>
+            <ellipse class="mussel" cx="46" cy="-16" rx="44" ry="25" transform="rotate(-8 46 -16)" fill="#ffd23f"/>
+            <ellipse class="mussel" cx="96" cy="24" rx="46" ry="26" transform="rotate(28 96 24)" fill="#22d3ee"/>
+            <ellipse class="mussel" cx="142" cy="62" rx="42" ry="24" transform="rotate(34 142 62)" fill="#ffd23f"/>
+          </g>
+
+          <!-- Second Reef Cluster (right shoreline) -->
+          <g id="worms2" transform="translate(840 500)">
+            <g class="worm" style="transform-origin: 0 0">
+              <path d="M-35,0 Q-45,-90 -32,-175" fill="none" stroke="#14b8a6" stroke-width="22" stroke-linecap="round"/>
+              <ellipse cx="-32" cy="-186" rx="26" ry="34" fill="#ffd23f"/>
+              <ellipse cx="-32" cy="-192" rx="13" ry="17" fill="#ff5d6c"/>
+            </g>
+            <g class="worm" style="transform-origin: 0 0">
+              <path d="M40,0 Q52,-115 38,-215" fill="none" stroke="#f4f8ff" stroke-width="24" stroke-linecap="round"/>
+              <ellipse cx="38" cy="-226" rx="28" ry="37" fill="#ff5d6c"/>
+              <ellipse cx="38" cy="-234" rx="14" ry="19" fill="#ffd23f"/>
+            </g>
+          </g>
+
+          <!-- Bioluminescent Edge Blooms -->
+          <g id="blooms" transform="translate(690 475)">
+            <circle class="bdot" cx="-25" cy="-65" r="28" fill="#22d3ee"/>
+            <circle class="bdot" cx="45" cy="-130" r="34" fill="#ffd23f"/>
+            <circle class="bdot" cx="115" cy="-90" r="26" fill="#ff5d6c"/>
+            <circle class="bdot" cx="195" cy="-160" r="36" fill="#22d3ee"/>
+            <circle class="bdot" cx="275" cy="-100" r="30" fill="#ffd23f"/>
+          </g>
+        </svg>
+      </div>
+      <div class="rim-pill" id="s7RimTag">SAFE PERIMETER REEF</div>
+    </section>
+
+    <!-- SCENE 8: DESCENT + DOC INSERT #2 + GRAND OCEAN-FLOOR LAKE FINALE (19.72 -> 24.80s) -->
+    <section class="scene" id="s8" data-transition="push-up 0.22">
+      <!-- Sub-beat 8A: Abyssal Descent + ROV Dive Sonar Footage (local 0 -> 2.35s) -->
+      <div class="upper" id="s8AUpper">
+        <div class="kicker">ABYSSAL DESCENT</div>
+        <div class="depth-num" id="s8Depth" data-check="quick-ok">1,800 M</div>
+      </div>
+      <div class="stage" id="s8AStage">
+        <div class="s8-doc" id="s8Doc">
+          <div class="doc-bar" data-check="quick-ok">
+            <span class="doc-rec"><i class="rec-dot"></i>ROV SONAR DIVE</span>
+            <span class="y" id="s8DocDepth">1,800 M</span>
+          </div>
+          <video src="assets/rov-archive.mp4" data-from="3" muted loop></video>
+          <div class="doc-footer" data-check="quick-ok">
+            <span class="doc-meta">DESCENDING ABYSSAL TRENCH</span>
+            <span class="doc-badge">TARGET: SEAFLOOR</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-beat 8B: Full-Bleed Dramatic Ocean-Floor Lake Finale (local 2.35s -> 5.08s) -->
+      <div class="s8-payoff-upper" id="s8BUpper">
+        <div class="s8-payoff-kicker">A LAKE AT THE</div>
+        <h2 class="s8-payoff-title" data-expect="in-by 22.8; hold 1.5; in-frame" data-pulse="beat 0.04 0.28">OCEAN FLOOR</h2>
+      </div>
+      <div id="s8LakeWorld" data-camera="push 1.05">
+        <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="overflow:visible">
+          <defs>
+            <linearGradient id="s8Shaft" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="s8LakeFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="50%" stop-color="#14b8a6"/>
+              <stop offset="100%" stop-color="#06344d"/>
+            </linearGradient>
+            <radialGradient id="s8LakeGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#061326" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Volumetric searchlight beams & ambient lake aura -->
+          <ellipse cx="540" cy="940" rx="520" ry="260" fill="url(#s8LakeGlow)"/>
+          <polygon points="290,420 510,420 820,1040 120,1040" fill="url(#s8Shaft)"/>
+          <polygon points="580,420 770,420 1010,1040 460,1040" fill="url(#s8Shaft)" opacity="0.7"/>
+
+          <!-- Towering abyssal canyon silhouette cliffs -->
+          <path d="M0,620 L140,565 L295,695 L465,645 L635,685 L815,595 L965,555 L1080,610 L1080,1220 L0,1220 Z" fill="#0a1e38"/>
+          <path d="M0,740 L180,680 L360,765 L560,700 L760,750 L940,675 L1080,720 L1080,1220 L0,1220 Z" fill="#0d2647"/>
+
+          <!-- Vast luminous Ocean-Floor Brine Lake -->
+          <path id="s8LakeBody" d="M80,875 Q320,848 540,865 T1000,875 L1045,1085 L35,1085 Z" fill="url(#s8LakeFill)"/>
+          <path id="s8ShoreLine" d="M80,875 Q320,848 540,865 T1000,875" fill="none" stroke="#ffd23f" stroke-width="9" stroke-linecap="round"/>
+          <ellipse id="s8Ripple1" cx="540" cy="955" rx="220" ry="30" fill="none" stroke="#f4f8ff" stroke-opacity="0.55" stroke-width="4.5"/>
+          <ellipse id="s8Ripple2" cx="540" cy="955" rx="90" ry="14" fill="none" stroke="#ffd23f" stroke-opacity="0.8" stroke-width="4.5"/>
+
+          <!-- Full-bleed canyon foreground shelves extending down to bottom of frame -->
+          <path d="M0,825 L145,865 L265,1065 L1080,1065 L1080,1920 L0,1920 Z" fill="#091a33"/>
+          <path d="M1080,825 L935,865 L815,1065 L1080,1065 Z" fill="#0d2647"/>
+          <path d="M0,1065 Q540,1035 1080,1065 L1080,1920 L0,1920 Z" fill="#061326" opacity="0.95"/>
+          <path d="M0,1480 Q320,1425 660,1485 T1080,1455 L1080,1920 L0,1920 Z" fill="#040c1a"/>
+
+          <!-- Thriving tube worms & golden mussels framing both shores -->
+          <g id="s8EdgeLife">
+            <rect x="84" y="810" width="16" height="58" rx="8" fill="#22d3ee"/>
+            <circle cx="92" cy="802" r="18" fill="#ff5d6c"/>
+            <rect x="118" y="824" width="14" height="46" rx="7" fill="#f4f8ff"/>
+            <circle cx="125" cy="817" r="15" fill="#ffd23f"/>
+            <ellipse cx="162" cy="868" rx="26" ry="14" fill="#ffd23f"/>
+
+            <rect x="975" y="812" width="16" height="56" rx="8" fill="#22d3ee"/>
+            <circle cx="983" cy="804" r="18" fill="#ff5d6c"/>
+            <rect x="942" y="826" width="14" height="44" rx="7" fill="#f4f8ff"/>
+            <circle cx="949" cy="819" r="15" fill="#ffd23f"/>
+            <ellipse cx="905" cy="868" rx="26" ry="14" fill="#ffd23f"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dedicated Word-by-Word Animated Captions -->
+  <div id="caps" data-check="pace-ignore quick-ok"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+// 1. Ambient background motion (far blobs, grid drift, marine snow)
+gm.to('#ab1', { x: 180, y: 140, scale: 1.12, duration: 4.5, ease: 'sine.inOut', repeat: -1, yoyo: true });
+gm.to('#ab2', { x: -160, y: -150, scale: 1.1, duration: 5.5, ease: 'sine.inOut', repeat: -1, yoyo: true });
+gm.to('#grid', { y: -90, duration: 7, ease: 'none', repeat: -1 });
+
+const snowDots = Array.from({ length: 24 }, (_, i) => {
+  const el = document.createElement('i');
+  el.className = 'snow';
+  const sz = 4 + (i % 3) * 2.5;
+  el.style.width = `${sz}px`;
+  el.style.height = `${sz}px`;
+  el.style.background = i % 6 === 0 ? 'var(--yellow)' : 'var(--cyan)';
+  document.getElementById('marineSnow').append(el);
+  return {
+    el,
+    x: gm.random('sx' + i) * 1040 + 20,
+    y: gm.random('sy' + i) * 1920,
+    v: 28 + gm.random('sv' + i) * 42,
+    amp: 12 + gm.random('sa' + i) * 18,
+  };
+});
+gm.onFrame((t) => {
+  snowDots.forEach((d, i) => {
+    const px = d.x + Math.sin(t * 0.7 + i) * d.amp;
+    const py = gm.wrap(d.y - t * d.v, -20, 1940);
+    d.el.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`;
+    d.el.style.opacity = (0.14 + 0.22 * gm.noise(t * 0.6 + i * 5)).toFixed(2);
+  });
+});
+
+// 2. Scene 1: Hook (clean tabular counter synced to plumb line, zero rock leaks)
+gm.timeline('#s1')
+  .fromTo('#s1W1', { y: 50, scale: 1.08, opacity: 0.9 }, { y: 0, scale: 1, opacity: 1, duration: 0.34, ease: 'expo.out' }, 0)
+  .fromTo('#s1W2', { y: 55, opacity: 0.88 }, { y: 0, opacity: 1, duration: 0.36, ease: 'expo.out' }, 0.04)
+  .fromTo('#s1Sub', { scaleX: 0.4, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.38, ease: 'back.out(1.6)' }, 0.12)
+  .fromTo('#s1DropLine', { draw: 0 }, { draw: 1, duration: 0.85, ease: 'out-cubic' }, 0.08)
+  .fromTo('#s1Beacon', { attr: { cy: 85 } }, { attr: { cy: 528 }, duration: 0.85, ease: 'out-cubic' }, 0.08)
+  .fromTo('#s1Lake', { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.42, ease: 'back.out(1.5)' }, 0.78)
+  .fromTo('#s1Surface', { draw: 0 }, { draw: 1, duration: 0.45, ease: 'out-expo' }, 0.82)
+  .fromTo('#s1Ping', { opacity: 0.9, rx: 30, ry: 8 }, { opacity: 0, rx: 165, ry: 18, duration: 0.85, ease: 'out-cubic' }, 0.88);
+gm.onFrame('#s1', (local) => {
+  const val = Math.round(gm.interpolate(local, [0.08, 0.93], [0, 3200], { easing: 'out-cubic' }));
+  const k = document.getElementById('s1Kicker');
+  if (k) k.textContent = val.toLocaleString('en-US') + ' M';
+  const dy = Math.sin(local * 5.0) * 4;
+  const s = document.getElementById('s1Surface');
+  if (s) s.setAttribute('d', `M252,532 Q341,${526 + dy} 430,532 T608,532`);
+});
+
+// 3. Scene 2: Intro + ROV Doc Insert (flat, sharp, landed by 2.15s)
+gm.timeline('#s2')
+  .from('#s2Title', { y: 40, opacity: 0, duration: 0.30, ease: 'expo.out' }, 0.08)
+  .fromTo('#s2Card', { y: 60, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.32, ease: 'out-quart' }, 0.10)
+  .fromTo('#s2Badge', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: 'back.out(1.7)' }, 0.24);
+
+// 4. Scene 3: Density Lab (consistent 25.4% & tilted before 4.00s hold!)
+const t3 = gm.timing('#s3').start;
+const cryG = document.getElementById('s3Crystals');
+for (let r = 0; r < 5; r++) {
+  for (let c = 0; c < 4; c++) {
+    const cx = 610 + c * 49 + (r % 2) * 14 - 7;
+    const cy = 445 - r * 42;
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    p.setAttribute('points', `${cx},${cy - 13} ${cx + 13},${cy} ${cx},${cy + 13} ${cx - 13},${cy}`);
+    p.setAttribute('fill', (r + c) % 3 === 0 ? '#ff5d6c' : '#ffd23f');
+    p.setAttribute('opacity', '0');
+    cryG.appendChild(p);
+  }
+}
+gm.timeline('#s3')
+  .from('#s3Title', { y: 45, opacity: 0, duration: 0.32, ease: 'expo.out' }, 0.06)
+  .from('#s3LeftCol', { y: 50, opacity: 0, duration: 0.34, ease: 'out-quart' }, 0.08)
+  .from('#s3RightCol', { y: 50, opacity: 0, duration: 0.34, ease: 'out-quart' }, 0.14)
+  .fromTo('#s3Crystals polygon', { y: -110, opacity: 0, scale: 0.4 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: 'back.out(1.4)', stagger: 0.025 }, 0.35)
+  .to('#s3Pct', { textContent: '25.4%', duration: 0.55, ease: 'expo.out' }, 0.35)
+  .to('#s3Beam', { rotate: 11, duration: 0.55, ease: 'back.out(1.6)' }, 0.72)
+  .fromTo('#denserPill', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: 'back.out(1.8)' }, 1.05);
+
+// 5. Scene 4: Animated Crater Cross-Section (no empty 6.50s, clean retracting brine streams)
+const t4 = gm.timing('#s4').start;
+const wSink = gm.word('sinks') - t4;
+const wLake1 = gm.word('lake#1') - t4;
+gm.timeline('#s4')
+  .from('#s4T1', { y: 35, opacity: 0, duration: 0.28, ease: 'expo.out' }, 0.06)
+  .to('#s4T1', { y: -40, opacity: 0, duration: 0.22, ease: 'in-quad' }, wSink - 0.65)
+  .fromTo('#s4T2', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'expo.out' }, wSink - 0.38)
+  .to('#s4T2', { y: -40, opacity: 0, duration: 0.22, ease: 'in-quad' }, wLake1 - 1.55)
+  .fromTo('#s4T3', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'expo.out' }, wLake1 - 1.25)
+  .fromTo('#s4CurrBand1', { x: -160, opacity: 0 }, { x: 460, opacity: 0.32, duration: 1.8, ease: 'sine.inOut' }, 0.14)
+  .fromTo('#s4CurrBand2', { x: 160, opacity: 0 }, { x: -460, opacity: 0.32, duration: 1.8, ease: 'sine.inOut' }, 0.22)
+  .to(['#s4CurrBand1', '#s4CurrBand2'], { opacity: 0, duration: 0.3 }, wSink - 0.35)
+  .fromTo('#s4Shield', { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: 'expo.out' }, 0.08)
+  .fromTo(['#s4BounceL', '#s4BounceR'], { draw: 0 }, { draw: 1, duration: 0.55, ease: 'out-cubic' }, 0.12)
+  .to('#s4Shield', { scaleX: 0.1, opacity: 0, duration: 0.3, ease: 'in-quad' }, wSink - 0.6)
+  // Retract deflection arrows cleanly before sink cascade
+  .to('#s4Deflect', { y: -30, opacity: 0, duration: 0.3, ease: 'in-quad' }, wSink - 0.45)
+  // Brine streams draw down, then retract cleanly into the crater surface by wLake1 - 0.7s!
+  .fromTo(['#s4StreamA', '#s4StreamB'], { draw: 0 }, { draw: 1, duration: 0.75, ease: 'out-cubic', stagger: 0.08 }, wSink - 0.45)
+  .to(['#s4StreamA', '#s4StreamB'], { draw: '1 1', duration: 0.65, ease: 'in-cubic', stagger: 0.08 }, wLake1 - 1.55)
+  .fromTo('#s4PoolBody', { scaleY: 0 }, { scaleY: 1, duration: 1.85, ease: 'out-quart' }, wSink - 0.15)
+  .fromTo('#s4WaveTop', { draw: 0, opacity: 0 }, { draw: 1, opacity: 1, duration: 0.85, ease: 'out-expo' }, wSink + 0.65)
+  .fromTo('#s4PoolRipple1', { opacity: 0.95, rx: 40, ry: 8 }, { opacity: 0, rx: 300, ry: 38, duration: 1.0, ease: 'out-cubic' }, wLake1 - 1.2)
+  .fromTo('#s4PoolRipple2', { opacity: 0.9, rx: 30, ry: 6 }, { opacity: 0, rx: 320, ry: 40, duration: 1.1, ease: 'out-cubic' }, wLake1 - 0.45)
+  .fromTo('#s4LakeGlow', { x: -40, opacity: 0.95 }, { x: 460, opacity: 0, duration: 1.4, ease: 'sine.inOut' }, wLake1 - 0.8)
+  .fromTo('#s4LakeTag', { y: 30, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.6)' }, wLake1 - 1.35);
+
+gm.path.stream('#s4StreamPath', {
+  at: Math.max(0.2, wSink - 0.6),
+  until: Math.max(1.4, wLake1 - 1.65),
+  rate: 16,
+  trip: 0.8,
+  size: 26,
+  spread: 32,
+  color: '#22d3ee',
+});
+
+gm.onFrame('#s4', (local) => {
+  const dy = Math.sin(local * 4.5) * 6;
+  const w = document.getElementById('s4WaveTop');
+  if (w) w.setAttribute('d', `M250,380 Q360,${370 + dy} 470,380 T690,380`);
+});
+
+// 6. Scene 5: Strange Pivot (bold kinetic impact, zero ghosts, zero text-slicing sparks)
+gm.timeline('#s5')
+  .from('#s5Kick', { y: -25, opacity: 0, duration: 0.3, ease: 'expo.out' }, 0.08)
+  .fromTo('#s5L1', { x: -160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, ease: 'expo.out' }, 0.12)
+  .fromTo('#s5L2', { scale: 1.28, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.30, ease: 'expo.out' }, 0.24)
+  .to('#s5L2', { keyframes: [{ scaleX: 1.07, scaleY: 0.93, duration: 0.08 }, { scaleX: 1, scaleY: 1, duration: 0.22, ease: 'back.out(2.2)' }] }, 0.70)
+  .fromTo('#s5Ring1', { opacity: 0.85, scale: 0.5 }, { opacity: 0, scale: 2.8, duration: 0.85, ease: 'out-cubic' }, 0.70)
+  .fromTo('#s5Ring2', { opacity: 0.75, scale: 0.5 }, { opacity: 0, scale: 2.3, duration: 0.85, ease: 'out-cubic' }, 0.80);
+
+// 7. Scene 6: Deadly to Sea Creatures
+const t6 = gm.timing('#s6').start;
+const wEnter = gm.word('entering') - t6;
+const wDeadly = gm.word('deadly') - t6;
+gm.path.travel('#s6Fish', '#s6FishPath', {
+  stops: [[0.15, 0], [Math.max(0.75, wEnter), 0.54], [Math.max(1.4, wDeadly + 0.1), 0.95]],
+  rotate: true,
+  ease: 'in-out-sine',
+});
+gm.timeline('#s6')
+  .from('#s6T1', { y: 40, opacity: 0, duration: 0.20, ease: 'expo.out' }, 0.02)
+  .to('#s6T1', { y: -40, opacity: 0, duration: 0.12, ease: 'in-quad' }, 1.13)
+  .fromTo('#s6T2', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: 'expo.out' }, 1.25)
+  .from('#s6OxBadge', { y: 24, opacity: 0, duration: 0.36, ease: 'out-quart' }, 0.22)
+  .fromTo('#s6TopSweep', { x: -40, opacity: 0.28 }, { x: 480, opacity: 0, duration: 1.5, ease: 'sine.inOut' }, 0.3)
+  .fromTo('#s6SafeFish', { x: 820, y: 110, opacity: 0 }, { x: 440, y: 45, opacity: 0.9, duration: 1.3, ease: 'sine.inOut' }, 0.25)
+  .to('#s6SafeFish', { x: 140, y: 10, opacity: 0, duration: 0.8, ease: 'in-quad' }, 1.55)
+  .fromTo('#s6Shock1', { opacity: 0.95, r: 30 }, { opacity: 0, r: 360, duration: 0.9, ease: 'out-cubic' }, Math.max(0.85, wEnter + 0.08))
+  .fromTo('#s6Shock2', { opacity: 0.9, r: 20 }, { opacity: 0, r: 290, duration: 0.85, ease: 'out-cubic' }, Math.max(1.0, wEnter + 0.25))
+  .fromTo('#s6DangerWave', { clipPath: 'circle(0% at 50% 0%)', opacity: 0.95 }, { clipPath: 'circle(135% at 50% 0%)', opacity: 1, duration: 0.75, ease: 'expo.out' }, Math.max(0.95, wEnter + 0.1))
+  .set('#s6EyeAlive', { opacity: 0 }, Math.max(0.95, wEnter + 0.15))
+  .set('#s6EyeDead', { opacity: 1 }, Math.max(0.95, wEnter + 0.15))
+  .to('#s6FishBody', { scaleY: -1, duration: 0.35, ease: 'back.out(1.6)' }, Math.max(1.05, wDeadly - 0.35))
+  .fromTo('#s6WarnBadge', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.38, ease: 'back.out(1.9)' }, Math.max(1.15, wDeadly - 0.25));
+gm.burst('#s6', { at: Math.max(0.85, wEnter + 0.1), kind: 'sparks', x: '50%', y: '48%', count: 48, colors: ['#ff5d6c', '#ffd23f'], speed: 1050, duration: 0.7 });
+
+// 8. Scene 7: Thriving Edge Communities (fast build, uncropped full-bleed terrain)
+const t7 = gm.timing('#s7').start;
+const wThrive = gm.word('thrive') - t7;
+gm.timeline('#s7')
+  .from('#s7T1', { y: 40, opacity: 0, duration: 0.32, ease: 'expo.out' }, 0.08)
+  .to('#s7T1', { y: -40, opacity: 0, duration: 0.22, ease: 'in-quad' }, 1.38)
+  .fromTo('#s7T2', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: 'expo.out' }, 1.60)
+  .from('#s7RimTag', { x: -40, opacity: 0, duration: 0.35, ease: 'expo.out' }, 0.15)
+  .fromTo('#s7RimGlow', { draw: 0 }, { draw: 1, duration: 0.75, ease: 'out-cubic' }, 0.15)
+  .fromTo('#s7Curr1', { draw: 0 }, { draw: 1, duration: 1.5, ease: 'in-out-sine' }, 0.25)
+  .fromTo('#s7Curr2', { draw: 0 }, { draw: 1, duration: 1.4, ease: 'in-out-sine' }, 0.85)
+  .fromTo('#worms1 .worm', { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.6)', stagger: 0.1 }, 0.18)
+  .fromTo('#mussels .mussel', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(1.8)', stagger: 0.08 }, 0.55)
+  .fromTo('#worms2 .worm', { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.6)', stagger: 0.1 }, 0.95)
+  .fromTo('#blooms .bdot', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.8)', stagger: 0.09 }, 1.50);
+gm.burst('#s7', { at: Math.max(1.4, wThrive - 0.85), kind: 'bubbles', x: '70%', y: '56%', count: 52, colors: ['#22d3ee', '#ffd23f', '#14b8a6'], speed: 520, duration: 1.7 });
+gm.onFrame('#s7', (local) => {
+  document.querySelectorAll('#s7 .worm').forEach((w, i) => {
+    w.style.transform = `rotate(${(Math.sin(local * 3.6 + i * 1.1) * 8.5).toFixed(2)}deg)`;
+  });
+});
+
+// 9. Scene 8: Descent (1,800 -> 3,200 M) + Wide Ocean-Floor Lake Finale
+const t8 = gm.timing('#s8').start;
+const wSud = gm.word('suddenly') - t8;
+const wLake2 = gm.word('lake#2') - t8;
+gm.timeline('#s8')
+  .from('#s8AUpper', { y: 40, opacity: 0, duration: 0.34, ease: 'expo.out' }, 0.10)
+  .fromTo('#s8Doc', { y: 60, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.36, ease: 'out-quart' }, 0.12)
+  .to('#s8AUpper', { y: -50, opacity: 0, duration: 0.16, ease: 'in-quad' }, wSud - 0.18)
+  .to('#s8Doc', { y: -60, scale: 1.05, opacity: 0, duration: 0.16, ease: 'in-quad' }, wSud - 0.18)
+  .fromTo('#s8LakeWorld', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.36, ease: 'expo.out' }, wSud - 0.01)
+  .fromTo('#s8BUpper', { y: 45, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: 'expo.out' }, wSud)
+  .fromTo('#s8EdgeLife', { y: 25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'back.out(1.5)' }, wSud + 0.18)
+  .fromTo('#s8Ripple1', { rx: 80, ry: 12, opacity: 0.85 }, { rx: 320, ry: 44, opacity: 0, duration: 1.8, ease: 'out-cubic' }, wLake2 - 0.1)
+  .fromTo('#s8Ripple2', { rx: 50, ry: 8, opacity: 0.9 }, { rx: 240, ry: 32, opacity: 0, duration: 1.5, ease: 'out-cubic' }, wLake2 + 0.35);
+
+gm.onFrame('#s8', (local) => {
+  const depthVal = Math.round(gm.interpolate(local, [0.12, 1.65], [1800, 3200], { easing: 'out-cubic' }));
+  const depthText = depthVal.toLocaleString('en-US') + ' M';
+  const d1 = document.getElementById('s8Depth');
+  const d2 = document.getElementById('s8DocDepth');
+  if (d1) d1.textContent = depthText;
+  if (d2) d2.textContent = depthText;
+  const dy = Math.sin(local * 3.4) * 8;
+  const s = document.getElementById('s8ShoreLine');
+  if (s) s.setAttribute('d', `M80,875 Q320,${848 + dy} 540,865 T1000,875`);
+});
+
+// 10. Animated Word-by-Word Captions (crisp, zero blank gaps, zero word slicing, zero low-opacity ghost frames)
+gm.wait(fetch('assets/words.json').then((r) => r.json()).then((rawWords) => {
+  const words = rawWords.map((w) => ({ text: w.word, start: w.start, end: w.end }));
+  const sentenceBreaks = new Set([9, 13, 27, 49, 55, 67, 77]);
+  const phrases = [[]];
+  words.forEach((w, i) => {
+    const cur = phrases.at(-1);
+    const prev = words[i - 1];
+    const charsSoFar = cur.reduce((sum, x) => sum + x.text.length + 1, 0);
+    // Keep "of the ocean" grouped cleanly together (index 7,8,9) so no 1.57s gap happens!
+    const forceGroup = (i === 8 || i === 9);
+    if (
+      !forceGroup &&
+      cur.length &&
+      (sentenceBreaks.has(i - 1) ||
+        cur.length >= 3 ||
+        charsSoFar + w.text.length > 21 ||
+        (prev && w.start - prev.end > 0.16))
+    ) {
+      phrases.push([]);
+    }
+    phrases.at(-1).push(w);
+  });
+
+  const capsEl = document.getElementById('caps');
+  const capDivs = phrases.map((ph) => {
+    const el = document.createElement('div');
+    el.className = 'cap';
+    el.innerHTML = '<i class="pill"></i>' + ph.map((w) => `<span class="w">${w.text}</span>`).join(' ');
+    capsEl.append(el);
+    return el;
+  });
+
+  return document.fonts.ready.then(() => {
+    const tl = gm.timeline('#caps', { global: true });
+
+    const exitTimes = phrases.map((ph, p) => {
+      const next = phrases[p + 1];
+      if (!next) return { at: ph.at(-1).end + 0.45, dur: 0.18 };
+      const gap = next[0].start - ph.at(-1).end;
+      if (gap >= 0.14) return { at: next[0].start - 0.10, dur: 0.06 };
+      return { at: ph.at(-1).end, dur: 0.03 };
+    });
+
+    phrases.forEach((ph, p) => {
+      const el = capDivs[p];
+      const spans = el.querySelectorAll('.w');
+      const pill = el.querySelector('.pill');
+      const box = (i) => ({ x: spans[i].offsetLeft - 7, width: spans[i].offsetWidth + 14 });
+
+      const prevFinish = p > 0 ? exitTimes[p - 1].at + exitTimes[p - 1].dur : 0;
+      const enterT = p > 0 ? Math.max(prevFinish + 0.006, ph[0].start - 0.04) : Math.max(0.01, ph[0].start - 0.04);
+      const isPauseAfter = p === 0 || (ph[0].start - phrases[p - 1].at(-1).end >= 0.14);
+
+      const wOn = [];
+      ph.forEach((w, i) => {
+        if (i === 0) wOn.push(enterT);
+        else wOn.push(Math.max(wOn[i - 1] + 0.055, w.start - 0.025));
+      });
+
+      // Explicit hidden baseline before enterT + fast high-contrast entry
+      tl.set(el, { opacity: 0 }, 0);
+      tl.fromTo(
+        el,
+        { opacity: 0, y: 12, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: isPauseAfter ? 0.07 : 0.04, ease: 'out-expo' },
+        enterT
+      );
+      tl.set(pill, { ...box(0) }, enterT);
+      tl.set(spans[0], { color: '#061326' }, enterT);
+
+      ph.forEach((w, i) => {
+        if (i > 0) {
+          tl.to(spans[i - 1], { color: '#f4f8ff', duration: 0.02 }, wOn[i]);
+          tl.to(pill, { ...box(i), duration: 0.045, ease: 'out-expo' }, wOn[i]);
+          tl.to(spans[i], { color: '#061326', duration: 0.02 }, wOn[i] + 0.02);
+        }
+      });
+
+      const ex = exitTimes[p];
+      tl.to(el, { y: -22, opacity: 0, duration: ex.dur, ease: 'power2.in' }, ex.at);
+    });
+  });
+}));
+</script>
+</body>
+</html>

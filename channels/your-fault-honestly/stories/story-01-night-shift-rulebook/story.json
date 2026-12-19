@@ -1,0 +1,79 @@
+{
+  "storyId": "story-01-night-shift-rulebook",
+  "channel": "your-fault-honestly",
+  "title": "The 3 AM Night-Shift Rulebook",
+  "genre": "ps1-ps2-horror-comedy",
+  "status": "ep01_rendered",
+  "visualStyle": {
+    "era": "ps1-ps2-low-poly",
+    "location": "24/7 Gas Station & Convenience Store (3:14 AM)",
+    "palette": ["#0b1014", "#1b262c", "#d9f99d", "#f59e0b", "#ef4444"],
+    "lighting": "flickering fluorescent tubes, heavy exterior rain fog, cold roller-grill glow",
+    "renderer": "givemotion-three-psx"
+  },
+  "voiceRegistry": {
+    "clerk": {
+      "name": "You (New Night Clerk)",
+      "role": "protagonist",
+      "engine": "edge-tts",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "kokoroFallback": "am_adam",
+      "ffmpegFx": "highpass_compressor_for_whisper_beats",
+      "status": "alive_night_1"
+    },
+    "entity": {
+      "name": "The 3 AM Regular (Todd)",
+      "role": "7-foot shadow entity",
+      "engine": "edge-tts",
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-24%",
+      "pitch": "-28Hz",
+      "kokoroFallback": "am_onyx",
+      "ffmpegFx": "lowpass_2400_cavern_reverb",
+      "status": "active_customer"
+    },
+    "manager_reserved": {
+      "name": "Manager (Unnamed / Greg's boss)",
+      "role": "offscreen manager",
+      "kokoroVoice": "bm_lewis",
+      "status": "reserved_ep02"
+    },
+    "customer_reserved": {
+      "name": "Future Night Customer",
+      "role": "bystander",
+      "kokoroVoice": "af_heart",
+      "status": "reserved_ep02"
+    }
+  },
+  "continuity": {
+    "previousClerk": "Greg (missing / quit mysteriously before Ep 1)",
+    "inventory": [
+      "Sticky Note 1: NEVER LOOK AT ITS EYES",
+      "Sticky Note 2: $1.50 EXTRA FOR CHEESE",
+      "Hidden Note 3 (curled/tucked under register monitor edge, unrevealed in Ep 1)",
+      "2019 roller-grill hot dogs",
+      "Rewards keypad requiring manager override code on back whiteboard"
+    ],
+    "rulesDiscovered": [
+      "Rule 1: Never look at its eyes.",
+      "Rule 2: Charge $1.50 extra for cheese."
+    ]
+  },
+  "episodes": [
+    {
+      "episode": 1,
+      "folder": "episodes/ep-01",
+      "title": "Night 1: Never Look at Its Eyes",
+      "status": "scripted",
+      "targetDurationSec": 39,
+      "choices": {
+        "A": "Look up to read the whiteboard code.",
+        "B": "Hand over two free hot dogs and hope it leaves."
+      },
+      "plannedBranches": {
+        "A": "You peek past its shoulder, accidentally lock eyes—it freezes and whispers 'Wait... you're not Greg.'",
+        "B": "You hand over two free hot dogs; it takes them gently, drops a $20 tip, and you spot the curled Rule 3 sticky note tucked under the register: 'NEVER GIVE IT FREE FOOD. NOW IT CONSIDERS YOU A FRIEND.'"
+      }
+    }
+  ]
+}

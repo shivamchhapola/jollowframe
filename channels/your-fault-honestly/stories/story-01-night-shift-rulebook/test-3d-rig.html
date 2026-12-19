@@ -1,0 +1,80 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="4.0">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #05080a; }
+  canvas { width: 1080px; height: 1920px; display: block; image-rendering: pixelated; }
+  .scanlines {
+    position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 3px, rgba(0,0,0,0.18) 4px);
+  }
+</style>
+</head>
+<body>
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div class="scanlines"></div>
+  <script type="module">
+    import * as THREE from './channel-lib/three/three.module.js';
+    import { createPSXContext } from './channel-lib/psx/psx-renderer.js';
+    import { createEntityRig, poseEntity } from './channel-lib/psx/character-rig.js';
+    import { buildGasStationSet } from './lib/gas-station-set.js';
+
+    const canvas = document.getElementById('c');
+    const psx = createPSXContext({ canvas, width: 270, height: 480, jitter: 0.72, dither: 0.85, bloom: 0.35, vignette: 0.25 });
+    psx.setFog(0x13202a, 5.5, 19.5);
+    psx.setPointLight([0.0, 2.95, 1.5], 0xe6f7b0, 13.0);
+    psx.setPointLight2([1.15, 1.55, -0.35], 0xffa73d, 5.5);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x13202a);
+    const camera = new THREE.PerspectiveCamera(56, psx.viewAspect, 0.1, 40);
+
+    const store = buildGasStationSet(psx);
+    scene.add(store.root);
+
+    const todd = createEntityRig(psx);
+    scene.add(todd.root);
+
+    gm.onFrame((t) => {
+      store.animateProps(t);
+
+      if (t < 0.9) {
+        // Shot 0: Doors open, Todd glides out of foggy entrance
+        store.doors.setOpen(0.9);
+        todd.root.position.set(0, 0, 3.8);
+        todd.root.rotation.y = Math.PI;
+        poseEntity(todd, { walkPhase: 1.2, stride: 0.7, hunch: 0.12, eyeGlow: 1.0 });
+        camera.position.set(0.35, 1.60, -1.35);
+        camera.lookAt(0, 1.35, 3.6);
+      } else if (t < 1.9) {
+        // Shot 1: Snap down to Sticky Notes 1 & 2 on the register
+        store.doors.setOpen(0.0);
+        todd.root.position.set(0.15, 0, 0.45);
+        todd.root.rotation.y = Math.PI;
+        poseEntity(todd, { hunch: 0.15, eyeGlow: 1.0 });
+        camera.position.set(-0.62, 1.44, -1.15);
+        camera.lookAt(-0.65, 1.42, -0.58);
+      } else if (t < 2.9) {
+        // Shot 2: Camera on right side of register sees Todd's claw poking rewards keypad + roller grill
+        store.doors.setOpen(0.0);
+        todd.root.position.set(0.25, 0, 0.42);
+        todd.root.rotation.y = Math.PI;
+        poseEntity(todd, { hunch: 0.18, headTiltX: 0.15, armRReach: 0.85, armRPointDown: 0.50, eyeGlow: 1.0 });
+        camera.position.set(0.68, 1.56, -1.25);
+        camera.lookAt(0.25, 1.18, 0.12);
+      } else {
+        // Shot 3: Pan up toward whiteboard behind Todd's shoulder, catching glowing eyes!
+        store.doors.setOpen(0.0);
+        todd.root.position.set(-0.22, 0, 0.52);
+        todd.root.rotation.y = Math.PI;
+        poseEntity(todd, { hunch: 0.08, headTiltX: -0.05, headTiltY: -0.08, eyeGlow: 1.4 });
+        camera.position.set(0.18, 1.56, -1.28);
+        camera.lookAt(0.22, 2.02, 2.6);
+      }
+
+      psx.render(scene, camera, t);
+    });
+  </script>
+</body>
+</html>

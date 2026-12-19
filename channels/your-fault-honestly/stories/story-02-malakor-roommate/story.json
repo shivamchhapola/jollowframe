@@ -1,0 +1,17 @@
+{
+  "storyId": "story-02-malakor-roommate",
+  "channel": "your-fault-honestly",
+  "title": "The $400 Apartment Came With Malakor",
+  "genre": "ps1-ps2-horror-comedy",
+  "status": "backlog",
+  "visualStyle": {
+    "era": "ps2-low-poly",
+    "location": "Cramped $400 studio apartment (2:17 AM)",
+    "palette": ["#161118", "#2d1e2f", "#f97316", "#84cc16", "#fde68a"]
+  },
+  "premise": "Rent was $400/month because a 400-year-old shadow demon named Malakor haunts the hallway. You ran out of Morton's salt halfway through the banishing circle and finished it with garlic powder—so now he isn't banished, he's just mildly annoyed and eating your shredded mozzarella.",
+  "openingChoices": {
+    "A": "Finish the banishing ritual using expired Taco Bell Diablo Sauce from the fridge.",
+    "B": "Send him a Venmo request for half the electric bill and threaten to tell the landlord."
+  }
+}

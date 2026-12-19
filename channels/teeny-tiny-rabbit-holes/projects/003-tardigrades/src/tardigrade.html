@@ -1,0 +1,921 @@
+<!doctype html>
+<!-- TINY RABBIT HOLES // SHORT 003: THE ANIMAL THAT REFUSES TO DIE
+  Look: Colorful modern 2D illustrated science explainer in deep midnight navy (#09132d),
+        turquoise/cyan (#14b8a6 / #22d3ee), warm yellow (#ffd166), coral orange (#ff6b57),
+        lavender/purple (#c4b5fd / #7c3aed), and soft cream (#fdf8ec).
+  Star: One consistent layered-vector tardigrade (4 bulging segments, telescoping buccal snout,
+        8 independently animated clawed legs, swappable expressions, smooth tun ball contraction).
+  Rig rule: Static placement <g transform="translate(x,y)"> wraps inner animated <g id="...">
+            so CSS transforms never override SVG coordinate origin!
+-->
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="41.64" data-safe-zone="shorts"
+      data-words="assets/tardigrade/words.json" data-bpm="118.037" data-beat-offset="0.494" data-bar-offset="2.019">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --navy: #09132d;
+    --navy-mid: #10204a;
+    --cyan: #22d3ee;
+    --turq: #14b8a6;
+    --yellow: #ffd166;
+    --coral: #ff6b57;
+    --lavender: #c4b5fd;
+    --purple: #7c3aed;
+    --cream: #fdf8ec;
+    --display: "Space Grotesk", Inter, sans-serif;
+    --cond: "Bebas Neue", Impact, sans-serif;
+    --body: Inter, system-ui, sans-serif;
+    --mono: "JetBrains Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--cream);
+    font-family: var(--body);
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: radial-gradient(110% 80% at 50% 42%, #13285c 0%, #09132d 68%, #050a1b 100%);
+  }
+  .micro-dots {
+    position: absolute;
+    inset: -80px;
+    opacity: 0.08;
+    background-image: radial-gradient(circle, var(--cyan) 2px, transparent 2px);
+    background-size: 56px 56px;
+    pointer-events: none;
+  }
+
+  .upper {
+    position: absolute;
+    left: 60px; right: 60px; top: 235px;
+    height: 225px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    z-index: 6;
+  }
+  .kicker {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    background: rgba(16, 32, 74, 0.92);
+    border: 2px solid rgba(255, 209, 102, 0.55);
+    padding: 7px 22px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .h-cond {
+    margin: 0;
+    font-family: var(--cond);
+    font-size: 122px;
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+  }
+  .h-main {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 84px;
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+  }
+  .sub-tag {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    background: rgba(9, 19, 45, 0.92);
+    border: 2px solid rgba(34, 211, 238, 0.45);
+    padding: 8px 22px;
+    border-radius: 12px;
+  }
+
+  .stage {
+    position: absolute;
+    left: 40px; right: 40px; top: 470px;
+    height: 760px;
+    z-index: 3;
+  }
+  .stage-bleed {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  .c { color: var(--cyan); }
+  .y { color: var(--yellow); }
+  .o { color: var(--coral); }
+  .l { color: var(--lavender); }
+
+  .brand-end {
+    position: absolute;
+    left: 50%; top: 1470px;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--lavender);
+    background: rgba(16, 32, 74, 0.88);
+    border: 2px solid rgba(196, 181, 253, 0.45);
+    padding: 8px 24px;
+    border-radius: 999px;
+    white-space: nowrap;
+    z-index: 8;
+  }
+
+  #caps {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+  }
+  .cap {
+    position: absolute;
+    left: 60px; right: 60px; top: 1285px;
+    text-align: center;
+    isolation: isolate;
+    font-family: var(--display);
+    font-size: 62px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .cap .w {
+    display: inline-block;
+    padding: 4px 15px;
+    margin: 0 3px;
+    color: var(--cream);
+    text-shadow: 0 6px 20px rgba(5, 10, 27, 0.94);
+  }
+  .cap .pill {
+    position: absolute;
+    left: 0; top: 2px;
+    height: calc(100% - 4px);
+    border-radius: 15px;
+    z-index: -1;
+    background: var(--yellow);
+    box-shadow: 0 8px 28px rgba(255, 209, 102, 0.42);
+  }
+</style>
+</head>
+<body>
+
+  <!-- Multi-Track Audio (Narration + Ducking Music + SFX) -->
+  <audio src="assets/tardigrade/narration.mp3" data-start="0"></audio>
+  <audio id="music" src="assets/tardigrade/music.mp3" data-volume="0.34" data-fade-in="0.3" data-fade-out="1.2" data-duck="0.32" loop></audio>
+  <audio src="assets/tardigrade/sfx-pop.wav" data-start="0.16" data-duration="0.28" data-volume="0.38"></audio>
+  <audio src="assets/tardigrade/sfx-pop.wav" data-start="2.40" data-duration="0.28" data-volume="0.26"></audio>
+  <audio src="assets/tardigrade/sfx-switch.wav" data-start="13.85" data-duration="0.22" data-volume="0.46"></audio>
+  <audio src="assets/tardigrade/sfx-ice.wav" data-start="21.40" data-duration="0.75" data-volume="0.34"></audio>
+  <audio src="assets/tardigrade/sfx-space.wav" data-start="26.42" data-duration="0.85" data-volume="0.34"></audio>
+  <audio src="assets/tardigrade/sfx-revive.wav" data-start="39.30" data-duration="1.0" data-volume="0.42"></audio>
+
+  <main data-sequence
+        data-cuts="0 1.324 4.793 7.329 15.28 21.321 26.456 29.456 34.628"
+        data-cut-align="middle">
+
+    <!-- SCENE 1: MEET THE SURVIVOR (0.00 -> 1.32s) -->
+    <section class="scene" id="s1">
+      <div class="micro-dots"></div>
+      <div class="upper">
+        <div class="kicker" data-check="quick-ok">MICROSCOPE FEED // 200X</div>
+        <h1 class="h-cond" id="s1Title" data-check="quick-ok">
+          THE <span class="c">TARDIGRADE</span>
+        </h1>
+      </div>
+      <div class="stage" data-camera="push 1.12">
+        <svg viewBox="0 0 1000 760" width="1000" height="760" style="overflow:visible">
+          <circle cx="210" cy="210" r="110" fill="#7c3aed" opacity="0.22"/>
+          <circle cx="790" cy="240" r="130" fill="#14b8a6" opacity="0.20"/>
+          <ellipse cx="230" cy="590" rx="125" ry="52" transform="rotate(-16 230 590)" fill="#22d3ee" opacity="0.16"/>
+          <ellipse cx="780" cy="580" rx="90" ry="42" transform="rotate(20 780 580)" fill="#c4b5fd" opacity="0.16"/>
+          <circle cx="500" cy="390" r="335" fill="none" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="5" stroke-dasharray="18 14"/>
+
+          <g transform="translate(500, 395)">
+            <ellipse id="s1Shadow" cx="0" cy="145" rx="220" ry="34" fill="#040817" opacity="0.65"/>
+            <g id="s1Tardi"></g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 2: THE GUMMY BEAR COMPARISON (1.32 -> 4.79s) -->
+    <section class="scene" id="s2" data-transition="push-left 0.22">
+      <div class="micro-dots"></div>
+      <div class="upper">
+        <div class="kicker" data-check="quick-ok">SPECIES PROFILE</div>
+        <h2 class="h-main" id="s2Title" style="font-size:78px" data-expect="in-by 2.0; hold 2.2">
+          NOT A <span class="o">GUMMY BEAR</span>
+        </h2>
+        <div class="sub-tag" id="s2Sub" data-check="quick-ok">8 LEGS. VERY LITTLE DRAMA.</div>
+      </div>
+      <div class="stage" data-camera="push 1.06">
+        <svg viewBox="0 0 1000 760" width="1000" height="760" style="overflow:visible">
+          <!-- Floor accent band -->
+          <path d="M-40,545 Q500,510 1040,545 L1040,780 L-40,780 Z" fill="#0d1b45" opacity="0.72"/>
+          <!-- Walking Hero Tardigrade -->
+          <g transform="translate(310, 415)">
+            <ellipse cx="0" cy="135" rx="205" ry="32" fill="#040817" opacity="0.65"/>
+            <g id="s2Tardi"></g>
+          </g>
+          <!-- Dashed Comparison Line -->
+          <line id="s2VsLine" x1="515" y1="415" x2="615" y2="415" stroke="#ffd166" stroke-width="5" stroke-dasharray="10 10" opacity="0"/>
+          <!-- Gummy Bear Comparison Card -->
+          <g transform="translate(765, 395)">
+            <ellipse cx="0" cy="160" rx="115" ry="24" fill="#040817" opacity="0.5"/>
+            <g id="s2Gummy">
+              <rect x="-132" y="-175" width="264" height="365" rx="30" fill="#10204a" fill-opacity="0.78" stroke="#ffd166" stroke-width="4" stroke-dasharray="10 10"/>
+              <circle cx="-48" cy="-105" r="28" fill="#ff6b57"/>
+              <circle cx="48" cy="-105" r="28" fill="#ff6b57"/>
+              <rect x="-74" y="-110" width="148" height="205" rx="60" fill="#ff6b57"/>
+              <ellipse cx="-82" cy="-22" rx="26" ry="20" fill="#ff6b57"/>
+              <ellipse cx="82" cy="-22" rx="26" ry="20" fill="#ff6b57"/>
+              <ellipse cx="-44" cy="96" rx="28" ry="22" fill="#ff6b57"/>
+              <ellipse cx="44" cy="96" rx="28" ry="22" fill="#ff6b57"/>
+              <path d="M-46,-85 Q-52,-45 -44,-5" fill="none" stroke="#fdf8ec" stroke-width="9" stroke-linecap="round" opacity="0.5"/>
+              <circle cx="-26" cy="-60" r="6" fill="#09132d"/>
+              <circle cx="26" cy="-60" r="6" fill="#09132d"/>
+              <ellipse cx="0" cy="-40" rx="18" ry="13" fill="#ffd166"/>
+              <text x="0" y="158" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono, monospace" font-size="23" font-weight="800" data-check="quick-ok">4 LIMBS · EDIBLE</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 3: TOUGH LITTLE MONSTER — BUILT DIFFERENT (4.79 -> 7.33s) -->
+    <section class="scene" id="s3" data-transition="push-up 0.22">
+      <div class="micro-dots"></div>
+      <div class="upper">
+        <div class="kicker" style="color:var(--cyan); border-color:rgba(34,211,238,0.55)">EXTREME SURVIVOR</div>
+        <h2 class="h-cond" id="s3Title" data-expect="in-by 5.3; hold 1.6">
+          BUILT <span class="y">DIFFERENT.</span>
+        </h2>
+      </div>
+      <div class="stage" data-camera="push 1.14">
+        <svg viewBox="0 0 1000 760" width="1000" height="760" style="overflow:visible">
+          <!-- Threat 1: Jagged Ice Crystals (top-left) -->
+          <g transform="translate(185, 205)">
+            <g id="s3Ice">
+              <polygon points="0,-105 26,-25 95,-55 38,20 82,88 0,38 -82,88 -38,20 -95,-55 -26,-25" fill="#22d3ee" fill-opacity="0.24" stroke="#22d3ee" stroke-width="5"/>
+              <polygon points="0,-70 16,-16 62,-36 24,14 52,58 0,25 -52,58 -24,14 -62,-36 -16,-16" fill="#a5f3fc" fill-opacity="0.55"/>
+            </g>
+          </g>
+
+          <!-- Threat 2: Radiation Hazard Trefoil (top-right) -->
+          <g transform="translate(815, 205)">
+            <g id="s3Rad">
+              <circle cx="0" cy="0" r="88" fill="#ffd166" fill-opacity="0.16" stroke="#ffd166" stroke-width="5"/>
+              <path d="M-12,-14 L-44,-68 A76,76 0 0,1 44,-68 L12,-14 Z" fill="#ffd166"/>
+              <path d="M16,6 L78,6 A76,76 0 0,1 34,72 L2,16 Z" fill="#ffd166"/>
+              <path d="M-16,6 L-2,16 L-34,72 A76,76 0 0,1 -78,6 Z" fill="#ffd166"/>
+              <circle cx="0" cy="0" r="16" fill="#09132d"/>
+            </g>
+          </g>
+
+          <!-- Threat 3: Dry Cracked Desert Slab rising from bottom -->
+          <g id="s3Dry">
+            <path d="M-40,565 Q500,520 1040,565 L1040,780 L-40,780 Z" fill="#24153d"/>
+            <path d="M130,580 L235,645 L180,720 M420,560 L515,635 L475,725 M705,575 L815,645 L915,605"
+                  fill="none" stroke="#ff6b57" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+          </g>
+
+          <!-- Unimpressed Tardigrade centered -->
+          <g transform="translate(500, 425)">
+            <ellipse cx="0" cy="135" rx="205" ry="32" fill="#050a1b" opacity="0.68"/>
+            <g id="s3Tardi"></g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 4: THE STRATEGY — TUN CURL + OFF SWITCH (7.33 -> 15.28s) -->
+    <section class="scene" id="s4" data-transition="push-up 0.22">
+      <div class="micro-dots"></div>
+      <div class="upper">
+        <div class="kicker" style="color:var(--coral); border-color:rgba(255,107,87,0.55)">SURVIVAL STRATEGY</div>
+        <div style="position:relative; width:100%; height:115px; display:grid; place-items:center">
+          <h2 class="h-cond" id="s4T1" style="position:absolute; white-space:nowrap" data-expect="in-by 7.9; hold 2.2">
+            DESPERATE <span class="o">TIMES...</span>
+          </h2>
+          <h2 class="h-cond" id="s4T2" style="position:absolute; font-size:108px; white-space:nowrap; opacity:0" data-expect="in-by 12.2; hold 2.2">
+            EMERGENCY MODE: <span class="o">OFF</span>
+          </h2>
+        </div>
+      </div>
+      <div class="stage" data-camera="push 1.06">
+        <svg viewBox="0 0 1000 760" width="1000" height="760" style="overflow:visible">
+          <!-- Dry Desert Horizon Glow & Cracks -->
+          <rect id="s4DryWash" x="-60" y="-60" width="1120" height="860" fill="#ff6b57" opacity="0.16"/>
+          <g id="s4Floor">
+            <path d="M-40,545 Q500,490 1040,545 L1040,840 L-40,840 Z" fill="#2a163d"/>
+            <path id="s4Cracks" d="M90,570 L210,645 L165,730 M380,550 L495,630 L455,730 M680,570 L810,655 L920,605"
+                  fill="none" stroke="#ff6b57" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+          </g>
+
+          <!-- Tardigrade shrinking -> Tun capsule cleanly centered at (360, 425) -->
+          <g transform="translate(360, 425)">
+            <ellipse id="s4Shadow" cx="0" cy="135" rx="205" ry="30" fill="#040817" opacity="0.65"/>
+            <g id="s4Active"></g>
+            <g id="s4Tun" opacity="0"></g>
+          </g>
+
+          <!-- Evaporating Water Droplets streaming upward -->
+          <g id="s4Drops" opacity="0" fill="#22d3ee">
+            <path d="M235,345 C235,345 213,380 213,395 A22,22 0 1,0 257,395 C257,380 235,345 235,345 Z"/>
+            <path d="M355,280 C355,280 333,314 333,328 A22,22 0 1,0 377,328 C377,314 355,280 355,280 Z"/>
+            <path d="M465,335 C465,335 445,368 445,382 A20,20 0 1,0 485,382 C485,368 465,335 465,335 Z"/>
+            <path d="M295,215 C295,215 277,246 277,258 A18,18 0 1,0 313,258 C313,246 295,215 295,215 Z"/>
+            <path d="M425,210 C425,210 407,241 407,253 A18,18 0 1,0 443,253 C443,241 425,210 425,210 Z"/>
+          </g>
+
+          <!-- Physical ON -> OFF Switch anchored safely inside frame at (790, 385) -->
+          <g transform="translate(790, 385)">
+            <g id="s4Switch">
+              <rect x="-105" y="-155" width="210" height="310" rx="34" fill="#10204a" stroke="#c4b5fd" stroke-width="6"/>
+              <text x="0" y="-102" text-anchor="middle" fill="#9eb8e8" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">SYSTEM</text>
+              <rect x="-54" y="-75" width="108" height="175" rx="54" fill="#09132d" stroke="#7c3aed" stroke-width="5"/>
+              <circle id="s4Knob" cx="0" cy="-22" r="40" fill="#14b8a6" stroke="#fdf8ec" stroke-width="4"/>
+              <text id="s4SwitchTxt" x="0" y="135" text-anchor="middle" fill="#14b8a6" font-family="JetBrains Mono, monospace" font-size="34" font-weight="800">ON</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 5: CRYPTOBIOSIS — QUIET LOW METABOLISM (15.28 -> 21.32s) -->
+    <section class="scene" id="s5" data-transition="fade 0.28">
+      <div class="upper">
+        <div class="kicker" style="color:var(--lavender); border-color:rgba(196,181,253,0.55)">DORMANT STATE</div>
+        <h2 class="h-cond" id="s5Title" data-expect="in-by 16.0; hold 4.5">
+          <span class="l">CRYPTO</span>BIOSIS
+        </h2>
+        <div class="sub-tag" style="color:var(--yellow); border-color:rgba(255,209,102,0.5)">BRB.</div>
+      </div>
+      <div class="stage" data-camera="push 0.88">
+        <svg viewBox="0 0 1000 760" width="1000" height="760" style="overflow:visible">
+          <!-- Quiet lavender pulsing rings & loading spinner -->
+          <circle id="s5PulseRing" cx="500" cy="365" r="245" fill="#7c3aed" opacity="0.16"/>
+          <circle id="s5Halo" cx="500" cy="365" r="320" fill="none" stroke="#c4b5fd" stroke-width="4" opacity="0.22"/>
+          <circle id="s5Spinner" cx="500" cy="365" r="205" fill="none" stroke="#c4b5fd" stroke-width="7" stroke-dasharray="110 38" opacity="0.72"/>
+          <circle cx="500" cy="365" r="175" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="10 14" opacity="0.4"/>
+
+          <g transform="translate(500, 145)">
+            <rect x="-24" y="-22" width="16" height="44" rx="6" fill="#ffd166"/>
+            <rect x="8" y="-22" width="16" height="44" rx="6" fill="#ffd166"/>
+          </g>
+
+          <!-- Completely motionless Tun ball -->
+          <g transform="translate(500, 365)">
+            <ellipse cx="0" cy="95" rx="145" ry="22" fill="#040817" opacity="0.65"/>
+            <g id="s5Tun"></g>
+          </g>
+
+          <!-- Metabolic Activity Bar & Oscilloscope Wave -->
+          <g transform="translate(500, 585)">
+            <rect x="-320" y="-65" width="640" height="145" rx="22" fill="#10204a" fill-opacity="0.90" stroke="#c4b5fd" stroke-width="3.5"/>
+            <text x="-285" y="-18" fill="#9eb8e8" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">METABOLIC RATE</text>
+            <text id="s5MetNum" x="285" y="-16" text-anchor="end" fill="#ffd166" font-family="JetBrains Mono, monospace" font-size="36" font-weight="800">100.0%</text>
+            <rect x="-285" y="4" width="570" height="22" rx="11" fill="#09132d" stroke="#7c3aed" stroke-width="2"/>
+            <rect id="s5MetBar" x="-283" y="6" width="566" height="18" rx="9" fill="#22d3ee"/>
+            <path id="s5Wave" d="M-280,54 Q-140,34 0,54 T280,54" fill="none" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 6: EXTREME CONDITIONS — FREEZING -> DEHYDRATION (21.32 -> 26.46s) -->
+    <section class="scene" id="s6" data-transition="push-left 0.22">
+      <div class="micro-dots"></div>
+      <div class="upper">
+        <div class="kicker" id="s6Kick" data-check="quick-ok">ENDURANCE TEST // 01</div>
+        <div style="position:relative; width:100%; height:135px; display:grid; place-items:center">
+          <h2 class="h-cond" id="s6T1" style="position:absolute; font-size:96px; white-space:nowrap" data-expect="in-by 22.0; hold 1.6">
+            FREEZING: <span class="c">SURVIVABLE</span>
+          </h2>
+          <h2 class="h-cond" id="s6T2" style="position:absolute; font-size:90px; white-space:nowrap; opacity:0" data-expect="in-by 24.5; hold 1.4">
+            DRYING OUT: <span class="y">ALSO SURVIVABLE</span>
+          </h2>
+        </div>
+        <div class="sub-tag" style="font-size:22px; color:#9eb8e8; border-color:rgba(158,184,232,0.35)">DEPENDS ON SPECIES &amp; CONDITIONS</div>
+      </div>
+      <div class="stage" data-camera="push 1.08">
+        <svg viewBox="0 0 1000 760" width="1000" height="760" style="overflow:visible">
+          <!-- Beat 6A: Spreading Frost & Ice Crystal Spikes -->
+          <g id="s6FreezeEnv">
+            <rect x="0" y="55" width="1000" height="650" rx="40" fill="#0d294a" fill-opacity="0.62"/>
+            <path id="s6Ice1" d="M20,110 L215,245 L145,275 L290,380" fill="none" stroke="#22d3ee" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="s6Ice2" d="M980,110 L785,245 L855,275 L710,380" fill="none" stroke="#a5f3fc" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="s6Ice3" d="M60,645 L260,515 L220,460 L355,415" fill="none" stroke="#22d3ee" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="s6Ice4" d="M940,645 L740,515 L780,460 L645,415" fill="none" stroke="#a5f3fc" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="500" cy="400" r="195" fill="none" stroke="#a5f3fc" stroke-width="8" stroke-dasharray="22 14" opacity="0.65"/>
+          </g>
+
+          <!-- Beat 6B: Arid Cracked Ground Spreading Outward -->
+          <g id="s6DryEnv" opacity="0">
+            <rect x="0" y="55" width="1000" height="650" rx="40" fill="#2c1638" fill-opacity="0.90"/>
+            <path id="s6Crack1" d="M500,475 L340,565 L195,540 L75,620" fill="none" stroke="#ff6b57" stroke-width="10" stroke-linecap="round"/>
+            <path id="s6Crack2" d="M500,475 L670,560 L820,535 L930,635" fill="none" stroke="#ffd166" stroke-width="10" stroke-linecap="round"/>
+            <path id="s6Crack3" d="M500,475 L465,610 L545,695" fill="none" stroke="#ff6b57" stroke-width="8" stroke-linecap="round"/>
+            <path d="M240,180 Q500,260 760,180" fill="none" stroke="#ff6b57" stroke-width="5" stroke-dasharray="14 14" opacity="0.55"/>
+          </g>
+
+          <g transform="translate(500, 415)">
+            <ellipse cx="0" cy="95" rx="165" ry="26" fill="#040817" opacity="0.72"/>
+            <g id="s6Tun"></g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 7: SPACE TRIP — ACTUAL SPACE EXPERIMENTS (26.46 -> 29.46s) -->
+    <section class="scene" id="s7" data-transition="push-up 0.24">
+      <div class="upper">
+        <div class="kicker" style="color:var(--lavender); border-color:rgba(196,181,253,0.55)">ORBITAL RESEARCH</div>
+        <h2 class="h-cond" id="s7Title" style="font-size:94px" data-expect="in-by 27.1; hold 1.9">
+          YES. ACTUAL <span class="c">SPACE EXPERIMENTS.</span>
+        </h2>
+      </div>
+      <div class="stage-bleed">
+        <svg id="s7World" viewBox="0 0 1080 1920" width="1080" height="1920" style="overflow:visible">
+          <defs>
+            <clipPath id="earthClip"><circle cx="540" cy="1960" r="880"/></clipPath>
+          </defs>
+          <g id="s7Stars" fill="#fdf8ec" opacity="0.82">
+            <circle cx="140" cy="610" r="5"/><circle cx="880" cy="570" r="6" fill="#22d3ee"/>
+            <circle cx="240" cy="790" r="4"/><circle cx="940" cy="830" r="5" fill="#ffd166"/>
+            <circle cx="120" cy="960" r="5"/><circle cx="820" cy="700" r="4"/>
+            <circle cx="480" cy="560" r="4"/><circle cx="670" cy="620" r="5" fill="#c4b5fd"/>
+          </g>
+
+          <!-- Clean Clipped Rotating Earth Horizon -->
+          <circle cx="540" cy="1960" r="896" fill="none" stroke="#22d3ee" stroke-width="14" opacity="0.65"/>
+          <circle cx="540" cy="1960" r="880" fill="#1d4ed8"/>
+          <g clip-path="url(#earthClip)">
+            <g id="s7EarthLands">
+              <path d="M-240,1260 Q140,1135 420,1235 T880,1210 T1360,1260 L1360,2100 L-240,2100 Z" fill="#14b8a6" opacity="0.72"/>
+              <path d="M-200,1430 Q260,1340 620,1445 T1360,1395 L1360,2100 L-200,2100 Z" fill="#0f766e" opacity="0.58"/>
+            </g>
+          </g>
+
+          <!-- Orbital Exposure Capsule cleanly centered at (540, 860) -->
+          <g transform="translate(540, 860)">
+            <g id="s7Capsule">
+              <rect x="-255" y="-145" width="510" height="290" rx="145" fill="#10204a" fill-opacity="0.92" stroke="#c4b5fd" stroke-width="7"/>
+              <rect x="-215" y="-105" width="430" height="210" rx="105" fill="#09132d" stroke="#22d3ee" stroke-width="4" stroke-dasharray="14 10"/>
+              <path d="M-110,-15 A110,95 0 0,1 110,-15" fill="#22d3ee" fill-opacity="0.16" stroke="#a5f3fc" stroke-width="4"/>
+              <text x="0" y="-168" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono, monospace" font-size="25" font-weight="800">EXPOSURE CAPSULE · VACUUM TEST</text>
+              <g transform="translate(0, 14)"><g id="s7Tun"></g></g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 8: THE CATCH — HARSH SUNLIGHT & RADIATION (29.46 -> 34.63s) -->
+    <section class="scene" id="s8" data-transition="push-left 0.22">
+      <div class="micro-dots"></div>
+      <div class="upper">
+        <div class="kicker" style="color:var(--coral); border-color:rgba(255,107,87,0.6)">LIMITATION ALERT</div>
+        <h2 class="h-cond" id="s8Title" data-expect="in-by 30.1; hold 3.8">
+          NOT <span class="o">INVINCIBLE.</span>
+        </h2>
+      </div>
+      <div class="stage" data-camera="push 1.10, shake 6 1.2-2.2">
+        <svg viewBox="0 0 1000 760" width="1000" height="760" style="overflow:visible">
+          <!-- Bright UV Star entering upper-right -->
+          <g transform="translate(790, 155)">
+            <g id="s8Sun">
+              <circle cx="0" cy="0" r="215" fill="#ff6b57" opacity="0.22"/>
+              <circle id="s8Pulse" cx="0" cy="0" r="145" fill="none" stroke="#ffd166" stroke-width="8" opacity="0.65"/>
+              <circle cx="0" cy="0" r="125" fill="#ffd166" opacity="0.42"/>
+              <circle cx="0" cy="0" r="78" fill="#ffd166"/>
+              <circle cx="0" cy="0" r="46" fill="#fdf8ec"/>
+            </g>
+          </g>
+
+          <!-- Harsh UV Radiation Rays -->
+          <g id="s8Rays" stroke="#ff6b57" stroke-linecap="round" opacity="0">
+            <line x1="720" y1="220" x2="360" y2="520" stroke-width="14" stroke-dasharray="28 18"/>
+            <line x1="760" y1="245" x2="495" y2="555" stroke-width="16" stroke-dasharray="28 18" stroke="#ffd166"/>
+            <line x1="805" y1="265" x2="620" y2="575" stroke-width="14" stroke-dasharray="28 18"/>
+          </g>
+
+          <!-- Warning Triangle Badge top-left -->
+          <g transform="translate(210, 215)">
+            <g id="s8Warn" opacity="0">
+              <polygon points="0,-78 72,54 -72,54" fill="#ff6b57" stroke="#fdf8ec" stroke-width="6" stroke-linejoin="round"/>
+              <rect x="-7" y="-36" width="14" height="44" rx="7" fill="#09132d"/>
+              <circle cx="0" cy="28" r="8" fill="#09132d"/>
+              <text x="0" y="96" text-anchor="middle" fill="#ff6b57" font-family="JetBrains Mono, monospace" font-size="25" font-weight="800">EXTREME UV</text>
+            </g>
+          </g>
+
+          <!-- Active Tardigrade reacting to blinding sunlight -->
+          <g transform="translate(430, 445)">
+            <ellipse cx="0" cy="135" rx="200" ry="32" fill="#040817" opacity="0.65"/>
+            <g id="s8TardiConfident"></g>
+            <g id="s8TardiWorried" opacity="0"></g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 9: THE PUNCHLINE — COSMIC CHAOS -> CALM -> WATER DROPLET REVIVAL (34.63 -> 41.64s) -->
+    <section class="scene" id="s9" data-transition="push-up 0.22">
+      <div class="micro-dots"></div>
+      <div class="upper">
+        <div class="kicker" id="s9Kick" data-check="quick-ok">SURVIVAL LOOP</div>
+        <div style="position:relative; width:100%; height:135px; display:grid; place-items:center">
+          <h2 class="h-cond" id="s9T1" style="position:absolute; font-size:96px; white-space:nowrap" data-expect="in-by 35.3; hold 3.0">
+            WAIT FOR <span class="l">CALM...</span>
+          </h2>
+          <h2 class="h-cond" id="s9T2" style="position:absolute; font-size:92px; white-space:nowrap; opacity:0" data-expect="in-by 39.8; hold 1.3">
+            PROBLEM SOLVED. <span class="y">EVENTUALLY.</span>
+          </h2>
+        </div>
+      </div>
+      <div class="stage" data-camera="push 1.07, shake 8 0.4-3.4">
+        <svg viewBox="0 0 1000 760" width="1000" height="760" style="overflow:visible">
+          <!-- Chaotic Environmental Disasters around calm tun -->
+          <g id="s9Chaos">
+            <rect id="s9HeatFlash" x="0" y="60" width="1000" height="650" rx="40" fill="#ff6b57" opacity="0.24"/>
+            <rect id="s9ColdFlash" x="0" y="60" width="1000" height="650" rx="40" fill="#22d3ee" opacity="0"/>
+            <g id="s9Meteors">
+              <line x1="60" y1="130" x2="310" y2="275" stroke="#ff6b57" stroke-width="14" stroke-linecap="round"/>
+              <circle cx="315" cy="278" r="24" fill="#ffd166"/>
+              <line x1="940" y1="170" x2="685" y2="315" stroke="#22d3ee" stroke-width="12" stroke-linecap="round"/>
+              <polygon points="685,315 655,305 675,278" fill="#a5f3fc"/>
+              <line x1="120" y1="635" x2="355" y2="505" stroke="#ffd166" stroke-width="12" stroke-linecap="round"/>
+              <line x1="890" y1="615" x2="655" y2="490" stroke="#ff6b57" stroke-width="14" stroke-linecap="round"/>
+              <circle cx="840" cy="145" r="18" fill="#c4b5fd"/>
+              <circle cx="170" cy="495" r="20" fill="#22d3ee"/>
+            </g>
+          </g>
+
+          <!-- Revival Water Droplet & Splash Ripple -->
+          <path id="s9Drop" d="M500,80 C500,80 472,124 472,144 A28,28 0 1,0 528,144 C528,124 500,80 500,80 Z" fill="#22d3ee" opacity="0"/>
+          <ellipse id="s9Ripple" cx="500" cy="515" rx="40" ry="10" fill="none" stroke="#22d3ee" stroke-width="7" opacity="0"/>
+
+          <!-- Tun -> Revived Tardigrade centered cleanly in middle stage (500, 425) -->
+          <g transform="translate(500, 425)">
+            <ellipse cx="0" cy="130" rx="185" ry="30" fill="#040817" opacity="0.65"/>
+            <g id="s9Tun"></g>
+            <g id="s9Revived" opacity="0"></g>
+            <circle id="s9JoyRing" cx="0" cy="0" r="150" fill="none" stroke="#ffd166" stroke-width="8" opacity="0"/>
+          </g>
+        </svg>
+      </div>
+      <div class="brand-end" id="s9Brand" data-check="quick-ok">TINY RABBIT HOLES · SHORT 003</div>
+    </section>
+
+  </main>
+
+  <div id="caps" data-check="pace-ignore quick-ok"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+function buildTardigrade(container, opts = {}) {
+  const { tun = false, expr = 'confused', scale = 1.25 } = opts;
+  const ns = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}) => {
+    const n = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+    return n;
+  };
+  const root = el('g', { class: 'tardi-root', transform: `scale(${scale})` });
+
+  if (tun) {
+    [[-72, 48], [-25, 58], [25, 58], [72, 48]].forEach(([lx, ly]) => {
+      root.append(el('ellipse', { cx: lx, cy: ly, rx: 16, ry: 12, fill: '#0f766e', stroke: '#5eead4', 'stroke-width': 2.5 }));
+    });
+    root.append(el('rect', { x: -110, y: -74, width: 220, height: 132, rx: 66, fill: '#0f766e', stroke: '#5eead4', 'stroke-width': 4.5 }));
+    [-58, -18, 22, 62].forEach((rx) => {
+      root.append(el('path', { d: `M${rx},-66 Q${rx - 12},0 ${rx},52`, fill: 'none', stroke: '#22d3ee', 'stroke-width': 4.5, 'stroke-linecap': 'round', opacity: 0.55 }));
+    });
+    root.append(el('path', { d: 'M-52,-12 Q-38,-2 -24,-12', fill: 'none', stroke: '#09132d', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+    root.append(el('path', { d: 'M12,-12 Q26,-2 40,-12', fill: 'none', stroke: '#09132d', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+    root.append(el('circle', { cx: -6, cy: 14, r: 8, fill: '#0b3954', stroke: '#5eead4', 'stroke-width': 2.5 }));
+    container.append(root);
+    return { root, legs: [], pupils: [] };
+  }
+
+  const legs = [];
+  const makeLeg = (lx, ly, back) => {
+    const lg = el('g', { transform: `translate(${lx}, ${ly})` });
+    lg.append(el('rect', {
+      x: back ? -13 : -15, y: -10, width: back ? 26 : 30, height: back ? 40 : 46, rx: 14,
+      fill: back ? '#0c5250' : '#22d3ee', stroke: back ? '#14b8a6' : '#0b3954', 'stroke-width': back ? 2.5 : 3.5,
+    }));
+    lg.append(el('path', {
+      d: 'M-8,32 Q-15,41 -17,46 M0,35 Q-1,44 -3,49 M8,32 Q12,41 11,46',
+      fill: 'none', stroke: '#ffd166', 'stroke-width': 3.8, 'stroke-linecap': 'round',
+    }));
+    root.append(lg);
+    legs.push({ el: lg, lx, ly, phase: legs.length * 0.9 });
+  };
+
+  [[-86, 56], [-24, 62], [38, 60], [92, 48]].forEach(([lx, ly]) => makeLeg(lx, ly, true));
+
+  [
+    { cx: 92, cy: 4, rx: 66, ry: 60, fill: '#0e7490' },
+    { cx: 34, cy: -2, rx: 72, ry: 68, fill: '#14b8a6' },
+    { cx: -28, cy: -4, rx: 74, ry: 70, fill: '#14b8a6' },
+    { cx: -92, cy: 2, rx: 64, ry: 58, fill: '#22d3ee' },
+  ].forEach((s) => root.append(el('ellipse', { cx: s.cx, cy: s.cy, rx: s.rx, ry: s.ry, fill: s.fill })));
+
+  root.append(el('path', { d: 'M-135,-24 Q-15,-82 135,-24', fill: 'none', stroke: '#a5f3fc', 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.55 }));
+  root.append(el('ellipse', { cx: 6, cy: 14, rx: 132, ry: 44, fill: '#0f766e', opacity: 0.25 }));
+  [-58, 2, 62].forEach((fx) => {
+    root.append(el('path', { d: `M${fx},-54 Q${fx + 14},0 ${fx},52`, fill: 'none', stroke: '#09434f', 'stroke-width': 4.5, 'stroke-linecap': 'round', opacity: 0.55 }));
+    root.append(el('path', { d: `M${fx + 6},-50 Q${fx + 18},0 ${fx + 6},48`, fill: 'none', stroke: '#c4b5fd', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0.42 }));
+  });
+
+  [[-96, 48], [-32, 56], [32, 56], [96, 44]].forEach(([lx, ly]) => makeLeg(lx, ly, false));
+
+  root.append(el('ellipse', { cx: -146, cy: 14, rx: 16, ry: 20, fill: '#0b3954', stroke: '#a5f3fc', 'stroke-width': 4 }));
+  root.append(el('ellipse', { cx: -148, cy: 14, rx: 7, ry: 10, fill: '#050a1b' }));
+  root.append(el('ellipse', { cx: -115, cy: 4, rx: 10, ry: 6, fill: '#ff6b57', opacity: 0.35 }));
+
+  const pupils = [];
+  [[-116, -18], [-82, -16]].forEach(([ex, ey], idx) => {
+    root.append(el('circle', { cx: ex, cy: ey, r: expr === 'worried' ? 12 : 9.5, fill: '#fdf8ec' }));
+    const p = el('circle', { cx: ex + (idx === 1 && expr === 'confused' ? 2 : -1), cy: ey, r: expr === 'worried' ? 5.5 : 5, fill: '#09132d' });
+    root.append(p);
+    root.append(el('circle', { cx: ex - 2, cy: ey - 2, r: 1.8, fill: '#ffffff' }));
+    pupils.push({ p, ex, ey });
+  });
+
+  if (expr === 'confused') {
+    root.append(el('path', { d: 'M-126,-32 Q-116,-38 -106,-32', fill: 'none', stroke: '#09132d', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    root.append(el('path', { d: 'M-92,-36 Q-82,-46 -72,-34', fill: 'none', stroke: '#09132d', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  } else if (expr === 'unimpressed') {
+    root.append(el('line', { x1: -127, y1: -23, x2: -105, y2: -23, stroke: '#14b8a6', 'stroke-width': 6 }));
+    root.append(el('line', { x1: -93, y1: -21, x2: -71, y2: -21, stroke: '#14b8a6', 'stroke-width': 6 }));
+    root.append(el('line', { x1: -128, y1: -26, x2: -70, y2: -24, stroke: '#09132d', 'stroke-width': 4.5, 'stroke-linecap': 'round' }));
+  } else if (expr === 'worried') {
+    root.append(el('line', { x1: -128, y1: -32, x2: -108, y2: -40, stroke: '#09132d', 'stroke-width': 4.5, 'stroke-linecap': 'round' }));
+    root.append(el('line', { x1: -94, y1: -40, x2: -72, y2: -32, stroke: '#09132d', 'stroke-width': 4.5, 'stroke-linecap': 'round' }));
+    root.append(el('path', { d: 'M-62,-32 C-62,-32 -54,-18 -54,-12 A8,8 0 1,0 -70,-12 C-70,-18 -62,-32 -62,-32 Z', fill: '#22d3ee' }));
+  }
+  container.append(root);
+  return { root, legs, pupils };
+}
+
+function animateWalk(rig, t, amp = 7, speed = 10) {
+  if (!rig || !rig.legs) return;
+  rig.legs.forEach((l) => {
+    const dy = Math.sin(t * speed + l.phase) * amp;
+    const rot = Math.cos(t * speed + l.phase) * 9;
+    l.el.setAttribute('transform', `translate(${l.lx}, ${(l.ly + dy).toFixed(1)}) rotate(${rot.toFixed(1)})`);
+  });
+}
+
+// Scene 1: Rapid Microscope Zoom onto Confused Tardigrade
+const r1 = buildTardigrade($('#s1Tardi'), { expr: 'confused', scale: 1.45 });
+gm.timeline('#s1')
+  .fromTo('#s1Tardi', { scale: 0.14, opacity: 0.35 }, { scale: 1.0, opacity: 1, duration: 0.45, ease: 'back.out(1.8)' }, 0.04)
+  .fromTo('#s1Shadow', { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 0.65, duration: 0.42, ease: 'out-quart' }, 0.08)
+  .from('#s1Title', { y: 35, opacity: 0, duration: 0.32, ease: 'expo.out' }, 0.08);
+gm.onFrame('#s1', (local) => animateWalk(r1, local, 8, 12));
+
+// Scene 2: Strutting Tardigrade + Sliding Gummy Bear Comparison + 8 LEGS Callout
+const r2 = buildTardigrade($('#s2Tardi'), { expr: 'proud', scale: 1.18 });
+gm.timeline('#s2')
+  .from('#s2Title', { y: 30, opacity: 0, duration: 0.32, ease: 'expo.out' }, 0.06)
+  .from('#s2Sub', { y: 20, opacity: 0, duration: 0.30, ease: 'out-quart' }, 0.14)
+  .fromTo('#s2Tardi', { x: -190 }, { x: 18, duration: 1.45, ease: 'out-cubic' }, 0.10)
+  .fromTo('#s2Gummy', { x: 220, opacity: 0, scale: 0.8 }, { x: 0, opacity: 1, scale: 1.0, duration: 0.48, ease: 'back.out(1.6)' }, 0.95)
+  .to('#s2VsLine', { opacity: 0.85, duration: 0.35 }, 1.25)
+  .to('#s2Tardi', { y: -24, duration: 0.25, ease: 'back.out(2.2)', repeat: 3, yoyo: true }, 1.65)
+  .to('#s2Gummy', { y: -16, scale: 1.06, duration: 0.35, ease: 'sine.inOut', repeat: 1, yoyo: true }, 2.35);
+gm.onFrame('#s2', (local) => {
+  animateWalk(r2, local, local < 1.6 ? 10 : 6, local < 1.6 ? 13 : 9);
+  const lookSide = local > 1.25 && local < 2.6 ? 4 : -1;
+  r2.pupils.forEach((p) => p.p.setAttribute('cx', p.ex + lookSide));
+});
+
+// Scene 3: Tough Little Monster — Threats Closing In
+const r3 = buildTardigrade($('#s3Tardi'), { expr: 'unimpressed', scale: 1.24 });
+gm.timeline('#s3')
+  .from('#s3Title', { y: 35, opacity: 0, duration: 0.32, ease: 'expo.out' }, 0.06)
+  .fromTo('#s3Ice', { x: -140, y: -110, scale: 0.4, opacity: 0 }, { x: 0, y: 0, scale: 1.06, opacity: 1, duration: 0.55, ease: 'back.out(1.4)' }, 0.22)
+  .fromTo('#s3Rad', { x: 140, y: -110, scale: 0.4, opacity: 0 }, { x: 0, y: 0, scale: 1.06, opacity: 1, duration: 0.55, ease: 'back.out(1.4)' }, 0.40)
+  .fromTo('#s3Dry', { y: 170, opacity: 0 }, { y: 0, opacity: 1, duration: 0.60, ease: 'expo.out' }, 0.55);
+gm.onFrame('#s3', (local) => animateWalk(r3, local, 3, 5));
+
+// Scene 4: Desperate Strategy — Evaporate + Tun Curl + Switch OFF (proper 'down' token!)
+const r4Act = buildTardigrade($('#s4Active'), { expr: 'worried', scale: 1.18 });
+buildTardigrade($('#s4Tun'), { tun: true, scale: 1.24 });
+const t4 = gm.timing('#s4').start;
+const wCurl = gm.word('curls') - t4;
+const wDown = gm.word('down#1') - t4;
+gm.timeline('#s4')
+  .from('#s4T1', { y: 35, opacity: 0, duration: 0.32, ease: 'expo.out' }, 0.06)
+  .from('#s4Switch', { x: 180, opacity: 0, duration: 0.40, ease: 'back.out(1.4)' }, 0.35)
+  .fromTo('#s4Cracks', { draw: 0 }, { draw: 1, duration: 1.8, ease: 'out-cubic' }, 0.45)
+  .to('#s4DryWash', { opacity: 0.36, duration: 1.4, ease: 'in-out-sine', repeat: 1, yoyo: true }, 0.5)
+  .fromTo('#s4Drops', { opacity: 0, y: 35 }, { opacity: 0.95, y: -95, duration: 1.9, ease: 'out-cubic' }, Math.max(2.1, wCurl - 1.3))
+  .to('#s4Drops', { opacity: 0, duration: 0.4 }, Math.max(3.8, wCurl + 0.3))
+  .to('#s4Active', { scaleX: 0.62, scaleY: 0.85, opacity: 0, duration: 0.65, ease: 'in-out-sine' }, Math.max(2.8, wCurl - 0.55))
+  .fromTo('#s4Tun', { scale: 1.15, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.65, ease: 'out-quart' }, Math.max(2.95, wCurl - 0.4))
+  .to('#s4T1', { y: -35, opacity: 0, duration: 0.18, ease: 'in-quad' }, 3.72)
+  .fromTo('#s4T2', { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: 'expo.out' }, 3.92)
+  .to('#s4Knob', { attr: { cy: 48, fill: '#ff6b57' }, duration: 0.24, ease: 'back.out(2)' }, Math.min(7.1, wDown - 0.2))
+  .set('#s4SwitchTxt', { textContent: 'OFF', fill: '#ff6b57' }, Math.min(7.25, wDown - 0.05))
+  .to('#s4Floor', { opacity: 0.32, duration: 0.55 }, Math.min(7.3, wDown))
+  .to('#s4DryWash', { opacity: 0.04, duration: 0.55 }, Math.min(7.3, wDown));
+gm.onFrame('#s4', (local) => animateWalk(r4Act, local, 6, 9));
+
+// Scene 5: Cryptobiosis — Live Metabolism Drop & Diagnostic Pulse Wave
+buildTardigrade($('#s5Tun'), { tun: true, scale: 1.14 });
+gm.timeline('#s5')
+  .from('#s5Title', { y: 30, opacity: 0, duration: 0.36, ease: 'expo.out' }, 0.08)
+  .to('#s5MetBar', { attr: { width: 12 }, duration: 3.8, ease: 'out-cubic' }, 0.45)
+  .to('#s5MetBar', { attr: { fill: '#c4b5fd' }, duration: 1.0 }, 3.2)
+  .to('#s5PulseRing', { scale: 1.25, opacity: 0.26, duration: 1.8, ease: 'sine.inOut', repeat: 2, yoyo: true }, 0.2)
+  .fromTo('#s5Halo', { scale: 0.7, opacity: 0.55 }, { scale: 1.45, opacity: 0, duration: 1.9, repeat: 2 }, 0.3);
+gm.onFrame('#s5', (local) => {
+  const pct = gm.interpolate(local, [0.45, 4.35], [100, 0.01], { easing: 'out-cubic' });
+  const el = $('#s5MetNum');
+  if (el) el.textContent = pct < 0.05 ? '< 0.01%' : pct.toFixed(1) + '%';
+  const sp = $('#s5Spinner');
+  if (sp) sp.setAttribute('transform', `rotate(${(local * 52).toFixed(1)} 500 365)`);
+  const amp = gm.interpolate(local, [0.45, 4.2], [22, 1.5], { easing: 'out-cubic' });
+  const wv = $('#s5Wave');
+  if (wv) {
+    const ph = local * 8;
+    const pts = Array.from({ length: 21 }, (_, i) => {
+      const x = -280 + i * 28;
+      const y = 54 + Math.sin(ph + i * 0.8) * amp;
+      return `${i === 0 ? 'M' : 'L'}${x},${y.toFixed(1)}`;
+    }).join(' ');
+    wv.setAttribute('d', pts);
+  }
+});
+
+// Scene 6: Extreme Conditions — Freezing -> Desert Cracks
+buildTardigrade($('#s6Tun'), { tun: true, scale: 1.24 });
+const t6 = gm.timing('#s6').start;
+const wDeh = gm.word('dehydration') - t6;
+gm.timeline('#s6')
+  .from('#s6T1', { y: 30, opacity: 0, duration: 0.30, ease: 'expo.out' }, 0.06)
+  .fromTo(['#s6Ice1', '#s6Ice2', '#s6Ice3', '#s6Ice4'], { draw: 0 }, { draw: 1, duration: 0.75, ease: 'out-cubic', stagger: 0.08 }, 0.14)
+  .to('#s6FreezeEnv', { opacity: 0, duration: 0.22, ease: 'in-quad' }, Math.max(2.3, wDeh - 0.35))
+  .to('#s6T1', { y: -30, opacity: 0, duration: 0.18, ease: 'in-quad' }, Math.max(2.3, wDeh - 0.35))
+  .set('#s6Kick', { textContent: 'ENDURANCE TEST // 02' }, Math.max(2.45, wDeh - 0.2))
+  .fromTo('#s6DryEnv', { opacity: 0 }, { opacity: 1, duration: 0.24, ease: 'out-quart' }, Math.max(2.5, wDeh - 0.15))
+  .fromTo('#s6T2', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.30, ease: 'expo.out' }, Math.max(2.5, wDeh - 0.15))
+  .fromTo(['#s6Crack1', '#s6Crack2', '#s6Crack3'], { draw: 0 }, { draw: 1, duration: 0.85, ease: 'out-cubic', stagger: 0.09 }, Math.max(2.55, wDeh - 0.1));
+
+// Scene 7: Space Experiments (native SVG transform so Chrome clipPath never glitches!)
+buildTardigrade($('#s7Tun'), { tun: true, scale: 1.05 });
+gm.timeline('#s7')
+  .from('#s7Title', { y: 35, opacity: 0, duration: 0.34, ease: 'expo.out' }, 0.06)
+  .fromTo('#s7Capsule', { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1.0, duration: 0.36, ease: 'back.out(1.5)' }, 0.10)
+  .to('#s7Capsule', { x: 45, y: -25, rotate: -4, duration: 2.5, ease: 'sine.inOut' }, 0.12);
+gm.onFrame('#s7', (local) => {
+  $('#s7EarthLands').setAttribute('transform', `translate(${(-local * 45).toFixed(1)}, 0)`);
+});
+
+// Scene 8: The Catch — Confident -> Blinding Solar UV Danger
+const r8Conf = buildTardigrade($('#s8TardiConfident'), { expr: 'confused', scale: 1.20 });
+const r8Worr = buildTardigrade($('#s8TardiWorried'), { expr: 'worried', scale: 1.20 });
+const t8 = gm.timing('#s8').start;
+const wImm = gm.word('immortal') - t8;
+gm.timeline('#s8')
+  .from('#s8Title', { y: 35, opacity: 0, duration: 0.32, ease: 'expo.out' }, 0.08)
+  .fromTo('#s8Sun', { x: 180, y: -150, scale: 0.5, opacity: 0 }, { x: 0, y: 0, scale: 1.08, opacity: 1, duration: 0.65, ease: 'back.out(1.4)' }, Math.max(0.7, wImm - 0.55))
+  .fromTo('#s8Pulse', { scale: 0.5, opacity: 0.9 }, { scale: 2.3, opacity: 0, duration: 1.2, repeat: 2 }, Math.max(0.9, wImm - 0.3))
+  .to('#s8Rays', { opacity: 0.92, duration: 0.35, ease: 'expo.out' }, Math.max(1.0, wImm - 0.25))
+  .fromTo('#s8Warn', { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.38, ease: 'back.out(1.8)' }, Math.max(1.05, wImm - 0.15))
+  .set('#s8TardiConfident', { opacity: 0 }, Math.max(0.95, wImm - 0.25))
+  .set('#s8TardiWorried', { opacity: 1 }, Math.max(0.95, wImm - 0.25))
+  .to('#s8TardiWorried', { x: -75, y: 18, duration: 0.65, ease: 'back.out(1.5)' }, Math.max(1.0, wImm - 0.15));
+gm.onFrame('#s8', (local) => {
+  animateWalk(r8Conf, local, 6, 8);
+  animateWalk(r8Worr, local, 10, 15);
+});
+
+// Scene 9: Punchline — Chaos -> Calm -> Water Droplet Revival!
+buildTardigrade($('#s9Tun'), { tun: true, scale: 1.24 });
+const r9Rev = buildTardigrade($('#s9Revived'), { expr: 'confused', scale: 1.24 });
+const t9 = gm.timing('#s9').start;
+const wWait = gm.word('wait') - t9;
+gm.timeline('#s9')
+  .from('#s9T1', { y: 30, opacity: 0, duration: 0.32, ease: 'expo.out' }, 0.06)
+  .from('#s9Brand', { y: 20, opacity: 0, duration: 0.34, ease: 'out-quart' }, 0.25)
+  .to('#s9HeatFlash', { opacity: 0.42, duration: 0.32, repeat: 5, yoyo: true }, 0.15)
+  .to('#s9ColdFlash', { opacity: 0.36, duration: 0.32, repeat: 5, yoyo: true }, 0.47)
+  .to('#s9Chaos', { opacity: 0, duration: 0.20, ease: 'out-quad' }, Math.max(3.5, wWait - 0.3))
+  .to('#s9T1', { y: -30, opacity: 0, duration: 0.16, ease: 'in-quad' }, Math.max(3.6, wWait - 0.15))
+  .fromTo('#s9Drop', { y: -40, opacity: 0 }, { y: 295, opacity: 1, duration: 0.42, ease: 'in-quad' }, Math.max(3.85, wWait + 0.1))
+  .set('#s9Drop', { opacity: 0 }, Math.max(4.28, wWait + 0.52))
+  .fromTo('#s9Ripple', { rx: 40, ry: 10, opacity: 0.9 }, { rx: 250, ry: 38, opacity: 0, duration: 0.72, ease: 'out-cubic' }, Math.max(4.28, wWait + 0.52))
+  .to('#s9Tun', { scale: 0.85, opacity: 0, duration: 0.30, ease: 'in-quad' }, Math.max(4.35, wWait + 0.6))
+  .fromTo('#s9Revived', { scale: 0.8, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.38, ease: 'back.out(1.7)' }, Math.max(4.45, wWait + 0.7))
+  .fromTo('#s9JoyRing', { scale: 0.6, opacity: 0.9 }, { scale: 2.1, opacity: 0, duration: 1.4, ease: 'out-cubic' }, Math.max(4.55, wWait + 0.8))
+  .to('#s9Revived', { x: 185, y: -12, duration: 1.85, ease: 'sine.inOut' }, Math.max(4.75, wWait + 1.0))
+  .fromTo('#s9T2', { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.30, ease: 'expo.out' }, 4.28);
+gm.onFrame('#s9', (local) => {
+  $('#s9Meteors').setAttribute('transform', `translate(${(Math.sin(local * 14) * 65).toFixed(1)}, ${(Math.cos(local * 11) * 45).toFixed(1)})`);
+  animateWalk(r9Rev, local, 9, 13);
+});
+
+// Word-Synchronized Captions
+gm.wait(fetch('assets/tardigrade/words.json').then((r) => r.json()).then((rawWords) => {
+  const words = rawWords.map((w) => ({ text: w.word, start: w.start, end: w.end }));
+  const phrases = [[]];
+  words.forEach((w, i) => {
+    const cur = phrases.at(-1);
+    const prev = words[i - 1];
+    const charsSoFar = cur.reduce((sum, x) => sum + x.text.length + 1, 0);
+    if (
+      cur.length &&
+      (cur.length >= 3 ||
+        charsSoFar + w.text.length > 21 ||
+        (prev && w.start - prev.end > 0.16))
+    ) {
+      phrases.push([]);
+    }
+    phrases.at(-1).push(w);
+  });
+
+  const capsEl = $('#caps');
+  const capDivs = phrases.map((ph) => {
+    const el = document.createElement('div');
+    el.className = 'cap';
+    el.innerHTML = '<i class="pill"></i>' + ph.map((w) => `<span class="w">${w.text}</span>`).join(' ');
+    capsEl.append(el);
+    return el;
+  });
+
+  return document.fonts.ready.then(() => {
+    const tl = gm.timeline('#caps', { global: true });
+    const exitTimes = phrases.map((ph, p) => {
+      const next = phrases[p + 1];
+      if (!next) return { at: ph.at(-1).end + 0.45, dur: 0.18 };
+      const gap = next[0].start - ph.at(-1).end;
+      if (gap >= 0.14) return { at: next[0].start - 0.08, dur: 0.05 };
+      return { at: ph.at(-1).end, dur: 0.028 };
+    });
+
+    phrases.forEach((ph, p) => {
+      const el = capDivs[p];
+      const spans = el.querySelectorAll('.w');
+      const pill = el.querySelector('.pill');
+      const box = (i) => ({ x: spans[i].offsetLeft - 7, width: spans[i].offsetWidth + 14 });
+      const prevFinish = p > 0 ? exitTimes[p - 1].at + exitTimes[p - 1].dur : 0;
+      const enterT = p > 0 ? Math.max(prevFinish + 0.008, ph[0].start - 0.035) : Math.max(0.01, ph[0].start - 0.035);
+
+      const wOn = [];
+      ph.forEach((w, i) => {
+        if (i === 0) wOn.push(enterT);
+        else wOn.push(Math.max(wOn[i - 1] + 0.05, w.start - 0.02));
+      });
+
+      tl.set(el, { opacity: 0 }, 0);
+      tl.fromTo(el, { opacity: 0, y: 12, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.055, ease: 'out-expo' }, enterT);
+      tl.set(pill, { ...box(0) }, enterT);
+      tl.set(spans[0], { color: '#09132d' }, enterT);
+
+      ph.forEach((w, i) => {
+        if (i > 0) {
+          tl.to(spans[i - 1], { color: '#fdf8ec', duration: 0.02 }, wOn[i]);
+          tl.to(pill, { ...box(i), duration: 0.045, ease: 'out-expo' }, wOn[i]);
+          tl.to(spans[i], { color: '#09132d', duration: 0.02 }, wOn[i] + 0.02);
+        }
+      });
+
+      const ex = exitTimes[p];
+      tl.to(el, { y: -16, opacity: 0, duration: ex.dur, ease: 'power2.in' }, ex.at);
+    });
+  });
+}));
+</script>
+</body>
+</html>

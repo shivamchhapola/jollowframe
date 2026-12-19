@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build & framework caches
+.svelte-kit/
+build/
+dist/
+
+# Video & audio renders (local only — keep repo small; purge old files via /storage)
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.aac
+
+# Regenerable render staging & contact-sheet reviews
+channels/**/out/
+channels/**/src/out/
+channels/**/review/
+out/analysis/
+
+# Logs & temp artifacts
+*.tmp
+*.log
+npm-output.txt
+
+# Secrets & OAuth credentials (NEVER COMMIT)
+**/auth/
+*.token.json
+*oauth*client*.json
+*client_secret*.json
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

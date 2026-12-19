@@ -1,0 +1,15 @@
+{
+  "name": "jollowframe-network",
+  "version": "1.0.0",
+  "description": "Multi-channel YouTube Shorts network management and content engine",
+  "private": true,
+  "workspaces": [
+    "channels/*"
+  ],
+  "scripts": {
+    "init-network": "node global/scripts/init.js"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

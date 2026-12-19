@@ -1,0 +1,60 @@
+{
+  "episode": 1,
+  "storyId": "story-01-night-shift-rulebook",
+  "channel": "your-fault-honestly",
+  "title": "Night 1: Never Look Directly at Its Eyes",
+  "onScreenHookTitle": "RULE 1: NEVER LOOK DIRECTLY AT ITS EYES",
+  "status": "rendered",
+  "targetDurationSec": 51.0,
+  "beatCuts": {
+    "1": 0.0,
+    "2": 5.32,
+    "3": 13.634,
+    "4": 17.157,
+    "5": 23.617
+  },
+  "beats": [
+    {
+      "id": "beat-1-hook",
+      "windowSec": "0-3",
+      "speaker": "clerk",
+      "line": "First night on the night shift. Nobody told me why the last guy quit—until this walked in.",
+      "visual": "Foggy PS1 convenience store at 3:14 AM. Sliding glass doors glitch open. 7-foot shadowed figure in wet trench coat glides toward counter. Top hook title: RULE 1: NEVER LOOK AT ITS EYES."
+    },
+    {
+      "id": "beat-2-rules",
+      "windowSec": "3-16",
+      "speaker": "clerk",
+      "line": "My manager left two rules on the register: never look directly at its eyes... and charge a buck fifty extra for cheese. It pointed right at the roller grill. Fine... one mystery hot dog.",
+      "visual": "Camera snaps down to two yellow sticky notes on the register (with a third curled corner tucked invisibly beneath the monitor base). Gaze locked on floor as a dark claw slides across counter and taps the roller grill."
+    },
+    {
+      "id": "beat-3-twist",
+      "windowSec": "16-29",
+      "speaker": "entity",
+      "line": "Two-for-one Tuesday deal. No cheese.",
+      "visual": "Claw ignores cash tray and pokes glowing rewards keypad. Tight shadow cut as entity speaks."
+    },
+    {
+      "id": "beat-3b-dilemma",
+      "windowSec": "29-38",
+      "speaker": "clerk",
+      "line": "Wait... (0.58s pause) it's Wednesday. And the register wants a manager override code... (cut up to whiteboard) ...written on the whiteboard right behind its head.",
+      "visual": "Holds on full CRT register showing 'WED 03:14 AM' vs 'TUE 2x1 PROMO' and 'NEED MGR CODE!' through both 'Wednesday' and 'override code...', then cuts upward past Todd's left shoulder right on '...written on the whiteboard right behind its head.' (digits stay blocked)."
+    },
+    {
+      "id": "beat-4-choice",
+      "windowSec": "38-51",
+      "speaker": "clerk",
+      "line": "Look up for the code, I break Rule 1. Give it two free hot dogs, my manager fires me... (dead-air pause) ...or worse.",
+      "visual": "Downward Rule 1 close-up (zero leaked digits behind register), two mystery hot dogs, dead-air silence dip before '...or worse.', then PS2 freeze-frame + A/B Choice Cards at 46.85s."
+    }
+  ],
+  "upload": {
+    "title": "Night 1 at a 3 AM Gas Station... (Your Fault, Honestly #1)",
+    "description": "First night on the 3 AM shift. Two sticky notes on the register: NEVER look directly at its eyes, and $1.50 extra for cheese. What do I do?\n\nVote A or B in the comments — top comment decides Part 2!\n\n#shorts #horrorcomedy #ps1 #ps2 #interactive #yourfaulthonestly",
+    "tags": ["shorts", "horror comedy", "ps1 horror", "ps2 graphics", "interactive story", "comments decide", "your fault honestly"],
+    "privacy": "private",
+    "youtube_id": null
+  }
+}

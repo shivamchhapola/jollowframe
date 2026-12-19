@@ -1,0 +1,52 @@
+{
+  "id": "trh-004-greenland-shark",
+  "channel": "teeny-tiny-rabbit-holes",
+  "status": "published",
+  "topic": {
+    "title_working": "This Shark Was Alive Before the United States Existed",
+    "subject": "Greenland shark extreme longevity, eye-lens radiocarbon dating, and deep-sea survival",
+    "narrator": "curious-science-host",
+    "genre_or_style": "2d-vector-educational",
+    "verified_sources": [
+      "Nielsen et al. (2016), Science - Eye lens radiocarbon reveals centuries of longevity in the Greenland shark",
+      "NOAA Fisheries - Greenland Shark"
+    ]
+  },
+  "content": {
+    "script": "There is a shark swimming in the Arctic right now that was probably born before the United States existed. Meet the Greenland shark. It lives in near-freezing water and moves so slowly it looks like it forgot why it swam into the room. It grows less than a centimeter a year, and doesn't even hit adulthood until around age 150. Imagine still living with your parents in your 140s. To figure out how old they are, scientists radiocarbon-dated proteins locked inside their eyeballs, using trace radiation from 1950s nuclear tests. The result? Lifespans of 250 to over 400 years—making them the longest-lived vertebrates on Earth. And the weirdest part? Most of them are nearly blind from a parasite that literally latches onto their eyes. Yet they still hunt seals and squid in pitch darkness. No rush, no vision, just 400 years of vibes.",
+    "target_duration_sec": 56.7,
+    "has_humor": true
+  },
+  "technical": {
+    "engine": "givemotion",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "duration_frames": 1701
+  },
+  "upload": {
+    "title": "This Shark Was Alive Before the United States Existed",
+    "description": "There is a shark swimming in the Arctic right now that was probably born before the United States existed.\n\nGreenland sharks grow less than 1 cm a year, don't hit adulthood until around age 150, and can live 250 to 400+ years—dated through proteins locked inside their eyeballs using 1950s nuclear test radiocarbon.\n\nSources: Nielsen et al. (2016), Science; NOAA Fisheries\n\n#shorts #science #sharks #ocean #biology #nature #animalfacts #teenytinyrabbitholes",
+    "tags": [
+      "biology",
+      "nature",
+      "ocean",
+      "science",
+      "sharks",
+      "shorts"
+    ],
+    "privacy": "private",
+    "scheduled_time_utc": "2026-12-19T07:00:00Z",
+    "youtube_id": "-kkekOmOuC4",
+    "categoryId": "28",
+    "youtube_thumbnail_url": "https://i9.ytimg.com/vi/-kkekOmOuC4/maxresdefault.jpg?sqp=CPDWmNkG&rs=AOn4CLDEr6cgPWwUpj4ha7NQrmEjWOyJUA",
+    "stats": {
+      "viewCount": 2,
+      "likeCount": 0,
+      "commentCount": 0
+    },
+    "last_synced_utc": "2026-12-19T07:00:32.217Z"
+  }
+}

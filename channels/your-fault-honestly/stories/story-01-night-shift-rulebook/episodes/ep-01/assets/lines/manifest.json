@@ -1,0 +1,101 @@
+[
+  {
+    "id": "line-01",
+    "speaker": "clerk",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "text": "First night on the night shift.",
+    "file": "assets/lines/line-01.wav",
+    "duration": 1.877,
+    "hintStart": 1.55
+  },
+  {
+    "id": "line-02",
+    "speaker": "clerk",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "text": "Nobody told me why the last guy quit... until this thing walked in.",
+    "file": "assets/lines/line-02.wav",
+    "duration": 3.77,
+    "hintStart": 4.0
+  },
+  {
+    "id": "line-03",
+    "speaker": "clerk",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "text": "My manager left two rules on the register:",
+    "file": "assets/lines/line-03.wav",
+    "duration": 2.764,
+    "hintStart": 8.55
+  },
+  {
+    "id": "line-04",
+    "speaker": "clerk",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "text": "never make eye contact... and charge a buck fifty extra for cheese.",
+    "file": "assets/lines/line-04.wav",
+    "duration": 3.947,
+    "hintStart": 11.25
+  },
+  {
+    "id": "line-05",
+    "speaker": "clerk",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "text": "It pointed right at the roller grill. Fine... one mystery hot dog.",
+    "file": "assets/lines/line-05.wav",
+    "duration": 3.866,
+    "hintStart": 15.8
+  },
+  {
+    "id": "line-06",
+    "speaker": "entity",
+    "voice": "en-US-ChristopherNeural",
+    "text": "Two-for-one Tuesday deal. No cheese.",
+    "file": "assets/lines/line-06.wav",
+    "duration": 4.04,
+    "hintStart": 21.65
+  },
+  {
+    "id": "line-07",
+    "speaker": "clerk",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "text": "Wait... it's Wednesday.",
+    "file": "assets/lines/line-07.wav",
+    "duration": 1.352,
+    "hintStart": 26.7
+  },
+  {
+    "id": "line-08",
+    "speaker": "clerk",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "text": "And the register wants a manager override code... written on the whiteboard right behind its head.",
+    "file": "assets/lines/line-08.wav",
+    "duration": 5.435,
+    "hintStart": 29.0
+  },
+  {
+    "id": "line-09",
+    "speaker": "clerk",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "text": "Look up for the code, I break Rule 1.",
+    "file": "assets/lines/line-09.wav",
+    "duration": 2.174,
+    "hintStart": 34.9
+  },
+  {
+    "id": "line-10",
+    "speaker": "clerk",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "text": "Give it two free hot dogs, my manager fires me... or worse.",
+    "file": "assets/lines/line-10.wav",
+    "duration": 4.196,
+    "hintStart": 37.85
+  },
+  {
+    "id": "line-11",
+    "speaker": "clerk",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "text": "Your fault, honestly. A... or B?",
+    "file": "assets/lines/line-11.wav",
+    "duration": 2.352,
+    "hintStart": 42.85
+  }
+]

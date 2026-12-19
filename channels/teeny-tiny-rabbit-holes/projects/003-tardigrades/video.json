@@ -1,0 +1,57 @@
+{
+  "id": "trh-003-tardigrades",
+  "channel": "teeny-tiny-rabbit-holes",
+  "status": "published",
+  "topic": {
+    "title_working": "This Tiny Animal Just Turns Itself Off to Survive",
+    "subject": "Tardigrades, cryptobiosis, space survival",
+    "narrator": "quirky-humorous-host",
+    "genre_or_style": "2d-vector-humorous",
+    "verified_sources": [
+      "Scientific literature on cryptobiosis"
+    ]
+  },
+  "content": {
+    "script": "Meet the tardigrade. When things get tough, it literally turns itself off...",
+    "target_duration_sec": 30,
+    "has_humor": true
+  },
+  "technical": {
+    "engine": "givemotion",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 60,
+    "duration_frames": 1800
+  },
+  "upload": {
+    "title": "This Tiny Animal Just Turns Itself Off to Survive",
+    "description": "Meet the tardigrade, a microscopic animal with one ridiculous survival strategy.\n\nWhen conditions become dangerous, some tardigrades can lose almost all their water, curl into a tiny ball, and enter a dormant state called cryptobiosis.\n\nThey've even survived certain conditions in space experiments. No, they're not immortal. They're just ridiculously good at waiting.\n\nWelcome to Tiny Rabbit Holes.\n\n#Tardigrade #WeirdAnimals #ScienceShorts",
+    "tags": [
+      "tardigrade",
+      "water bear",
+      "cryptobiosis",
+      "microscopic animals",
+      "animal survival",
+      "extreme survival",
+      "weird animals",
+      "science facts",
+      "space experiments",
+      "biology facts",
+      "nature shorts",
+      "science shorts"
+    ],
+    "privacy": "public",
+    "scheduled_time_utc": null,
+    "youtube_id": "wr-hpT-H8i8",
+    "categoryId": "27",
+    "youtube_thumbnail_url": "https://i.ytimg.com/vi/wr-hpT-H8i8/maxresdefault.jpg",
+    "stats": {
+      "viewCount": 271,
+      "likeCount": 3,
+      "commentCount": 0
+    },
+    "last_synced_utc": "2026-12-19T07:00:32.217Z"
+  }
+}

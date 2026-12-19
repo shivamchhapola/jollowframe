@@ -1,0 +1,626 @@
+[
+  {
+    "word": "In",
+    "start": 0.18,
+    "end": 0.26,
+    "token": "@in"
+  },
+  {
+    "word": "July",
+    "start": 0.26,
+    "end": 0.48,
+    "token": "@july"
+  },
+  {
+    "word": "1518",
+    "start": 0.48,
+    "end": 1.92,
+    "token": "@1518"
+  },
+  {
+    "word": "a",
+    "start": 2.72,
+    "end": 2.98,
+    "token": "@a"
+  },
+  {
+    "word": "woman",
+    "start": 2.98,
+    "end": 3.22,
+    "token": "@woman"
+  },
+  {
+    "word": "stepped",
+    "start": 3.22,
+    "end": 3.5,
+    "token": "@stepped"
+  },
+  {
+    "word": "into",
+    "start": 3.5,
+    "end": 3.84,
+    "token": "@into"
+  },
+  {
+    "word": "a",
+    "start": 3.84,
+    "end": 3.94,
+    "token": "@a#2"
+  },
+  {
+    "word": "street",
+    "start": 3.94,
+    "end": 4.24,
+    "token": "@street"
+  },
+  {
+    "word": "in",
+    "start": 4.24,
+    "end": 4.44,
+    "token": "@in#2"
+  },
+  {
+    "word": "Strasbourg",
+    "start": 4.44,
+    "end": 5.14,
+    "token": "@strasbourg"
+  },
+  {
+    "word": "and",
+    "start": 5.14,
+    "end": 5.34,
+    "token": "@and"
+  },
+  {
+    "word": "started",
+    "start": 5.34,
+    "end": 5.6,
+    "token": "@started"
+  },
+  {
+    "word": "dancing",
+    "start": 5.6,
+    "end": 6.06,
+    "token": "@dancing"
+  },
+  {
+    "word": "and",
+    "start": 6.56,
+    "end": 6.8,
+    "token": "@and#2"
+  },
+  {
+    "word": "didn't",
+    "start": 6.8,
+    "end": 7.08,
+    "token": "@didnt"
+  },
+  {
+    "word": "stop",
+    "start": 7.08,
+    "end": 7.3,
+    "token": "@stop"
+  },
+  {
+    "word": "for",
+    "start": 7.3,
+    "end": 7.54,
+    "token": "@for"
+  },
+  {
+    "word": "days",
+    "start": 7.54,
+    "end": 7.806,
+    "token": "@days"
+  },
+  {
+    "word": "Within",
+    "start": 8.12,
+    "end": 8.2,
+    "token": "@within"
+  },
+  {
+    "word": "a",
+    "start": 8.2,
+    "end": 8.36,
+    "token": "@a#3"
+  },
+  {
+    "word": "week",
+    "start": 8.36,
+    "end": 8.58,
+    "token": "@week"
+  },
+  {
+    "word": "34",
+    "start": 8.82,
+    "end": 9.08,
+    "token": "@34"
+  },
+  {
+    "word": "people",
+    "start": 9.08,
+    "end": 9.74,
+    "token": "@people"
+  },
+  {
+    "word": "had",
+    "start": 9.74,
+    "end": 9.86,
+    "token": "@had"
+  },
+  {
+    "word": "joined",
+    "start": 9.86,
+    "end": 10.14,
+    "token": "@joined"
+  },
+  {
+    "word": "her",
+    "start": 10.14,
+    "end": 10.42,
+    "token": "@her"
+  },
+  {
+    "word": "Within",
+    "start": 10.8,
+    "end": 10.86,
+    "token": "@within#2"
+  },
+  {
+    "word": "a",
+    "start": 10.86,
+    "end": 10.94,
+    "token": "@a#4"
+  },
+  {
+    "word": "month",
+    "start": 10.94,
+    "end": 11.12,
+    "token": "@month"
+  },
+  {
+    "word": "hundreds",
+    "start": 11.28,
+    "end": 11.56,
+    "token": "@hundreds"
+  },
+  {
+    "word": "were",
+    "start": 11.56,
+    "end": 11.88,
+    "token": "@were"
+  },
+  {
+    "word": "dancing",
+    "start": 11.88,
+    "end": 12.22,
+    "token": "@dancing#2"
+  },
+  {
+    "word": "uncontrollably",
+    "start": 12.22,
+    "end": 13.18,
+    "token": "@uncontrollably"
+  },
+  {
+    "word": "no",
+    "start": 13.68,
+    "end": 13.76,
+    "token": "@no"
+  },
+  {
+    "word": "music",
+    "start": 13.76,
+    "end": 14.14,
+    "token": "@music"
+  },
+  {
+    "word": "no",
+    "start": 14.56,
+    "end": 14.62,
+    "token": "@no#2"
+  },
+  {
+    "word": "TikTok",
+    "start": 14.62,
+    "end": 15.16,
+    "token": "@tiktok"
+  },
+  {
+    "word": "just",
+    "start": 15.7,
+    "end": 15.86,
+    "token": "@just"
+  },
+  {
+    "word": "pure",
+    "start": 15.86,
+    "end": 16.14,
+    "token": "@pure"
+  },
+  {
+    "word": "medieval",
+    "start": 16.14,
+    "end": 16.6,
+    "token": "@medieval"
+  },
+  {
+    "word": "cardio",
+    "start": 16.6,
+    "end": 17.18,
+    "token": "@cardio"
+  },
+  {
+    "word": "People",
+    "start": 17.849,
+    "end": 17.98,
+    "token": "@people#2"
+  },
+  {
+    "word": "literally",
+    "start": 17.98,
+    "end": 18.32,
+    "token": "@literally"
+  },
+  {
+    "word": "danced",
+    "start": 18.32,
+    "end": 18.8,
+    "token": "@danced"
+  },
+  {
+    "word": "until",
+    "start": 18.8,
+    "end": 19.1,
+    "token": "@until"
+  },
+  {
+    "word": "their",
+    "start": 19.1,
+    "end": 19.34,
+    "token": "@their"
+  },
+  {
+    "word": "feet",
+    "start": 19.34,
+    "end": 19.58,
+    "token": "@feet"
+  },
+  {
+    "word": "bled",
+    "start": 19.58,
+    "end": 19.98,
+    "token": "@bled"
+  },
+  {
+    "word": "and",
+    "start": 19.98,
+    "end": 20.54,
+    "token": "@and#3"
+  },
+  {
+    "word": "they",
+    "start": 20.54,
+    "end": 20.62,
+    "token": "@they"
+  },
+  {
+    "word": "collapsed",
+    "start": 20.62,
+    "end": 20.88,
+    "token": "@collapsed"
+  },
+  {
+    "word": "from",
+    "start": 20.88,
+    "end": 21.26,
+    "token": "@from"
+  },
+  {
+    "word": "exhaustion",
+    "start": 21.26,
+    "end": 21.5,
+    "token": "@exhaustion"
+  },
+  {
+    "word": "So",
+    "start": 22.4,
+    "end": 22.46,
+    "token": "@so"
+  },
+  {
+    "word": "city",
+    "start": 22.46,
+    "end": 22.62,
+    "token": "@city"
+  },
+  {
+    "word": "officials",
+    "start": 22.62,
+    "end": 23.02,
+    "token": "@officials"
+  },
+  {
+    "word": "panicked",
+    "start": 23.02,
+    "end": 23.42,
+    "token": "@panicked"
+  },
+  {
+    "word": "and",
+    "start": 23.42,
+    "end": 24.02,
+    "token": "@and#4"
+  },
+  {
+    "word": "came",
+    "start": 24.02,
+    "end": 24.18,
+    "token": "@came"
+  },
+  {
+    "word": "up",
+    "start": 24.18,
+    "end": 24.4,
+    "token": "@up"
+  },
+  {
+    "word": "with",
+    "start": 24.4,
+    "end": 24.58,
+    "token": "@with"
+  },
+  {
+    "word": "a",
+    "start": 24.58,
+    "end": 24.64,
+    "token": "@a#5"
+  },
+  {
+    "word": "brilliant",
+    "start": 24.64,
+    "end": 25.04,
+    "token": "@brilliant"
+  },
+  {
+    "word": "cure",
+    "start": 25.04,
+    "end": 25.34,
+    "token": "@cure"
+  },
+  {
+    "word": "more",
+    "start": 25.92,
+    "end": 26.02,
+    "token": "@more"
+  },
+  {
+    "word": "dancing",
+    "start": 26.02,
+    "end": 26.24,
+    "token": "@dancing#3"
+  },
+  {
+    "word": "They",
+    "start": 26.975,
+    "end": 27.04,
+    "token": "@they#2"
+  },
+  {
+    "word": "built",
+    "start": 27.04,
+    "end": 27.24,
+    "token": "@built"
+  },
+  {
+    "word": "a",
+    "start": 27.24,
+    "end": 27.4,
+    "token": "@a#6"
+  },
+  {
+    "word": "wooden",
+    "start": 27.4,
+    "end": 27.58,
+    "token": "@wooden"
+  },
+  {
+    "word": "stage",
+    "start": 27.58,
+    "end": 28.02,
+    "token": "@stage"
+  },
+  {
+    "word": "and",
+    "start": 28.02,
+    "end": 28.32,
+    "token": "@and#5"
+  },
+  {
+    "word": "hired",
+    "start": 28.32,
+    "end": 28.6,
+    "token": "@hired"
+  },
+  {
+    "word": "professional",
+    "start": 28.6,
+    "end": 29.0,
+    "token": "@professional"
+  },
+  {
+    "word": "musicians",
+    "start": 29.0,
+    "end": 29.6,
+    "token": "@musicians"
+  },
+  {
+    "word": "which",
+    "start": 30.06,
+    "end": 30.4,
+    "token": "@which"
+  },
+  {
+    "word": "immediately",
+    "start": 30.4,
+    "end": 30.9,
+    "token": "@immediately"
+  },
+  {
+    "word": "backfired",
+    "start": 30.9,
+    "end": 31.66,
+    "token": "@backfired"
+  },
+  {
+    "word": "Today",
+    "start": 32.192,
+    "end": 32.36,
+    "token": "@today"
+  },
+  {
+    "word": "historians",
+    "start": 32.44,
+    "end": 32.98,
+    "token": "@historians"
+  },
+  {
+    "word": "blame",
+    "start": 32.98,
+    "end": 33.38,
+    "token": "@blame"
+  },
+  {
+    "word": "mass",
+    "start": 33.38,
+    "end": 33.74,
+    "token": "@mass"
+  },
+  {
+    "word": "psychogenic",
+    "start": 33.74,
+    "end": 34.5,
+    "token": "@psychogenic"
+  },
+  {
+    "word": "illness",
+    "start": 34.5,
+    "end": 34.92,
+    "token": "@illness"
+  },
+  {
+    "word": "triggered",
+    "start": 34.92,
+    "end": 35.4,
+    "token": "@triggered"
+  },
+  {
+    "word": "by",
+    "start": 35.4,
+    "end": 35.74,
+    "token": "@by"
+  },
+  {
+    "word": "extreme",
+    "start": 35.74,
+    "end": 36.04,
+    "token": "@extreme"
+  },
+  {
+    "word": "famine",
+    "start": 36.04,
+    "end": 36.58,
+    "token": "@famine"
+  },
+  {
+    "word": "and",
+    "start": 36.58,
+    "end": 36.8,
+    "token": "@and#6"
+  },
+  {
+    "word": "stress",
+    "start": 36.8,
+    "end": 37.08,
+    "token": "@stress"
+  },
+  {
+    "word": "proof",
+    "start": 37.584,
+    "end": 37.74,
+    "token": "@proof"
+  },
+  {
+    "word": "that",
+    "start": 37.74,
+    "end": 37.96,
+    "token": "@that"
+  },
+  {
+    "word": "in",
+    "start": 37.96,
+    "end": 38.12,
+    "token": "@in#3"
+  },
+  {
+    "word": "1518",
+    "start": 38.12,
+    "end": 39.8,
+    "token": "@1518#2"
+  },
+  {
+    "word": "the",
+    "start": 40.221,
+    "end": 40.281,
+    "token": "@the"
+  },
+  {
+    "word": "human",
+    "start": 40.281,
+    "end": 40.46,
+    "token": "@human"
+  },
+  {
+    "word": "brain",
+    "start": 40.46,
+    "end": 40.86,
+    "token": "@brain"
+  },
+  {
+    "word": "turned",
+    "start": 40.86,
+    "end": 41.2,
+    "token": "@turned"
+  },
+  {
+    "word": "panic",
+    "start": 41.2,
+    "end": 41.52,
+    "token": "@panic"
+  },
+  {
+    "word": "into",
+    "start": 41.52,
+    "end": 41.88,
+    "token": "@into#2"
+  },
+  {
+    "word": "a",
+    "start": 41.88,
+    "end": 41.98,
+    "token": "@a#7"
+  },
+  {
+    "word": "flash",
+    "start": 41.98,
+    "end": 42.2,
+    "token": "@flash"
+  },
+  {
+    "word": "mob",
+    "start": 42.2,
+    "end": 42.56,
+    "token": "@mob"
+  }
+]

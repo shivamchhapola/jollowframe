@@ -1,0 +1,15 @@
+{
+  "channelId": "your-fault-honestly",
+  "name": "Your Fault, Honestly",
+  "description": "Interactive serialized fiction where viewers influence the story through comments.",
+  "targetFrequencyPerDay": 1,
+  "storyManagement": {
+    "structure": "arc-based",
+    "activeStoriesPath": "stories/"
+  },
+  "visualDefaults": {
+    "aspectRatio": "9:16",
+    "resolution": [1080, 1920],
+    "fps": 60
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "storyId": "story-03-ranger-hotline",
+  "channel": "your-fault-honestly",
+  "title": "The Forest Ranger's Customer Service Hotline",
+  "genre": "ps1-ps2-horror-comedy",
+  "status": "backlog",
+  "visualStyle": {
+    "era": "ps1-low-poly",
+    "location": "Foggy pinewoods fire-lookout tower (night)",
+    "palette": ["#08140f", "#14261c", "#22c55e", "#facc15", "#ef4444"]
+  },
+  "premise": "Night 1 as a fire lookout. Something 40 feet up a pine tree is mimicking your mom's voice yelling 'I made dinner!' When you radio HQ for help, an automated menu puts you on loud speakerphone hold music—and the creature in the trees hears it.",
+  "openingChoices": {
+    "A": "Put the radio on max volume and yell 'HOLD MUSIC MEANS I'M BUSY, WAIT YOUR TURN!'",
+    "B": "Drop the radio out the window as a decoy and lock yourself in the supply closet."
+  }
+}

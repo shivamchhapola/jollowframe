@@ -1,0 +1,52 @@
+{
+  "id": "trh-006-dancing-plague-1518",
+  "channel": "teeny-tiny-rabbit-holes",
+  "status": "scheduled",
+  "topic": {
+    "title_working": "The Summer an Entire City Couldn't Stop Dancing",
+    "subject": "The Strasbourg Dancing Plague of 1518, mass psychogenic illness, and historical response",
+    "narrator": "curious-science-host",
+    "genre_or_style": "medieval-chronicle-2d-vector",
+    "verified_sources": [
+      "John Waller (2009), The Lancet - A forgotten plague: making sense of dancing mania",
+      "Strasbourg municipal chronicles (1518)"
+    ]
+  },
+  "content": {
+    "script": "In July 1518, a woman stepped into a street in Strasbourg and started dancing—and didn't stop for days. Within a week, 34 people had joined her. Within a month, hundreds were dancing uncontrollably—no music, no TikTok, just pure medieval cardio. People literally danced until their feet bled and they collapsed from exhaustion. So city officials panicked and came up with a brilliant cure... more dancing. They built a wooden stage and hired professional musicians, which immediately backfired. Today historians blame mass psychogenic illness triggered by extreme famine and stress—proof that in 1518, the human brain turned panic into a flash mob.",
+    "target_duration_sec": 43.83,
+    "has_humor": true
+  },
+  "technical": {
+    "engine": "givemotion",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "duration_frames": 1315
+  },
+  "upload": {
+    "title": "The Summer an Entire City Couldn't Stop Dancing",
+    "description": "In July 1518, a woman stepped into a street in Strasbourg and started dancing—and didn't stop for days.\n\nWithin a month, hundreds were dancing uncontrollably until they collapsed. City officials panicked and hired professional musicians to help them 'dance it out'—which immediately backfired. Today historians point to mass psychogenic illness triggered by extreme famine and stress.\n\nSources: John Waller (2009), The Lancet; Strasbourg municipal chronicles (1518)\n\n#shorts #history #mystery #psychology #weirdfacts #strasbourg #1518 #teenytinyrabbitholes",
+    "tags": [
+      "history",
+      "mystery",
+      "psychology",
+      "shorts",
+      "strasbourg",
+      "weirdfacts"
+    ],
+    "privacy": "private",
+    "scheduled_time_utc": "2026-12-19T15:30:00Z",
+    "youtube_id": "Rw-y7s1I0Xc",
+    "categoryId": "28",
+    "youtube_thumbnail_url": "https://i9.ytimg.com/vi/Rw-y7s1I0Xc/maxresdefault.jpg?sqp=CPDWmNkG&rs=AOn4CLDED5l7ESzIJfctvMz6iZrMOHoRvA",
+    "stats": {
+      "viewCount": 2,
+      "likeCount": 0,
+      "commentCount": 0
+    },
+    "last_synced_utc": "2026-12-19T07:00:32.216Z"
+  }
+}

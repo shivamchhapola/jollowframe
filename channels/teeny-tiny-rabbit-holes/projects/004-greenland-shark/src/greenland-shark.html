@@ -1,0 +1,637 @@
+<!doctype html>
+<!-- TINY RABBIT HOLES // SHORT 004: THIS SHARK WAS ALIVE BEFORE THE U.S. EXISTED
+  Look: Deep Arctic 2D vector science-comedy explainer (#04111f -> #0a2540),
+        glacial cyan (#38bdf8 / #22d3ee), amber gold (#fbbf24), coral (#ff6b57),
+        bioluminescent mint (#34d399), and crisp cream (#f1f5f9).
+  Duration: 56.69s (9:16 vertical 1080x1920, 30fps).
+-->
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="56.69" data-safe-zone="shorts"
+      data-words="assets/words.json" data-bpm="112.016" data-beat-offset="0.520" data-bar-offset="2.127">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #04111f;
+    --bg-mid: #0a2540;
+    --cyan: #38bdf8;
+    --aqua: #22d3ee;
+    --gold: #fbbf24;
+    --coral: #ff6b57;
+    --mint: #34d399;
+    --cream: #f1f5f9;
+    --muted: #94a3b8;
+    --display: "Space Grotesk", Inter, sans-serif;
+    --cond: "Bebas Neue", Impact, sans-serif;
+    --body: Inter, system-ui, sans-serif;
+    --mono: "JetBrains Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--body);
+  }
+
+  .bg-layer {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(110% 85% at 50% 38%, #0d3254 0%, #04111f 68%, #020812 100%);
+    z-index: 0;
+  }
+  .grid-dots {
+    position: absolute;
+    inset: -80px;
+    opacity: 0.08;
+    background-image: radial-gradient(circle, var(--cyan) 2px, transparent 2px);
+    background-size: 56px 56px;
+    pointer-events: none;
+  }
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, var(--c, var(--cyan)), transparent);
+  }
+  #g1 { width: 1100px; height: 1100px; left: -300px; top: 120px; opacity: 0.24; --c: var(--cyan); }
+  #g2 { width: 950px; height: 950px; left: 320px; top: 750px; opacity: 0.16; --c: var(--mint); }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: radial-gradient(110% 85% at 50% 38%, #0d3254 0%, #04111f 68%, #020812 100%);
+    z-index: 2;
+  }
+
+  /* Safe-zone upper header: y=235..460 */
+  .upper {
+    position: absolute;
+    left: 64px; right: 64px; top: 235px;
+    height: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    z-index: 6;
+  }
+  .kicker {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(10, 37, 64, 0.92);
+    border: 2px solid rgba(251, 191, 36, 0.55);
+    padding: 7px 22px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .h-cond {
+    margin: 0;
+    font-family: var(--cond);
+    font-size: 116px;
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+  }
+  .h-main {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 76px;
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+  }
+  .accent { color: var(--gold); }
+  .cyan { color: var(--aqua); }
+  .coral { color: var(--coral); }
+  .mint { color: var(--mint); }
+
+  /* Middle subject stage: y=475..1185 */
+  .stage {
+    position: absolute;
+    left: 48px; right: 48px; top: 475px;
+    height: 710px;
+    z-index: 4;
+  }
+
+  /* Word-by-word caption band: y=1215..1480 (safe above bottom 380px) */
+  #caps {
+    position: absolute;
+    left: 0; right: 0; top: 1225px;
+    height: 220px;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .cap {
+    position: absolute;
+    left: 56px; right: 56px; top: 0;
+    text-align: center;
+    isolation: isolate;
+    font-family: var(--display);
+    font-size: 68px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .cap .w {
+    display: inline-block;
+    padding: 0 0.14em;
+    --hl: 0;
+    color: color-mix(in oklab, #04111f calc(var(--hl) * 100%), #ffffff);
+    text-shadow: 0 4px 18px rgb(2 8 18 / calc(0.92 - var(--hl) * 0.92));
+  }
+  .pill {
+    position: absolute;
+    left: 0; top: 0.02em;
+    height: 1.08em;
+    border-radius: 0.2em;
+    z-index: -1;
+    background: var(--gold);
+    box-shadow: 0 10px 36px color-mix(in oklab, var(--gold) 45%, transparent);
+  }
+
+  /* Reusable UI cards inside stage */
+  .card {
+    background: rgba(10, 37, 64, 0.88);
+    border: 2.5px solid rgba(56, 189, 248, 0.35);
+    border-radius: 28px;
+    padding: 26px 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .mono-label {
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--aqua);
+    text-transform: uppercase;
+  }
+  .big-stat {
+    font-family: var(--cond);
+    font-size: 132px;
+    line-height: 0.9;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Scene 1 Timeline */
+  .timeline-bar {
+    position: absolute;
+    left: 40px; right: 40px; bottom: 28px;
+    height: 118px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .tl-track {
+    position: relative;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.25);
+    overflow: hidden;
+  }
+  .tl-fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--gold), var(--aqua));
+    transform-origin: right center;
+  }
+  .tl-years {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 30px;
+    font-weight: 800;
+  }
+
+  /* Scene 3 Growth + Basement card */
+  .growth-row {
+    display: flex;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .bar-track {
+    height: 36px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+    margin-top: 14px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transform-origin: left center;
+  }
+
+  /* Scene 5 Leaderboard */
+  .lb-row {
+    margin-bottom: 24px;
+  }
+  .lb-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--display);
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+  <!-- Audio tracks -->
+  <audio id="voice" src="assets/narration.mp3" data-start="0"></audio>
+  <audio id="music" src="assets/music.mp3" data-start="0" data-volume="0.34" data-fade-in="0.6" data-fade-out="1.6" data-duck="0.28" loop></audio>
+  <audio src="assets/sfx-bubble.wav" data-start="0.15" data-volume="0.45"></audio>
+  <audio src="assets/sfx-clock.wav" data-start="@before" data-volume="0.5"></audio>
+  <audio src="assets/sfx-geiger.wav" data-start="@1950s" data-volume="0.48"></audio>
+  <audio src="assets/sfx-splat.wav" data-start="@latches" data-volume="0.55"></audio>
+  <audio src="assets/sfx-sonar.wav" data-start="@vibes-0.1" data-volume="0.55"></audio>
+
+  <div class="bg-layer">
+    <div class="grid-dots"></div>
+    <div class="glow" id="g1"></div>
+    <div class="glow" id="g2"></div>
+  </div>
+
+  <!-- Word-by-word captions container -->
+  <div id="caps"></div>
+
+  <div data-sequence data-cuts="0 5.966 13.862 23.857 34.718 42.358 48.974" data-transition="cover-left 0.28">
+
+    <!-- SCENE 1: HOOK (0.00 -> 5.97) -->
+    <section class="scene" id="s1">
+      <div class="upper">
+        <div class="kicker" id="s1-kick">ARCTIC RABBIT HOLE</div>
+        <h1 class="h-cond" id="s1-title">ALIVE BEFORE <span class="accent">THE U.S.</span></h1>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 984 560" width="984" height="560" style="overflow:visible">
+          <!-- Depth bubbles -->
+          <g id="s1-bubbles" opacity="0.6">
+            <circle cx="150" cy="410" r="14" fill="none" stroke="#38bdf8" stroke-width="4"/>
+            <circle cx="210" cy="340" r="9" fill="#38bdf8" opacity="0.5"/>
+            <circle cx="790" cy="180" r="16" fill="none" stroke="#22d3ee" stroke-width="4"/>
+            <circle cx="840" cy="260" r="8" fill="#22d3ee" opacity="0.6"/>
+          </g>
+          <!-- Greenland Shark Hero Vector -->
+          <g transform="translate(492, 270)">
+            <g id="s1-shark">
+              <!-- Tail fin -->
+              <path d="M-240,10 L-345,-75 L-315,10 L-355,85 Z" fill="#334155" stroke="#64748b" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Dorsal fin -->
+              <path d="M-40,-82 L-10,-155 L55,-75 Z" fill="#334155" stroke="#64748b" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Pectoral fin -->
+              <path d="M60,55 L-15,145 L95,115 Z" fill="#1e293b" stroke="#64748b" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Chunky Body -->
+              <path d="M-255,10 C-210,-85 45,-105 225,-45 C295,-20 335,10 330,38 C320,68 245,88 155,88 C10,88 -175,68 -255,10 Z" fill="#475569" stroke="#94a3b8" stroke-width="6"/>
+              <!-- Lighter belly -->
+              <path d="M-195,25 C-110,68 120,78 285,42 C245,66 140,84 10,82 C-110,80 -175,55 -195,25 Z" fill="#64748b" opacity="0.6"/>
+              <!-- Gill slits -->
+              <path d="M125,-22 Q115,10 125,40 M148,-20 Q138,10 148,38 M170,-16 Q160,10 170,35" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+              <!-- Sleepy / ancient eye -->
+              <circle cx="248" cy="-4" r="18" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/>
+              <circle cx="252" cy="-7" r="6" fill="#38bdf8"/>
+              <!-- Grumpy mouth -->
+              <path d="M235,34 Q275,28 308,38" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+        <div class="card timeline-bar" id="s1-tl">
+          <div class="tl-track"><div class="tl-fill" id="s1-fill"></div></div>
+          <div class="tl-years">
+            <span class="accent" id="s1-1776">1776 (U.S. FOUNDED)</span>
+            <span class="cyan">2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: SLOWEST SHARK / FORGOT WHY IT SWAM IN (5.97 -> 13.86) -->
+    <section class="scene" id="s2">
+      <div class="upper">
+        <div class="kicker">GREENLAND SHARK</div>
+        <h2 class="h-main" id="s2-title">CRUISING AT <span class="cyan">0.7 MPH</span></h2>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 984 700" width="984" height="700" style="overflow:visible">
+          <!-- Speedometer gauge top-left -->
+          <g transform="translate(210, 140)">
+            <g id="s2-gauge">
+              <path d="M-110,20 A110,110 0 0,1 110,20" fill="none" stroke="#1e293b" stroke-width="24" stroke-linecap="round"/>
+              <path d="M-110,20 A110,110 0 0,1 -65,-70" fill="none" stroke="#38bdf8" stroke-width="24" stroke-linecap="round"/>
+              <line id="s2-needle" x1="0" y1="20" x2="-78" y2="-32" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="0" cy="20" r="14" fill="#fbbf24"/>
+              <text x="0" y="75" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">TOP SPEED: NAP</text>
+            </g>
+          </g>
+          <!-- Slow Shark -->
+          <g transform="translate(490, 420)">
+            <g id="s2-shark">
+              <path d="M-240,10 L-345,-75 L-315,10 L-355,85 Z" fill="#334155" stroke="#64748b" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M-40,-82 L-10,-155 L55,-75 Z" fill="#334155" stroke="#64748b" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M60,55 L-15,145 L95,115 Z" fill="#1e293b" stroke="#64748b" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M-255,10 C-210,-85 45,-105 225,-45 C295,-20 335,10 330,38 C320,68 245,88 155,88 C10,88 -175,68 -255,10 Z" fill="#475569" stroke="#94a3b8" stroke-width="6"/>
+              <circle cx="248" cy="-4" r="20" fill="#f1f5f9" stroke="#94a3b8" stroke-width="4"/>
+              <circle cx="252" cy="-4" r="8" fill="#0f172a"/>
+              <path d="M235,34 Q275,38 308,34" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+            </g>
+          </g>
+          <!-- Comic Thought Bubble: "uh... why am i here?" -->
+          <g transform="translate(720, 195)">
+            <g id="s2-thought">
+              <circle cx="-65" cy="95" r="12" fill="#f1f5f9"/>
+              <circle cx="-35" cy="60" r="18" fill="#f1f5f9"/>
+              <rect x="-120" y="-70" width="320" height="115" rx="34" fill="#f1f5f9"/>
+              <text x="40" y="-18" text-anchor="middle" fill="#04111f" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="800">uh... why did</text>
+              <text x="40" y="24" text-anchor="middle" fill="#b91c1c" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="800">I swim in here?</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 3: <1CM/YR GROWTH & AGE 150 ADULTHOOD (13.86 -> 23.86) -->
+    <section class="scene" id="s3">
+      <div class="upper">
+        <div class="kicker">WORLD'S LONGEST TEENAGER</div>
+        <h2 class="h-main" id="s3-title">ADULT AT AGE <span class="accent">150</span></h2>
+      </div>
+      <div class="stage" style="display:flex; flex-direction:column; gap:28px; justify-content:center;">
+        <div class="card" id="s3-growth">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <span class="mono-label">ANNUAL GROWTH RATE</span>
+            <span class="mono-label accent">&lt; 1 CM / YEAR</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" id="s3-bar" style="width:14%; background: linear-gradient(90deg, var(--cyan), var(--mint));"></div>
+          </div>
+        </div>
+
+        <div class="growth-row">
+          <div class="card" id="s3-agecard" style="flex:1; text-align:center;">
+            <div class="mono-label">SHARK AGE</div>
+            <div class="big-stat" id="s3-age-num">0</div>
+            <div class="mono-label" style="color:var(--muted); margin-top:8px;">YEARS OLD</div>
+          </div>
+          <div class="card" id="s3-momcard" style="flex:1.25; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; border-color: rgba(255,107,87,0.6);">
+            <div class="mono-label coral" style="font-size:22px;">AGE 140 STATUS</div>
+            <div style="font-family:var(--display); font-size:44px; font-weight:800; line-height:1.08; margin-top:12px;">
+              STILL IN MOM'S<br><span class="accent">BASEMENT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: EYEBALL RADIOCARBON DATING + 1950s NUCLEAR TESTS (23.86 -> 34.72) -->
+    <section class="scene" id="s4">
+      <div class="upper">
+        <div class="kicker">FORENSIC SCIENCE</div>
+        <h2 class="h-main" id="s4-title">DATED BY <span class="mint">EYEBALLS</span></h2>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 984 700" width="984" height="700" style="overflow:visible">
+          <!-- Concentric Eye Lens Diagram -->
+          <g transform="translate(492, 310)">
+            <g id="s4-eye">
+              <circle cx="0" cy="0" r="245" fill="#0f2942" stroke="#38bdf8" stroke-width="6"/>
+              <circle id="s4-dash" cx="0" cy="0" r="195" fill="#163859" stroke="#22d3ee" stroke-width="4" stroke-dasharray="12 10"/>
+              <circle id="s4-bomb-ring" cx="0" cy="0" r="145" fill="#1e4970" stroke="#fbbf24" stroke-width="7"/>
+              <circle cx="0" cy="0" r="82" fill="#34d399" opacity="0.22" stroke="#34d399" stroke-width="5"/>
+              <circle cx="0" cy="0" r="28" fill="#34d399"/>
+              <rect x="-152" y="-134" width="304" height="44" rx="12" fill="#04111f" stroke="#fbbf24" stroke-width="2.5"/>
+              <text x="0" y="-104" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">1950s BOMB PULSE</text>
+              <rect x="-126" y="106" width="252" height="44" rx="12" fill="#04111f" stroke="#34d399" stroke-width="2.5"/>
+              <text x="0" y="136" text-anchor="middle" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">BIRTH NUCLEUS</text>
+            </g>
+          </g>
+          <!-- Atomic badge -->
+          <g transform="translate(492, 625)">
+            <g id="s4-badge">
+              <rect x="-290" y="-42" width="580" height="84" rx="22" fill="#0a2540" stroke="#fbbf24" stroke-width="3"/>
+              <text x="0" y="10" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">C-14 NUCLEAR TRACER</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 5: 250 TO 400+ YEARS LEADERBOARD (34.72 -> 42.36) -->
+    <section class="scene" id="s5">
+      <div class="upper">
+        <div class="kicker">VERTEBRATE RECORD</div>
+        <h2 class="h-main" id="s5-title"><span class="accent" id="s5-num">250</span>–<span class="accent">400+</span> YEARS</h2>
+      </div>
+      <div class="stage" style="display:flex; flex-direction:column; justify-content:center;">
+        <div class="card" id="s5-board">
+          <div class="lb-row">
+            <div class="lb-head"><span>Human</span><span style="color:var(--muted)">~80 yrs</span></div>
+            <div class="bar-track"><div class="bar-fill" id="lb-human" style="width:20%; background:var(--muted);"></div></div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-head"><span>Galapagos Tortoise</span><span class="cyan">~180 yrs</span></div>
+            <div class="bar-track"><div class="bar-fill" id="lb-tortoise" style="width:45%; background:var(--cyan);"></div></div>
+          </div>
+          <div class="lb-row" style="margin-bottom:0;">
+            <div class="lb-head"><span class="accent">Greenland Shark 👑</span><span class="accent">400+ yrs</span></div>
+            <div class="bar-track"><div class="bar-fill" id="lb-shark" style="width:100%; background:linear-gradient(90deg, var(--gold), var(--coral));"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: GLOWING EYE PARASITE (42.36 -> 48.97) -->
+    <section class="scene" id="s6">
+      <div class="upper">
+        <div class="kicker">WEIRDEST PLOT TWIST</div>
+        <h2 class="h-main" id="s6-title">ALMOST <span class="coral">BLIND</span></h2>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 984 700" width="984" height="700" style="overflow:visible">
+          <!-- Big Shark Eye -->
+          <g transform="translate(492, 360)">
+            <g id="s6-eye">
+              <circle cx="0" cy="0" r="195" fill="#1e293b" stroke="#64748b" stroke-width="8"/>
+              <circle cx="0" cy="0" r="145" fill="#0f172a"/>
+              <circle cx="0" cy="0" r="65" fill="#38bdf8" opacity="0.8"/>
+              <circle cx="-22" cy="-22" r="20" fill="#ffffff" opacity="0.7"/>
+            </g>
+            <!-- Goofy Glowing Copepod Parasite -->
+            <g id="s6-parasite" transform="translate(0, -10)">
+              <ellipse cx="0" cy="0" rx="54" ry="88" fill="#34d399" stroke="#ecfdf5" stroke-width="5"/>
+              <path d="M-24,72 L-42,135 M24,72 L42,135" stroke="#34d399" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="-18" cy="-25" r="12" fill="#04111f"/>
+              <circle cx="18" cy="-25" r="12" fill="#04111f"/>
+              <path d="M-16,12 Q0,28 16,12" fill="none" stroke="#04111f" stroke-width="6" stroke-linecap="round"/>
+            </g>
+          </g>
+          <g transform="translate(492, 620)">
+            <g id="s6-tag">
+              <rect x="-280" y="-38" width="560" height="76" rx="20" fill="#0a2540" stroke="#ff6b57" stroke-width="3"/>
+              <text x="0" y="10" text-anchor="middle" fill="#ff6b57" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">EYE PARASITE: ATTACHED</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 7: PITCH DARKNESS HUNTER + 400 YEARS OF VIBES (48.97 -> 56.69) -->
+    <section class="scene" id="s7">
+      <div class="upper">
+        <div class="kicker">ZERO VISION, ALL CHILL</div>
+        <h2 class="h-cond" id="s7-title">400 YEARS OF <span class="accent">VIBES</span></h2>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 984 700" width="984" height="700" style="overflow:visible">
+          <!-- Sonar rings -->
+          <g transform="translate(650, 340)">
+            <circle id="s7-r1" cx="0" cy="0" r="80" fill="none" stroke="#22d3ee" stroke-width="4" opacity="0.7"/>
+            <circle id="s7-r2" cx="0" cy="0" r="150" fill="none" stroke="#22d3ee" stroke-width="3" opacity="0.45"/>
+          </g>
+          <!-- Cool Shark with Deal-With-It Shades -->
+          <g transform="translate(480, 360)">
+            <g id="s7-shark">
+              <path d="M-240,10 L-345,-75 L-315,10 L-355,85 Z" fill="#334155" stroke="#64748b" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M-40,-82 L-10,-155 L55,-75 Z" fill="#334155" stroke="#64748b" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M60,55 L-15,145 L95,115 Z" fill="#1e293b" stroke="#64748b" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M-255,10 C-210,-85 45,-105 225,-45 C295,-20 335,10 330,38 C320,68 245,88 155,88 C10,88 -175,68 -255,10 Z" fill="#475569" stroke="#94a3b8" stroke-width="6"/>
+              <path d="M230,34 Q275,52 310,32" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>
+              <!-- Shades drop onto eye (static wrapper preserves eye coordinates) -->
+              <g transform="translate(248, -8)">
+                <g id="s7-shades">
+                  <rect x="-42" y="-18" width="84" height="32" rx="6" fill="#020812" stroke="#fbbf24" stroke-width="4"/>
+                  <line x1="-88" y1="-10" x2="-42" y2="-6" stroke="#fbbf24" stroke-width="5"/>
+                  <rect x="-26" y="-10" width="16" height="6" fill="#ffffff" opacity="0.75"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Ambient background drift
+    gm.to('#g1', { x: 180, y: 140, duration: 8, ease: 'sine.inOut', repeat: -1, yoyo: true });
+    gm.to('#g2', { x: -160, y: -120, duration: 10, ease: 'sine.inOut', repeat: -1, yoyo: true });
+
+    // Scene 1 choreography
+    gm.timeline('#s1')
+      .from('#s1-kick', { y: -30, opacity: 0, duration: 0.45, ease: 'back.out(1.6)' }, 0)
+      .from('#s1-title', { y: 45, opacity: 0, duration: 0.55, ease: 'expo.out' }, 0.08)
+      .from('#s1-shark', { x: -120, opacity: 0, duration: 0.9, ease: 'power3.out' }, 0)
+      .to('#s1-shark', { x: 40, y: -12, duration: 5.5, ease: 'sine.inOut' }, 0.4)
+      .from('#s1-tl', { y: 50, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.4)
+      .fromTo('#s1-fill', { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: 'power2.inOut' }, 2.6);
+
+    // Scene 2 choreography
+    gm.timeline('#s2')
+      .from('#s2-title', { y: 35, opacity: 0, duration: 0.5, ease: 'expo.out' }, 0.1)
+      .from('#s2-gauge', { scale: 0.7, opacity: 0, duration: 0.5, ease: 'back.out(1.5)' }, 0.25)
+      .to('#s2-shark', { x: 26, duration: 7.2, ease: 'sine.inOut' }, 0.2)
+      .from('#s2-thought', { scale: 0, opacity: 0, duration: 0.45, ease: 'back.out(2)' }, 4.2);
+
+    // Scene 3 choreography
+    gm.timeline('#s3')
+      .from('#s3-growth', { y: 40, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.15)
+      .fromTo('#s3-bar', { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: 'power2.out' }, 0.4)
+      .from('#s3-agecard', { scale: 0.85, opacity: 0, duration: 0.45, ease: 'back.out(1.6)' }, 2.2)
+      .to('#s3-age-num', { textContent: 150, duration: 2.8, ease: 'power2.out' }, 2.4)
+      .from('#s3-momcard', { x: 80, opacity: 0, duration: 0.5, ease: 'back.out(1.6)' }, 6.3);
+
+    // Scene 4 choreography
+    gm.timeline('#s4')
+      .from('#s4-eye', { scale: 0.6, opacity: 0, duration: 0.7, ease: 'back.out(1.4)' }, 0.2)
+      .to('#s4-dash', { rotate: 360, duration: 18, ease: 'linear', repeat: -1 }, 0)
+      .fromTo('#s4-bomb-ring', { scale: 0.88 }, { scale: 1.06, duration: 0.9, ease: 'sine.inOut', repeat: -1, yoyo: true }, 1.2)
+      .from('#s4-badge', { y: 40, opacity: 0, duration: 0.5, ease: 'back.out(1.6)' }, 6.4);
+
+    // Scene 5 choreography
+    gm.timeline('#s5')
+      .from('#s5-board', { y: 45, opacity: 0, duration: 0.55, ease: 'power3.out' }, 0.15)
+      .fromTo('#lb-human', { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'power3.out' }, 0.5)
+      .fromTo('#lb-tortoise', { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: 'power3.out' }, 0.85)
+      .fromTo('#lb-shark', { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: 'expo.out' }, 1.2);
+
+    // Scene 6 choreography
+    gm.timeline('#s6')
+      .from('#s6-eye', { scale: 0.7, opacity: 0, duration: 0.55, ease: 'back.out(1.5)' }, 0.15)
+      .from('#s6-parasite', { y: -260, opacity: 0, scale: 1.3, duration: 0.55, ease: 'bounce.out' }, 2.4)
+      .from('#s6-tag', { y: 35, opacity: 0, duration: 0.45, ease: 'back.out(1.5)' }, 2.9);
+
+    // Scene 7 choreography
+    gm.timeline('#s7')
+      .from('#s7-shark', { x: -80, opacity: 0, duration: 0.7, ease: 'power3.out' }, 0.15)
+      .fromTo('#s7-r1', { scale: 0.6, opacity: 0.8 }, { scale: 1.5, opacity: 0, duration: 1.4, repeat: -1 }, 0.4)
+      .fromTo('#s7-r2', { scale: 0.6, opacity: 0.6 }, { scale: 1.7, opacity: 0, duration: 1.4, repeat: -1 }, 0.8)
+      .from('#s7-shades', { y: -140, opacity: 0, duration: 0.55, ease: 'back.out(1.8)' }, 4.6);
+
+    // Word-by-word animated captions from words.json
+    gm.wait(
+      Promise.all([
+        fetch('assets/words.json').then(r => r.json()),
+        document.fonts.ready
+      ]).then(([rawWords]) => {
+        const words = rawWords.map(w => ({ text: w.word, start: w.start, end: w.end }));
+        const phrases = [[]];
+        words.forEach((w, i) => {
+          const cur = phrases.at(-1), prev = words[i - 1];
+          const curChars = cur.reduce((s, x) => s + x.text.length + 1, 0);
+          if (cur.length && (cur.length === 3 || curChars + w.text.length > 19 || w.start - prev.end > 0.28 || /[.!?,]$/.test(prev.text))) {
+            phrases.push([]);
+          }
+          phrases.at(-1).push(w);
+        });
+
+        const capsRoot = document.getElementById('caps');
+        const capEls = phrases.map(ph => {
+          const el = document.createElement('div');
+          el.className = 'cap';
+          el.setAttribute('data-check', 'quick-ok');
+          el.innerHTML = '<i class="pill"></i>' + ph.map(w => `<span class="w">${w.text}</span>`).join(' ');
+          capsRoot.append(el);
+          return el;
+        });
+
+        const tl = gm.timeline();
+        phrases.forEach((ph, p) => {
+          const el = capEls[p];
+          const spans = el.querySelectorAll('.w');
+          const pill = el.querySelector('.pill');
+          const next = phrases[p + 1];
+          const box = i => ({ x: spans[i].offsetLeft, width: spans[i].offsetWidth });
+
+          tl.fromTo(pill, { ...box(0), scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: 'back.out(2)' }, Math.max(0, ph[0].start - 0.04));
+          ph.forEach((w, i) => {
+            tl.fromTo(spans[i], { opacity: 0, y: 20, scale: 0.82 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: 'back.out(2)' }, Math.max(0, w.start - 0.05));
+            if (i) tl.to(pill, { ...box(i), duration: 0.12, ease: 'power3.out' }, w.start - 0.06);
+            tl.to(spans[i], { '--hl': 1, scale: 1.05, duration: 0.02 }, w.start - 0.02)
+              .to(spans[i], { '--hl': 0, scale: 1, duration: 0.02 }, ph[i + 1] ? ph[i + 1].start - 0.04 : w.end + 0.1);
+          });
+          if (!next) {
+            tl.to(el, { opacity: 0, y: -30, duration: 0.22, ease: 'power2.in' }, ph.at(-1).end + 0.35);
+          } else {
+            const exitEnd = Math.max(ph.at(-1).start + 0.14, next[0].start - 0.08);
+            const exitDur = Math.min(0.11, Math.max(0.06, exitEnd - ph.at(-1).start));
+            tl.to(el, { y: -32, opacity: 0, duration: exitDur, ease: 'power2.in' }, exitEnd - exitDur);
+          }
+        });
+      })
+    );
+  </script>
+</body>
+</html>

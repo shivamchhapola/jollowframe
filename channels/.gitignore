@@ -1,0 +1,19 @@
+# Channel-level gitignore
+# Videos and generated audio files
+projects/**/*.mp4
+projects/**/*.mov
+projects/**/*.wav
+projects/**/*.mp3
+
+# Analysis outputs
+out/analysis/
+
+# Build artifacts
+*.tmp
+
+# Environment secrets (DO NOT COMMIT)
+auth/*.json
+
+# OS files
+.DS_Store
+Thumbs.db

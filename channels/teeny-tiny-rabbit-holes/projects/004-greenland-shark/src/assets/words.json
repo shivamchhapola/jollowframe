@@ -1,0 +1,866 @@
+[
+  {
+    "word": "There",
+    "start": 0.18,
+    "end": 0.26,
+    "token": "@there"
+  },
+  {
+    "word": "is",
+    "start": 0.26,
+    "end": 0.38,
+    "token": "@is"
+  },
+  {
+    "word": "a",
+    "start": 0.38,
+    "end": 0.44,
+    "token": "@a"
+  },
+  {
+    "word": "shark",
+    "start": 0.44,
+    "end": 0.66,
+    "token": "@shark"
+  },
+  {
+    "word": "swimming",
+    "start": 0.66,
+    "end": 1.04,
+    "token": "@swimming"
+  },
+  {
+    "word": "in",
+    "start": 1.04,
+    "end": 1.32,
+    "token": "@in"
+  },
+  {
+    "word": "the",
+    "start": 1.32,
+    "end": 1.4,
+    "token": "@the"
+  },
+  {
+    "word": "Arctic",
+    "start": 1.4,
+    "end": 1.6,
+    "token": "@arctic"
+  },
+  {
+    "word": "right",
+    "start": 1.6,
+    "end": 2.0,
+    "token": "@right"
+  },
+  {
+    "word": "now",
+    "start": 2.0,
+    "end": 2.34,
+    "token": "@now"
+  },
+  {
+    "word": "that",
+    "start": 2.64,
+    "end": 2.72,
+    "token": "@that"
+  },
+  {
+    "word": "was",
+    "start": 2.72,
+    "end": 2.86,
+    "token": "@was"
+  },
+  {
+    "word": "probably",
+    "start": 2.86,
+    "end": 3.28,
+    "token": "@probably"
+  },
+  {
+    "word": "born",
+    "start": 3.28,
+    "end": 3.76,
+    "token": "@born"
+  },
+  {
+    "word": "before",
+    "start": 3.76,
+    "end": 4.22,
+    "token": "@before"
+  },
+  {
+    "word": "the",
+    "start": 4.22,
+    "end": 4.4,
+    "token": "@the#2"
+  },
+  {
+    "word": "United",
+    "start": 4.4,
+    "end": 4.64,
+    "token": "@united"
+  },
+  {
+    "word": "States",
+    "start": 4.64,
+    "end": 5.06,
+    "token": "@states"
+  },
+  {
+    "word": "existed",
+    "start": 5.06,
+    "end": 5.68,
+    "token": "@existed"
+  },
+  {
+    "word": "Meet",
+    "start": 6.106,
+    "end": 6.26,
+    "token": "@meet"
+  },
+  {
+    "word": "the",
+    "start": 6.26,
+    "end": 6.44,
+    "token": "@the#3"
+  },
+  {
+    "word": "Greenland",
+    "start": 6.44,
+    "end": 6.66,
+    "token": "@greenland"
+  },
+  {
+    "word": "shark",
+    "start": 6.66,
+    "end": 7.08,
+    "token": "@shark#2"
+  },
+  {
+    "word": "It",
+    "start": 7.68,
+    "end": 7.74,
+    "token": "@it"
+  },
+  {
+    "word": "lives",
+    "start": 7.74,
+    "end": 7.92,
+    "token": "@lives"
+  },
+  {
+    "word": "in",
+    "start": 7.92,
+    "end": 8.2,
+    "token": "@in#2"
+  },
+  {
+    "word": "near-freezing",
+    "start": 8.2,
+    "end": 8.94,
+    "token": "@nearfreezing"
+  },
+  {
+    "word": "water",
+    "start": 8.94,
+    "end": 9.24,
+    "token": "@water"
+  },
+  {
+    "word": "and",
+    "start": 9.24,
+    "end": 9.78,
+    "token": "@and"
+  },
+  {
+    "word": "moves",
+    "start": 9.78,
+    "end": 9.92,
+    "token": "@moves"
+  },
+  {
+    "word": "so",
+    "start": 9.92,
+    "end": 10.32,
+    "token": "@so"
+  },
+  {
+    "word": "slowly",
+    "start": 10.32,
+    "end": 10.88,
+    "token": "@slowly"
+  },
+  {
+    "word": "it",
+    "start": 11.2,
+    "end": 11.38,
+    "token": "@it#2"
+  },
+  {
+    "word": "looks",
+    "start": 11.38,
+    "end": 11.54,
+    "token": "@looks"
+  },
+  {
+    "word": "like",
+    "start": 11.54,
+    "end": 11.74,
+    "token": "@like"
+  },
+  {
+    "word": "it",
+    "start": 11.74,
+    "end": 11.84,
+    "token": "@it#3"
+  },
+  {
+    "word": "forgot",
+    "start": 11.84,
+    "end": 12.02,
+    "token": "@forgot"
+  },
+  {
+    "word": "why",
+    "start": 12.02,
+    "end": 12.42,
+    "token": "@why"
+  },
+  {
+    "word": "it",
+    "start": 12.42,
+    "end": 12.62,
+    "token": "@it#4"
+  },
+  {
+    "word": "swam",
+    "start": 12.62,
+    "end": 12.98,
+    "token": "@swam"
+  },
+  {
+    "word": "into",
+    "start": 12.98,
+    "end": 13.14,
+    "token": "@into"
+  },
+  {
+    "word": "the",
+    "start": 13.14,
+    "end": 13.3,
+    "token": "@the#4"
+  },
+  {
+    "word": "room",
+    "start": 13.3,
+    "end": 13.54,
+    "token": "@room"
+  },
+  {
+    "word": "It",
+    "start": 14.002,
+    "end": 14.062,
+    "token": "@it#5"
+  },
+  {
+    "word": "grows",
+    "start": 14.062,
+    "end": 14.24,
+    "token": "@grows"
+  },
+  {
+    "word": "less",
+    "start": 14.24,
+    "end": 14.62,
+    "token": "@less"
+  },
+  {
+    "word": "than",
+    "start": 14.62,
+    "end": 14.96,
+    "token": "@than"
+  },
+  {
+    "word": "a",
+    "start": 14.96,
+    "end": 15.04,
+    "token": "@a#2"
+  },
+  {
+    "word": "centimeter",
+    "start": 15.04,
+    "end": 15.46,
+    "token": "@centimeter"
+  },
+  {
+    "word": "a",
+    "start": 15.46,
+    "end": 15.72,
+    "token": "@a#3"
+  },
+  {
+    "word": "year",
+    "start": 15.72,
+    "end": 16.02,
+    "token": "@year"
+  },
+  {
+    "word": "and",
+    "start": 16.308,
+    "end": 16.368,
+    "token": "@and#2"
+  },
+  {
+    "word": "doesn't",
+    "start": 16.368,
+    "end": 16.64,
+    "token": "@doesnt"
+  },
+  {
+    "word": "even",
+    "start": 16.64,
+    "end": 16.78,
+    "token": "@even"
+  },
+  {
+    "word": "hit",
+    "start": 16.78,
+    "end": 17.1,
+    "token": "@hit"
+  },
+  {
+    "word": "adulthood",
+    "start": 17.1,
+    "end": 17.44,
+    "token": "@adulthood"
+  },
+  {
+    "word": "until",
+    "start": 17.44,
+    "end": 18.2,
+    "token": "@until"
+  },
+  {
+    "word": "around",
+    "start": 18.2,
+    "end": 18.62,
+    "token": "@around"
+  },
+  {
+    "word": "age",
+    "start": 18.62,
+    "end": 19.02,
+    "token": "@age"
+  },
+  {
+    "word": "150",
+    "start": 19.02,
+    "end": 19.56,
+    "token": "@150"
+  },
+  {
+    "word": "Imagine",
+    "start": 20.44,
+    "end": 20.84,
+    "token": "@imagine"
+  },
+  {
+    "word": "still",
+    "start": 20.84,
+    "end": 21.14,
+    "token": "@still"
+  },
+  {
+    "word": "living",
+    "start": 21.14,
+    "end": 21.5,
+    "token": "@living"
+  },
+  {
+    "word": "with",
+    "start": 21.5,
+    "end": 21.68,
+    "token": "@with"
+  },
+  {
+    "word": "your",
+    "start": 21.68,
+    "end": 21.8,
+    "token": "@your"
+  },
+  {
+    "word": "parents",
+    "start": 21.8,
+    "end": 22.18,
+    "token": "@parents"
+  },
+  {
+    "word": "in",
+    "start": 22.18,
+    "end": 22.4,
+    "token": "@in#3"
+  },
+  {
+    "word": "your",
+    "start": 22.4,
+    "end": 22.5,
+    "token": "@your#2"
+  },
+  {
+    "word": "140s",
+    "start": 22.5,
+    "end": 22.8,
+    "token": "@140s"
+  },
+  {
+    "word": "To",
+    "start": 23.997,
+    "end": 24.06,
+    "token": "@to"
+  },
+  {
+    "word": "figure",
+    "start": 24.06,
+    "end": 24.26,
+    "token": "@figure"
+  },
+  {
+    "word": "out",
+    "start": 24.26,
+    "end": 24.54,
+    "token": "@out"
+  },
+  {
+    "word": "how",
+    "start": 24.54,
+    "end": 24.82,
+    "token": "@how"
+  },
+  {
+    "word": "old",
+    "start": 24.82,
+    "end": 25.14,
+    "token": "@old"
+  },
+  {
+    "word": "they",
+    "start": 25.14,
+    "end": 25.3,
+    "token": "@they"
+  },
+  {
+    "word": "are",
+    "start": 25.3,
+    "end": 25.58,
+    "token": "@are"
+  },
+  {
+    "word": "scientists",
+    "start": 25.84,
+    "end": 26.48,
+    "token": "@scientists"
+  },
+  {
+    "word": "radiocarbon-dated",
+    "start": 26.86,
+    "end": 27.8,
+    "token": "@radiocarbondated"
+  },
+  {
+    "word": "proteins",
+    "start": 27.8,
+    "end": 28.44,
+    "token": "@proteins"
+  },
+  {
+    "word": "locked",
+    "start": 28.44,
+    "end": 28.86,
+    "token": "@locked"
+  },
+  {
+    "word": "inside",
+    "start": 28.86,
+    "end": 29.22,
+    "token": "@inside"
+  },
+  {
+    "word": "their",
+    "start": 29.22,
+    "end": 29.62,
+    "token": "@their"
+  },
+  {
+    "word": "eyeballs",
+    "start": 29.62,
+    "end": 30.16,
+    "token": "@eyeballs"
+  },
+  {
+    "word": "using",
+    "start": 30.62,
+    "end": 30.96,
+    "token": "@using"
+  },
+  {
+    "word": "trace",
+    "start": 30.96,
+    "end": 31.58,
+    "token": "@trace"
+  },
+  {
+    "word": "radiation",
+    "start": 31.58,
+    "end": 32.2,
+    "token": "@radiation"
+  },
+  {
+    "word": "from",
+    "start": 32.2,
+    "end": 32.96,
+    "token": "@from"
+  },
+  {
+    "word": "1950s",
+    "start": 32.96,
+    "end": 33.86,
+    "token": "@1950s"
+  },
+  {
+    "word": "nuclear",
+    "start": 33.86,
+    "end": 34.38,
+    "token": "@nuclear"
+  },
+  {
+    "word": "tests",
+    "start": 34.38,
+    "end": 34.558,
+    "token": "@tests"
+  },
+  {
+    "word": "The",
+    "start": 34.88,
+    "end": 34.94,
+    "token": "@the#5"
+  },
+  {
+    "word": "result",
+    "start": 34.94,
+    "end": 35.18,
+    "token": "@result"
+  },
+  {
+    "word": "Lifespans",
+    "start": 35.64,
+    "end": 35.98,
+    "token": "@lifespans"
+  },
+  {
+    "word": "of",
+    "start": 36.26,
+    "end": 36.52,
+    "token": "@of"
+  },
+  {
+    "word": "250",
+    "start": 36.52,
+    "end": 36.98,
+    "token": "@250"
+  },
+  {
+    "word": "to",
+    "start": 36.98,
+    "end": 37.68,
+    "token": "@to#2"
+  },
+  {
+    "word": "over",
+    "start": 37.68,
+    "end": 37.86,
+    "token": "@over"
+  },
+  {
+    "word": "400",
+    "start": 37.86,
+    "end": 38.28,
+    "token": "@400"
+  },
+  {
+    "word": "years",
+    "start": 38.28,
+    "end": 38.9,
+    "token": "@years"
+  },
+  {
+    "word": "making",
+    "start": 39.339,
+    "end": 39.56,
+    "token": "@making"
+  },
+  {
+    "word": "them",
+    "start": 39.56,
+    "end": 39.8,
+    "token": "@them"
+  },
+  {
+    "word": "the",
+    "start": 39.8,
+    "end": 40.08,
+    "token": "@the#6"
+  },
+  {
+    "word": "longest-lived",
+    "start": 40.08,
+    "end": 40.8,
+    "token": "@longestlived"
+  },
+  {
+    "word": "vertebrates",
+    "start": 40.8,
+    "end": 41.52,
+    "token": "@vertebrates"
+  },
+  {
+    "word": "on",
+    "start": 41.52,
+    "end": 41.72,
+    "token": "@on"
+  },
+  {
+    "word": "Earth",
+    "start": 41.72,
+    "end": 42.02,
+    "token": "@earth"
+  },
+  {
+    "word": "And",
+    "start": 42.54,
+    "end": 42.6,
+    "token": "@and#3"
+  },
+  {
+    "word": "the",
+    "start": 42.6,
+    "end": 42.68,
+    "token": "@the#7"
+  },
+  {
+    "word": "weirdest",
+    "start": 42.68,
+    "end": 43.04,
+    "token": "@weirdest"
+  },
+  {
+    "word": "part",
+    "start": 43.04,
+    "end": 43.34,
+    "token": "@part"
+  },
+  {
+    "word": "Most",
+    "start": 43.752,
+    "end": 43.88,
+    "token": "@most"
+  },
+  {
+    "word": "of",
+    "start": 43.88,
+    "end": 44.12,
+    "token": "@of#2"
+  },
+  {
+    "word": "them",
+    "start": 44.12,
+    "end": 44.3,
+    "token": "@them#2"
+  },
+  {
+    "word": "are",
+    "start": 44.44,
+    "end": 44.68,
+    "token": "@are#2"
+  },
+  {
+    "word": "nearly",
+    "start": 44.68,
+    "end": 44.92,
+    "token": "@nearly"
+  },
+  {
+    "word": "blind",
+    "start": 44.92,
+    "end": 45.32,
+    "token": "@blind"
+  },
+  {
+    "word": "from",
+    "start": 45.32,
+    "end": 45.7,
+    "token": "@from#2"
+  },
+  {
+    "word": "a",
+    "start": 45.7,
+    "end": 45.78,
+    "token": "@a#4"
+  },
+  {
+    "word": "parasite",
+    "start": 45.78,
+    "end": 46.22,
+    "token": "@parasite"
+  },
+  {
+    "word": "that",
+    "start": 46.22,
+    "end": 46.62,
+    "token": "@that#2"
+  },
+  {
+    "word": "literally",
+    "start": 46.62,
+    "end": 47.16,
+    "token": "@literally"
+  },
+  {
+    "word": "latches",
+    "start": 47.16,
+    "end": 47.74,
+    "token": "@latches"
+  },
+  {
+    "word": "onto",
+    "start": 47.74,
+    "end": 47.98,
+    "token": "@onto"
+  },
+  {
+    "word": "their",
+    "start": 47.98,
+    "end": 48.24,
+    "token": "@their#2"
+  },
+  {
+    "word": "eyes",
+    "start": 48.24,
+    "end": 48.56,
+    "token": "@eyes"
+  },
+  {
+    "word": "Yet",
+    "start": 49.114,
+    "end": 49.18,
+    "token": "@yet"
+  },
+  {
+    "word": "they",
+    "start": 49.18,
+    "end": 49.3,
+    "token": "@they#2"
+  },
+  {
+    "word": "still",
+    "start": 49.3,
+    "end": 49.52,
+    "token": "@still#2"
+  },
+  {
+    "word": "hunt",
+    "start": 49.52,
+    "end": 49.72,
+    "token": "@hunt"
+  },
+  {
+    "word": "seals",
+    "start": 49.72,
+    "end": 50.12,
+    "token": "@seals"
+  },
+  {
+    "word": "and",
+    "start": 50.12,
+    "end": 50.42,
+    "token": "@and#4"
+  },
+  {
+    "word": "squid",
+    "start": 50.42,
+    "end": 50.72,
+    "token": "@squid"
+  },
+  {
+    "word": "in",
+    "start": 50.72,
+    "end": 50.96,
+    "token": "@in#4"
+  },
+  {
+    "word": "pitch",
+    "start": 50.96,
+    "end": 51.14,
+    "token": "@pitch"
+  },
+  {
+    "word": "darkness",
+    "start": 51.14,
+    "end": 51.46,
+    "token": "@darkness"
+  },
+  {
+    "word": "No",
+    "start": 52.26,
+    "end": 52.36,
+    "token": "@no"
+  },
+  {
+    "word": "rush",
+    "start": 52.36,
+    "end": 52.6,
+    "token": "@rush"
+  },
+  {
+    "word": "no",
+    "start": 52.6,
+    "end": 52.96,
+    "token": "@no#2"
+  },
+  {
+    "word": "vision",
+    "start": 52.96,
+    "end": 53.22,
+    "token": "@vision"
+  },
+  {
+    "word": "just",
+    "start": 53.699,
+    "end": 53.86,
+    "token": "@just"
+  },
+  {
+    "word": "400",
+    "start": 53.86,
+    "end": 54.2,
+    "token": "@400#2"
+  },
+  {
+    "word": "years",
+    "start": 54.2,
+    "end": 54.84,
+    "token": "@years#2"
+  },
+  {
+    "word": "of",
+    "start": 54.84,
+    "end": 55.04,
+    "token": "@of#3"
+  },
+  {
+    "word": "vibes",
+    "start": 55.04,
+    "end": 55.58,
+    "token": "@vibes"
+  }
+]

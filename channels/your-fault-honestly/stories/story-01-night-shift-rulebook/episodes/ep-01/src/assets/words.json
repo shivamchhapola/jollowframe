@@ -1,0 +1,754 @@
+[
+  {
+    "word": "First",
+    "start": 0.22,
+    "end": 0.36,
+    "token": "@first",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "night",
+    "start": 0.36,
+    "end": 0.66,
+    "token": "@night",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "on",
+    "start": 0.66,
+    "end": 0.88,
+    "token": "@on",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "the",
+    "start": 0.88,
+    "end": 0.98,
+    "token": "@the",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "night",
+    "start": 0.98,
+    "end": 1.16,
+    "token": "@night#2",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "shift",
+    "start": 1.16,
+    "end": 1.44,
+    "token": "@shift",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "Nobody",
+    "start": 1.866,
+    "end": 2.0,
+    "token": "@nobody",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "told",
+    "start": 2.0,
+    "end": 2.38,
+    "token": "@told",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "me",
+    "start": 2.38,
+    "end": 2.56,
+    "token": "@me",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "why",
+    "start": 2.56,
+    "end": 2.72,
+    "token": "@why",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "the",
+    "start": 2.72,
+    "end": 2.86,
+    "token": "@the#2",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "last",
+    "start": 2.86,
+    "end": 3.06,
+    "token": "@last",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "guy",
+    "start": 3.06,
+    "end": 3.36,
+    "token": "@guy",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "quit",
+    "start": 3.36,
+    "end": 3.68,
+    "token": "@quit",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "until",
+    "start": 3.68,
+    "end": 4.18,
+    "token": "@until",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "this",
+    "start": 4.18,
+    "end": 4.42,
+    "token": "@this",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "walked",
+    "start": 4.42,
+    "end": 4.64,
+    "token": "@walked",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "in",
+    "start": 4.64,
+    "end": 4.96,
+    "token": "@in",
+    "speaker": "clerk",
+    "beat": 1
+  },
+  {
+    "word": "My",
+    "start": 5.48,
+    "end": 5.54,
+    "token": "@my",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "manager",
+    "start": 5.54,
+    "end": 5.82,
+    "token": "@manager",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "left",
+    "start": 5.82,
+    "end": 6.08,
+    "token": "@left",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "two",
+    "start": 6.08,
+    "end": 6.36,
+    "token": "@two",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "rules",
+    "start": 6.36,
+    "end": 6.64,
+    "token": "@rules",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "on",
+    "start": 6.64,
+    "end": 6.94,
+    "token": "@on#2",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "the",
+    "start": 6.94,
+    "end": 7.04,
+    "token": "@the#3",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "register",
+    "start": 7.04,
+    "end": 7.32,
+    "token": "@register",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "never",
+    "start": 7.801,
+    "end": 7.9,
+    "token": "@never",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "make",
+    "start": 7.9,
+    "end": 8.12,
+    "token": "@make",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "eye",
+    "start": 8.12,
+    "end": 8.32,
+    "token": "@eye",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "contact",
+    "start": 8.32,
+    "end": 8.74,
+    "token": "@contact",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "and",
+    "start": 8.74,
+    "end": 9.36,
+    "token": "@and",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "charge",
+    "start": 9.36,
+    "end": 9.56,
+    "token": "@charge",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "a",
+    "start": 9.56,
+    "end": 9.78,
+    "token": "@a",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "buck",
+    "start": 9.78,
+    "end": 9.88,
+    "token": "@buck",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "fifty",
+    "start": 9.88,
+    "end": 10.28,
+    "token": "@fifty",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "extra",
+    "start": 10.28,
+    "end": 10.52,
+    "token": "@extra",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "for",
+    "start": 10.52,
+    "end": 10.84,
+    "token": "@for",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "cheese",
+    "start": 10.84,
+    "end": 11.04,
+    "token": "@cheese",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "Fine",
+    "start": 11.68,
+    "end": 11.82,
+    "token": "@fine",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "One",
+    "start": 11.82,
+    "end": 12.18,
+    "token": "@one",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "mystery",
+    "start": 12.18,
+    "end": 12.52,
+    "token": "@mystery",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "hot",
+    "start": 12.52,
+    "end": 12.8,
+    "token": "@hot",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "dog",
+    "start": 12.8,
+    "end": 13.12,
+    "token": "@dog",
+    "speaker": "clerk",
+    "beat": 2
+  },
+  {
+    "word": "Two-for-one",
+    "start": 13.774,
+    "end": 14.06,
+    "token": "@twoforone",
+    "speaker": "entity",
+    "beat": 3
+  },
+  {
+    "word": "Tuesday",
+    "start": 14.26,
+    "end": 14.56,
+    "token": "@tuesday",
+    "speaker": "entity",
+    "beat": 3
+  },
+  {
+    "word": "deal",
+    "start": 14.56,
+    "end": 14.94,
+    "token": "@deal",
+    "speaker": "entity",
+    "beat": 3
+  },
+  {
+    "word": "No",
+    "start": 15.38,
+    "end": 15.46,
+    "token": "@no",
+    "speaker": "entity",
+    "beat": 3
+  },
+  {
+    "word": "cheese",
+    "start": 15.46,
+    "end": 15.86,
+    "token": "@cheese#2",
+    "speaker": "entity",
+    "beat": 3
+  },
+  {
+    "word": "Wait",
+    "start": 17.6,
+    "end": 17.8,
+    "token": "@wait",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "it's",
+    "start": 17.8,
+    "end": 18.18,
+    "token": "@its",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "Wednesday",
+    "start": 18.18,
+    "end": 18.417,
+    "token": "@wednesday",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "And",
+    "start": 18.623,
+    "end": 18.683,
+    "token": "@and#2",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "the",
+    "start": 18.683,
+    "end": 18.76,
+    "token": "@the#4",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "register",
+    "start": 18.76,
+    "end": 19.02,
+    "token": "@register#2",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "wants",
+    "start": 19.02,
+    "end": 19.38,
+    "token": "@wants",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "a",
+    "start": 19.38,
+    "end": 19.52,
+    "token": "@a#2",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "manager",
+    "start": 19.52,
+    "end": 19.82,
+    "token": "@manager#2",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "override",
+    "start": 19.82,
+    "end": 20.24,
+    "token": "@override",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "code",
+    "start": 20.24,
+    "end": 20.8,
+    "token": "@code",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "written",
+    "start": 21.34,
+    "end": 21.52,
+    "token": "@written",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "on",
+    "start": 21.52,
+    "end": 21.8,
+    "token": "@on#3",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "the",
+    "start": 21.8,
+    "end": 21.9,
+    "token": "@the#5",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "whiteboard",
+    "start": 21.9,
+    "end": 22.3,
+    "token": "@whiteboard",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "right",
+    "start": 22.3,
+    "end": 22.56,
+    "token": "@right",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "behind",
+    "start": 22.56,
+    "end": 22.84,
+    "token": "@behind",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "its",
+    "start": 22.84,
+    "end": 23.06,
+    "token": "@its#2",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "head",
+    "start": 23.06,
+    "end": 23.26,
+    "token": "@head",
+    "speaker": "clerk",
+    "beat": 4
+  },
+  {
+    "word": "Look",
+    "start": 23.8,
+    "end": 23.86,
+    "token": "@look",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "up",
+    "start": 23.86,
+    "end": 23.94,
+    "token": "@up",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "for",
+    "start": 23.94,
+    "end": 24.1,
+    "token": "@for#2",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "the",
+    "start": 24.1,
+    "end": 24.18,
+    "token": "@the#6",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "code",
+    "start": 24.18,
+    "end": 24.42,
+    "token": "@code#2",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "I",
+    "start": 24.52,
+    "end": 24.68,
+    "token": "@i",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "break",
+    "start": 24.68,
+    "end": 24.84,
+    "token": "@break",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "Rule",
+    "start": 24.84,
+    "end": 25.04,
+    "token": "@rule",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "1",
+    "start": 25.04,
+    "end": 25.4,
+    "token": "@1",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "Give",
+    "start": 25.744,
+    "end": 25.82,
+    "token": "@give",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "it",
+    "start": 25.82,
+    "end": 25.9,
+    "token": "@it",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "two",
+    "start": 25.9,
+    "end": 26.02,
+    "token": "@two#2",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "free",
+    "start": 26.02,
+    "end": 26.2,
+    "token": "@free",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "hot",
+    "start": 26.2,
+    "end": 26.44,
+    "token": "@hot#2",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "dogs",
+    "start": 26.44,
+    "end": 26.68,
+    "token": "@dogs",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "my",
+    "start": 27.04,
+    "end": 27.1,
+    "token": "@my#2",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "manager",
+    "start": 27.1,
+    "end": 27.36,
+    "token": "@manager#3",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "fires",
+    "start": 27.36,
+    "end": 27.7,
+    "token": "@fires",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "me",
+    "start": 27.7,
+    "end": 28.1,
+    "token": "@me#2",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "or",
+    "start": 28.3,
+    "end": 28.54,
+    "token": "@or",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "worse",
+    "start": 28.54,
+    "end": 28.76,
+    "token": "@worse",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "Your",
+    "start": 29.46,
+    "end": 29.64,
+    "token": "@your",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "fault",
+    "start": 29.84,
+    "end": 30.1,
+    "token": "@fault",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "honestly",
+    "start": 30.52,
+    "end": 30.62,
+    "token": "@honestly",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "A",
+    "start": 30.62,
+    "end": 30.88,
+    "token": "@a#3",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "or",
+    "start": 30.88,
+    "end": 31.006,
+    "token": "@or#2",
+    "speaker": "clerk",
+    "beat": 5
+  },
+  {
+    "word": "B",
+    "start": 31.006,
+    "end": 31.144,
+    "token": "@b",
+    "speaker": "clerk",
+    "beat": 5
+  }
+]
