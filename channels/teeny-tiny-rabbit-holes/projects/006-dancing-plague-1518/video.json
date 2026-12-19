@@ -1,7 +1,7 @@
 {
   "id": "trh-006-dancing-plague-1518",
   "channel": "teeny-tiny-rabbit-holes",
-  "status": "scheduled",
+  "status": "published",
   "topic": {
     "title_working": "The Summer an Entire City Couldn't Stop Dancing",
     "subject": "The Strasbourg Dancing Plague of 1518, mass psychogenic illness, and historical response",
@@ -37,16 +37,16 @@
       "strasbourg",
       "weirdfacts"
     ],
-    "privacy": "private",
-    "scheduled_time_utc": "2026-12-19T15:30:00Z",
+    "privacy": "public",
+    "scheduled_time_utc": null,
     "youtube_id": "Rw-y7s1I0Xc",
     "categoryId": "28",
-    "youtube_thumbnail_url": "https://i9.ytimg.com/vi/Rw-y7s1I0Xc/maxresdefault.jpg?sqp=CPDWmNkG&rs=AOn4CLDED5l7ESzIJfctvMz6iZrMOHoRvA",
+    "youtube_thumbnail_url": "https://i.ytimg.com/vi/Rw-y7s1I0Xc/maxresdefault.jpg",
     "stats": {
-      "viewCount": 2,
-      "likeCount": 0,
+      "viewCount": 221,
+      "likeCount": 3,
       "commentCount": 0
     },
-    "last_synced_utc": "2026-12-19T07:00:32.216Z"
+    "last_synced_utc": "2026-12-19T19:12:01.984Z"
   }
 }

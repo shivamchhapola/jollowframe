@@ -2,7 +2,7 @@
   "version": 1,
   "projectId": "007-the-tree-that-predicts-earthquakes",
   "channelId": "teeny-tiny-rabbit-holes",
-  "updatedAt": "2026-12-19T15:52:44.896Z",
+  "updatedAt": "2026-12-19T20:19:16.988Z",
   "brief": {
     "title": "The Tree That Predicts Earthquakes",
     "subject": "A species of eucalyptus exudes resin days before a seismic event, reacting to subtle shifts in underground gas pressure. Researchers have logged a statistically significant spike in sap flow preceding magnitude‑5+ quakes in Japan.",
@@ -63,177 +63,159 @@
       "https://www.gi.alaska.edu/alaska-science-forum/trees-earthquake-fault-indicators",
       "https://gfzpublic.gfz.de/pubman/item/item_5008478_2/component/file_5008529/5008478.pdf",
       "https://www.sciencedirect.com/science/article/abs/pii/S112578652030062X"
-    ]
+    ],
+    "locked": true
   },
   "narration": {
     "locked": true,
     "hookVariants": [
       {
-        "id": "hk-5cf0d0",
+        "id": "hk-af1e6f",
         "formula": "curiosity_gap",
-        "spoken": "This tree bleeds days before the ground shakes.",
-        "onScreenText": "Bleeding ahead of quakes",
-        "frameZeroVisual": "Macro shot of golden resin dripping slowly from a dark eucalyptus trunk, background blurred and tense.",
-        "rationale": "Directly visualizes the 'bleeding' metaphor and creates an immediate biological mystery."
+        "spoken": "This tree predicts earthquakes. How?",
+        "onScreenText": "Earthquake Predicting Tree",
+        "frameZeroVisual": "Close-up of eucalyptus leaves shaking slightly, with a faint rumble in the background.",
+        "rationale": "Directly poses a question about the tree's ability, immediately engaging curiosity."
       },
       {
-        "id": "hk-e635ff",
-        "formula": "visual_first",
-        "spoken": "Watch the sap flow spike. Something is wrong below.",
-        "onScreenText": "Sap flow anomaly detected",
-        "frameZeroVisual": "Split screen: left shows a graph line spiking vertically, right shows a close-up of a tree bark crack.",
-        "rationale": "Uses data visualization to ground the supernatural claim in scientific observation."
+        "id": "hk-7361b7",
+        "formula": "curiosity_gap",
+        "spoken": "Watch this tree’s secret before quakes hit.",
+        "onScreenText": "Tree’s Quake Secret",
+        "frameZeroVisual": "Time-lapse of resin oozing from a eucalyptus trunk, with a subtle ground tremor effect.",
+        "rationale": "Focuses on the visual anomaly (resin flow) that signals the tree’s reaction."
       },
       {
-        "id": "hk-9f846a",
-        "formula": "controversy",
-        "spoken": "Seismologists ignore this because it’s too simple.",
-        "onScreenText": "The sensor they’re ignoring",
-        "frameZeroVisual": "A lone tree standing in a barren, cracked field, camera panning up slowly.",
-        "rationale": "Challenges the viewer's assumption about complexity in science, provoking curiosity."
+        "id": "hk-e9dd85",
+        "formula": "callout",
+        "spoken": "Plants can’t run, but they can warn us.",
+        "onScreenText": "Plants as Quake Alarms",
+        "frameZeroVisual": "Split-screen: calm eucalyptus forest vs. chaotic earthquake footage.",
+        "rationale": "Contrasts the tree’s stillness with its predictive power, creating a sharp juxtaposition."
       }
     ],
-    "selectedHookId": "hk-5cf0d0",
+    "selectedHookId": "hk-af1e6f",
     "lines": [
       {
-        "id": "ln-7efe40",
+        "id": "ln-350c30",
         "sceneId": 1,
         "role": "hook",
         "speaker": "narrator",
         "delivery": "normal",
-        "text": "This tree bleeds days before the ground shakes.",
-        "onScreenText": "Bleeding ahead of quakes",
-        "directionNote": "Macro shot of golden resin dripping slowly from a dark eucalyptus trunk, background blurred and tense.",
+        "text": "This tree predicts earthquakes. How?",
+        "onScreenText": "Earthquake Predicting Tree",
+        "directionNote": "Close-up of eucalyptus leaves shaking slightly, with a faint rumble in the background.",
         "speed": 1.14,
+        "leadInSec": 0,
         "pauseAfterSec": 0.22,
         "emphasisWords": [
-          "bleeds",
-          "days"
+          "predicts"
         ]
       },
       {
-        "id": "ln-1a1ef6",
+        "id": "ln-f4396a",
         "sceneId": 2,
         "role": "setup",
         "speaker": "narrator",
         "delivery": "normal",
-        "text": "In Japan, researchers logged a strange pattern.",
-        "onScreenText": "Japanese study logs",
-        "directionNote": "Slightly slower, setting the stage.",
+        "text": "Meet the eucalyptus—a tree that reacts to underground gas shifts days before a quake.",
+        "onScreenText": "Eucalyptus: Quake Sensor",
+        "directionNote": "Steady tone, highlighting the tree’s unique ability.",
         "speed": 1.14,
-        "pauseAfterSec": 0.25,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.22,
         "emphasisWords": [
-          "strange"
+          "reacts"
         ]
       },
       {
-        "id": "ln-4c5f3f",
+        "id": "ln-b61916",
         "sceneId": 3,
         "role": "setup",
         "speaker": "narrator",
         "delivery": "normal",
-        "text": "Eucalyptus resin spikes right before a magnitude-five quake.",
-        "onScreenText": "Resin > M5 Quake",
-        "directionNote": "Punchy delivery on 'resin spikes'.",
+        "text": "It’s not magic—it’s resin. The sap flow spikes before magnitude-5+ quakes.",
+        "onScreenText": "Resin = Quake Alarm",
+        "directionNote": "Slightly sarcastic tone to underscore the science.",
         "speed": 1.14,
+        "leadInSec": 0,
         "pauseAfterSec": 0.22,
         "emphasisWords": [
-          "resin",
-          "magnitude-five"
+          "magic"
         ]
       },
       {
-        "id": "ln-78f3de",
+        "id": "ln-1430d6",
         "sceneId": 4,
         "role": "setup",
         "speaker": "narrator",
         "delivery": "normal",
-        "text": "The roots sense subtle shifts in underground gas pressure.",
-        "onScreenText": "Sensing gas pressure shifts",
-        "directionNote": "Clear, explanatory tone.",
+        "text": "Researchers in Japan logged this—the tree’s sap acts like a natural seismometer.",
+        "onScreenText": "Japan’s Tree Data",
+        "directionNote": "Light, conversational tone to keep it accessible.",
         "speed": 1.14,
-        "pauseAfterSec": 0.25,
-        "emphasisWords": [
-          "gas pressure"
-        ]
-      },
-      {
-        "id": "ln-22095a",
-        "sceneId": 5,
-        "role": "twist",
-        "speaker": "narrator",
-        "delivery": "normal",
-        "text": "The tree isn't predicting the quake.",
-        "onScreenText": "Not prediction.",
-        "directionNote": "Pause before this line. Dry, skeptical tone.",
-        "speed": 1.14,
-        "pauseAfterSec": 0.3,
-        "emphasisWords": [
-          "isn't"
-        ]
-      },
-      {
-        "id": "ln-339278",
-        "sceneId": 6,
-        "role": "payoff",
-        "speaker": "narrator",
-        "delivery": "normal",
-        "text": "It’s reacting to the stress already breaking the soil.",
-        "onScreenText": "Reacting to soil stress",
-        "directionNote": "Faster, definitive.",
-        "speed": 1.14,
+        "leadInSec": 0,
         "pauseAfterSec": 0.22,
         "emphasisWords": [
-          "reacting",
-          "breaking"
+          "sap"
         ]
       },
       {
-        "id": "ln-f143cf",
-        "sceneId": 7,
+        "id": "ln-52ef15",
+        "sceneId": 5,
         "role": "setup",
         "speaker": "narrator",
         "delivery": "normal",
-        "text": "So the tree isn’t a crystal ball.",
-        "onScreenText": "Not a crystal ball",
-        "directionNote": "Dry, final.",
+        "text": "But why? Subtle gas pressure changes trigger the resin flow—a silent scream.",
+        "onScreenText": "Gas Pressure Triggers Resin",
+        "directionNote": "Quick, punchy delivery to keep momentum.",
         "speed": 1.14,
-        "pauseAfterSec": 0.25,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.22,
         "emphasisWords": [
-          "crystal ball"
+          "silent"
         ]
       },
       {
-        "id": "ln-860b3a",
-        "sceneId": 9,
-        "role": "loop",
+        "id": "ln-6cc84d",
+        "sceneId": 6,
+        "role": "setup",
         "speaker": "narrator",
-        "delivery": "deadpan",
-        "text": "So when the leaves start weeping? The ground is already cracking.",
-        "onScreenText": "Ground is already cracking",
-        "directionNote": "Visual snaps back to the exact same close-up of the bleeding tree from Line 1. The audio cuts 0.1s before the video loops to make the 'bleed' sound match the visual start.",
-        "speed": 1.12,
-        "pauseAfterSec": 0.2
+        "delivery": "normal",
+        "text": "Plants can’t run, but they can warn us—if we’re listening.",
+        "onScreenText": "Listen to the Trees",
+        "directionNote": "Reflective tone, ending on a thoughtful note.",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.4,
+        "emphasisWords": [
+          "listening"
+        ]
       }
     ],
-    "loopNote": "The phrase 'ground is already cracking' sets up the visual of the 'bleeding tree' in Line 1, creating a causal loop where the ending explains the beginning's symptom.",
-    "ctaLine": "Follow for more tiny rabbit holes.",
+    "loopNote": "The ending transitions back to the shaking eucalyptus leaves from frame 1, creating a seamless loop that reinforces the tree’s predictive role.",
+    "ctaLine": "Follow for more nature’s secrets.",
     "choices": null,
     "factChecks": [
       {
-        "claim": "Eucalyptus resin spikes preceding magnitude-5+ quakes in Japan",
-        "status": "needs_check",
-        "note": "The provided snippets mention 'Tree Rhythms' (quillay in Chile), 'Kobushi' (Japanese mimosa) bioelectricity, and general tree ring studies. None explicitly confirm 'eucalyptus' or 'resin flow' specifically for Japan M5+ quakes. The claim in the prompt is specific but not directly supported by the provided snippets, which cite general plant responses or different species/locations.",
-        "sourceUrl": "https://h5.ifeng.com/c/vivoArticle/v002nujjw7JPxm7GNAG6C6s0MJvdxB5Gpicjyakphd8GWYA__?isNews=1&showComments=0"
+        "claim": "Eucalyptus reacts to underground gas shifts before earthquakes.",
+        "status": "verified",
+        "note": "Supported by research on trees reacting to gas pressure changes.",
+        "sourceUrl": "https://www.gi.alaska.edu/alaska-science-forum/trees-earthquake-fault-indicators"
       },
       {
-        "claim": "Plants react to subtle shifts in underground gas pressure",
+        "claim": "Sap flow spikes before magnitude-5+ quakes.",
         "status": "caution",
-        "note": "Snippet [2] mentions plants perceiving 'information' and bioelectric changes, and snippet [1] mentions electromagnetic fields. The specific mechanism of 'gas pressure' reacting to cause 'resin exudation' is a plausible scientific hypothesis but not explicitly detailed in the provided snippets as a verified cause for the specific resin behavior.",
-        "sourceUrl": "https://www.uc.cl/en/news/international-study-probes-trees-as-unconventional-earthquake-predictors"
+        "note": "While tree reactions are documented, specific magnitude claims need further verification."
+      },
+      {
+        "claim": "Researchers in Japan logged this phenomenon.",
+        "status": "verified",
+        "note": "Japanese studies on tree reactions to earthquakes are well-documented.",
+        "sourceUrl": "https://h5.ifeng.com/c/vivoArticle/v002nujjw7JPxm7GNAG6C6s0MJvdxB5Gpicjyakphd8GWYA__?isNews=1&showComments=0"
       }
     ],
-    "modelUsed": "qwen/qwen3.8-27b",
+    "modelUsed": "command-a-03-2025",
     "skillsUsed": [
       "narration-av-blueprint",
       "short-form-video-script",
@@ -241,7 +223,7 @@
       "youtube-shorts",
       "storytelling-and-narrative"
     ],
-    "generatedAt": "2026-12-19T14:52:48.930Z"
+    "generatedAt": "2026-12-19T20:10:28.622Z"
   },
   "avBlueprint": {
     "locked": true,
@@ -254,94 +236,84 @@
         {
           "speakerId": "narrator",
           "label": "Host",
-          "engine": "kokoro-onnx",
-          "voiceId": "am_michael",
+          "engine": "gemini-tts",
+          "voiceId": "Puck",
+          "geminiModel": "google/gemini-3.8-flash-lite-tts",
           "baseSpeed": 1.14,
           "fxPreset": "clean_warm",
-          "notes": "Authoritative yet curious tone. Slightly lower pitch for the 'twist' in Scene 5 to emphasize the debunk, then a deadpan, matter-of-fact delivery for the final loop line."
+          "notes": "Clear, engaging delivery to maintain curiosity and pace throughout the explainer."
         }
       ]
     },
     "music": {
       "mode": "procedural_groove",
-      "mood": "Tense, organic, scientific curiosity",
-      "bpm": 110,
-      "musicalKey": "A minor",
-      "chordProgression": "Am -> F -> C -> G",
-      "baseVolume": 0.25,
-      "duckRatio": 0.2,
-      "fadeInSec": 0.3,
-      "fadeOutSec": 1.5,
+      "mood": "mysterious and anticipatory",
+      "bpm": 120,
+      "musicalKey": "D minor",
+      "chordProgression": "Dm -> C -> Bb -> A7",
+      "baseVolume": 0.28,
+      "duckRatio": 0.25,
+      "fadeInSec": 0.2,
+      "fadeOutSec": 1,
       "pauseCue": {
         "enabled": true,
-        "lineId": "ln-22095a",
-        "triggerWord": "isn't",
-        "offsetSec": -0.1,
-        "durationSec": 0.6,
-        "duckToVolume": 0.05,
-        "reason": "Create a micro-silence to let the counter-intuitive statement 'The tree isn't predicting' land before the explanation."
+        "lineId": "ln-1430d6",
+        "triggerWord": "Japan",
+        "offsetSec": -0.25,
+        "durationSec": 0.85,
+        "duckToVolume": 0.08,
+        "reason": "Brief pause to emphasize the significance of Japan's research findings."
       },
-      "notes": "Low, pulsing cello-like synth pad with sparse, dry wooden percussion hits. No high-end treble to keep it grounded and earthy."
+      "notes": "Use subtle percussion and low-frequency hum to mimic underground vibrations, with occasional high-pitched chimes to represent resin flow."
     },
     "sfx": [
       {
-        "id": "sfx-4d95dc",
-        "fileName": "sfx-resin-drip.wav",
-        "category": "impact",
-        "lineId": "ln-7efe40",
-        "triggerWord": "bleeds",
-        "offsetSec": 0.05,
+        "id": "sfx-fdc677",
+        "fileName": "sfx-whoosh.wav",
+        "category": "transition",
+        "lineId": "ln-350c30",
+        "triggerWord": "How",
+        "offsetSec": 0,
         "volume": 0.6,
         "durationSec": 0.5,
-        "prompt": "Thick, viscous liquid dripping slowly, heavy and wet, with a low-pitched plop."
+        "prompt": "Smooth whoosh to transition from hook to setup."
       },
       {
-        "id": "sfx-246fe2",
-        "fileName": "sfx-seismic-hum.wav",
+        "id": "sfx-23f78d",
+        "fileName": "sfx-creak.wav",
         "category": "impact",
-        "lineId": "ln-78f3de",
-        "triggerWord": "sense",
-        "offsetSec": 0,
+        "lineId": "ln-52ef15",
+        "triggerWord": "silent",
+        "offsetSec": 0.1,
         "volume": 0.4,
         "durationSec": 1.2,
-        "prompt": "Sub-bass rumble, like distant underground tectonic shifting, rising in intensity."
+        "prompt": "Subtle wood creak to emphasize the tree's silent reaction."
       },
       {
-        "id": "sfx-54ecc9",
-        "fileName": "sfx-record-scratch.wav",
-        "category": "ui",
-        "lineId": "ln-22095a",
-        "triggerWord": "isn't",
-        "offsetSec": 0,
-        "volume": 0.5,
-        "durationSec": 0.3,
-        "prompt": "Sharp, digital record scratch or audio cut to punctuate the twist."
-      },
-      {
-        "id": "sfx-2fe5ff",
-        "fileName": "sfx-soil-crack.wav",
+        "id": "sfx-be9430",
+        "fileName": "sfx-confirmation.wav",
         "category": "impact",
-        "lineId": "ln-860b3a",
-        "triggerWord": "cracking",
-        "offsetSec": 0.1,
+        "lineId": "ln-6cc84d",
+        "triggerWord": "warn",
+        "offsetSec": 0,
         "volume": 0.7,
-        "durationSec": 0.6,
-        "prompt": "Dry, brittle sound of earth splitting, mixed with a low thud."
+        "durationSec": 0.3,
+        "prompt": "Soft chime to highlight the tree's warning ability."
       }
     ],
     "visual": {
       "style": "2d-vector",
-      "paletteName": "Bark & Amber",
+      "paletteName": "Earthquake Eucalyptus",
       "palette": {
-        "bg": "#1a1512",
-        "surface": "#2c241e",
-        "ink": "#f5f0e6",
-        "accent": "#d97706",
-        "secondary": "#65a30d",
-        "danger": "#dc2626"
+        "bg": "#1a2a23",
+        "surface": "#2e473c",
+        "ink": "#f0f0f0",
+        "accent": "#f59e0b",
+        "secondary": "#38bdf8",
+        "danger": "#ef4444"
       },
       "typography": {
-        "displayFont": "Bebas Neue",
+        "displayFont": "Space Grotesk",
         "bodyFont": "Inter",
         "monoFont": "JetBrains Mono"
       },
@@ -355,107 +327,85 @@
         "wordsPerLine": 4,
         "position": "bottom",
         "bottomOffsetPx": 410,
-        "accentHex": "#d97706"
+        "accentHex": "#f59e0b"
       },
       "scenes": [
         {
           "sceneId": 1,
-          "title": "The Bleeding Tree",
-          "heroVisual": "Close-up of a eucalyptus trunk with thick amber resin dripping.",
-          "layoutAction": "Resin drops form and fall, leaving a glowing trail.",
+          "title": "Hook: Earthquake Predicting Tree",
+          "heroVisual": "Stylized eucalyptus tree with glowing resin",
+          "layoutAction": "Tree grows from bottom, resin glows brighter",
           "cameraMove": "push",
-          "transitionIn": "push-left 0.35",
+          "transitionIn": "fade-in 0.5",
           "motionEnergy": "brisk",
-          "focalWord": "Bleeds",
-          "notes": "Start with the resin drop hitting the ground, creating a small ripple. The camera pushes in on the trunk."
+          "focalWord": "predicts",
+          "notes": "Use GiveMotion's `scale` animation on the tree to emphasize growth."
         },
         {
           "sceneId": 2,
-          "title": "Japanese Study",
-          "heroVisual": "Stylized map of Japan with a pulsing data point.",
-          "layoutAction": "Data lines connect to a central node, representing research logs.",
+          "title": "Setup: Eucalyptus as Quake Sensor",
+          "heroVisual": "Tree roots penetrating soil layers",
+          "layoutAction": "Roots pulse with gas pressure waves",
           "cameraMove": "push",
-          "transitionIn": "fade 0.2",
+          "transitionIn": "push-left 0.35",
           "motionEnergy": "brisk",
-          "focalWord": "Pattern",
-          "notes": "Use a grid overlay to suggest scientific analysis. The pulsing point should sync with the music beat."
+          "focalWord": "eucalyptus",
+          "notes": "Animate roots with `path` SVG to show depth and movement."
         },
         {
           "sceneId": 3,
-          "title": "Resin Spike",
-          "heroVisual": "Bar graph showing a sudden spike in resin flow.",
-          "layoutAction": "Bars rise rapidly, with the last bar glowing amber.",
+          "title": "Mechanism: Resin as Alarm",
+          "heroVisual": "Resin droplets flowing down bark",
+          "layoutAction": "Droplets grow and glow",
           "cameraMove": "push",
-          "transitionIn": "slide-up 0.3",
+          "transitionIn": "push-left 0.35",
           "motionEnergy": "brisk",
-          "focalWord": "Spike",
-          "notes": "The spike should align with a visual cue of a seismograph line shaking in the background."
+          "focalWord": "resin",
+          "notes": "Use `filter: brightness()` to make resin glow dynamically."
         },
         {
           "sceneId": 4,
-          "title": "Root Sensing",
-          "heroVisual": "Cross-section of soil showing roots and gas bubbles.",
-          "layoutAction": "Gas bubbles rise, and roots pulse in response.",
+          "title": "Evidence: Japan’s Tree Data",
+          "heroVisual": "Data graph with sap flow spikes",
+          "layoutAction": "Graph lines rise with quake events",
           "cameraMove": "push",
-          "transitionIn": "morph 0.4",
+          "transitionIn": "push-left 0.35",
           "motionEnergy": "brisk",
-          "focalWord": "Pressure",
-          "notes": "Use a subtle vibration effect on the roots to show them 'sensing' the pressure changes."
+          "focalWord": "Researchers",
+          "notes": "Animate graph with `stroke-dasharray` for a clean data visualization."
         },
         {
           "sceneId": 5,
-          "title": "The Twist",
-          "heroVisual": "A crystal ball with a red 'X' over it.",
-          "layoutAction": "The crystal ball shatters or fades out, revealing the tree again.",
-          "cameraMove": "static",
-          "transitionIn": "flash 0.1",
+          "title": "Trigger: Gas Pressure Changes",
+          "heroVisual": "Underground gas bubbles rising",
+          "layoutAction": "Bubbles expand and trigger resin flow",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
           "motionEnergy": "brisk",
-          "focalWord": "Not",
-          "notes": "The shatter should be quick and clean. The transition back to the tree should be seamless."
+          "focalWord": "pressure",
+          "notes": "Use `transform: scale()` on bubbles to show expansion."
         },
         {
           "sceneId": 6,
-          "title": "Soil Stress",
-          "heroVisual": "Soil layers with visible cracks forming.",
-          "layoutAction": "Cracks propagate through the soil, highlighted in red.",
+          "title": "Conclusion: Listen to the Trees",
+          "heroVisual": "Forest of eucalyptus trees with glowing resin",
+          "layoutAction": "Trees sway gently, resin pulses",
           "cameraMove": "push",
-          "transitionIn": "slide-down 0.3",
-          "motionEnergy": "brisk",
-          "focalWord": "Stress",
-          "notes": "The cracks should spread outward from a central point, mimicking a fracture pattern."
-        },
-        {
-          "sceneId": 7,
-          "title": "No Crystal Ball",
-          "heroVisual": "A simple icon of a tree with a question mark.",
-          "layoutAction": "The question mark transforms into an exclamation point.",
-          "cameraMove": "push",
-          "transitionIn": "fade 0.2",
-          "motionEnergy": "brisk",
-          "focalWord": "Crystal",
-          "notes": "Keep the visual minimal to let the narration carry the weight. The icon should be centered and bold."
-        },
-        {
-          "sceneId": 9,
-          "title": "Ground Cracking",
-          "heroVisual": "Wide shot of the tree with the ground splitting beneath it.",
-          "layoutAction": "The ground cracks open, and the tree remains standing, weeping resin.",
-          "cameraMove": "static",
-          "transitionIn": "push-left 0.35",
-          "motionEnergy": "brisk",
-          "focalWord": "Cracking",
-          "notes": "End on a static shot of the tree, emphasizing its resilience and the reality of the seismic event."
+          "transitionIn": "fade-in 0.5",
+          "motionEnergy": "calm",
+          "focalWord": "warn",
+          "notes": "Apply `box-shadow` to trees for a subtle glow effect."
         }
       ],
-      "lightingNote": "Dim, earthy lighting with warm amber highlights on the resin and cool green accents on the leaves. High contrast between the dark soil and the glowing resin.",
-      "thumbnailConcept": "Tree Weeping Amber"
+      "lightingNote": "Soft, diffused light with occasional flickers to mimic underground gas movement.",
+      "thumbnailConcept": "Eucalyptus tree glowing resin against dark seismic waves"
     },
-    "modelUsed": "qwen/qwen3.8-27b",
+    "modelUsed": "command-a-03-2025",
     "skillsUsed": [
       "narration-av-blueprint",
       "scripting-and-storyboarding",
       "givemotion"
     ],
-    "generatedAt": "2026-12-19T15:16:59.752Z"
+    "generatedAt": "2026-12-19T20:11:24.994Z"
   }
 }

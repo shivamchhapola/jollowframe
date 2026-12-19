@@ -28,7 +28,7 @@ export type VoiceFxPreset =
 	| 'radio_static'
 	| 'custom';
 
-export type MusicMode = 'procedural_groove' | 'ambient_bed' | 'none';
+export type MusicMode = 'procedural_groove' | 'soundfont_cinematic' | 'ambient_bed' | 'none';
 export type SfxCategory = 'impact' | 'transition' | 'foley' | 'ui' | 'comedic' | 'sting';
 export type MotionEnergy = 'calm' | 'brisk' | 'kinetic' | 'deadpan';
 export type CameraMove = 'static' | 'push' | 'pull' | 'pan' | 'whip' | 'shake' | 'cut';
@@ -52,6 +52,7 @@ export interface NarrationLine {
 	onScreenText: string;
 	directionNote: string;
 	speed: number;
+	leadInSec?: number;
 	pauseAfterSec: number;
 	emphasisWords?: string[];
 }
@@ -73,6 +74,7 @@ export interface FactCheckNote {
 }
 
 export interface ScriptBrief {
+	locked?: boolean;
 	title: string;
 	subject: string;
 	angle: string;
@@ -90,9 +92,11 @@ export interface ScriptBrief {
 
 export interface NarrationSection {
 	locked: boolean;
+	basedOnBriefHash?: string | null;
 	hookVariants: HookVariant[];
 	selectedHookId: string | null;
 	lines: NarrationLine[];
+	outroHoldSec?: number;
 	loopNote: string;
 	choices?: { A: string; B: string } | null;
 	ctaLine?: string;
@@ -102,14 +106,20 @@ export interface NarrationSection {
 	generatedAt?: string | null;
 }
 
+export type TtsEngineId = 'gemini-tts' | 'qwen3-tts' | 'kokoro-onnx' | 'edge-tts';
+
 export interface SpeakerVoiceSpec {
 	speakerId: string;
 	label: string;
-	engine: 'kokoro-onnx' | 'edge-tts' | 'gemini-tts';
+	engine: TtsEngineId;
 	voiceId: string;
 	baseSpeed: number;
 	fxPreset: VoiceFxPreset;
 	customFfmpegAf?: string;
+	geminiModel?: string;
+	qwenModel?: string;
+	edgePitch?: string;
+	edgeRate?: string;
 	notes?: string;
 }
 
@@ -193,6 +203,7 @@ export interface VisualDirection {
 
 export interface AvBlueprintSection {
 	locked: boolean;
+	basedOnNarrationHash?: string | null;
 	audioEngine: {
 		masterLoudnessLufs: number;
 		truePeakDb: number;
@@ -248,6 +259,80 @@ export interface ScriptLintIssue {
 	category: 'slop' | 'hook' | 'pacing' | 'facts' | 'captions' | 'ending';
 	message: string;
 	lineId?: string;
+}
+
+export interface AudioLineMeta {
+	lineId: string;
+	fileName: string;
+	url: string;
+	engine: TtsEngineId;
+	voiceId: string;
+	durationSec: number;
+	textHash: string;
+	generatedAt: string;
+	wordCount: number;
+	stale: boolean;
+}
+
+export interface TimelineClipEntry {
+	lineId: string;
+	index: number;
+	sceneId: number;
+	speaker: string;
+	role: BeatRole;
+	text: string;
+	file: string;
+	leadInSec: number;
+	startSec: number;
+	endSec: number;
+	durationSec: number;
+	pauseAfterSec: number;
+	engine: string;
+	voiceId: string;
+}
+
+export interface TimelineSfxEntry {
+	id: string;
+	fileName: string;
+	category: SfxCategory;
+	timeSec: number;
+	durationSec: number;
+	volume: number;
+	lineId?: string | null;
+	triggerWord: string;
+}
+
+export interface TimelineManifest {
+	version: 1;
+	projectId: string;
+	channelId: string;
+	assembledAt: string;
+	totalDurationSec: number;
+	outroHoldSec: number;
+	sceneCuts: Record<string, number>;
+	clips: TimelineClipEntry[];
+	sfx: TimelineSfxEntry[];
+	silenceDrop?: {
+		startSec: number;
+		endSec: number;
+		duckToVolume: number;
+		reason: string;
+	} | null;
+	musicFile?: string | null;
+	narrationFile: string;
+	wordsFile: string;
+}
+
+export interface AudioStatusPayload {
+	ok: boolean;
+	lines: Record<string, AudioLineMeta>;
+	timeline: TimelineManifest | null;
+	masterNarrationUrl: string | null;
+	musicUrl: string | null;
+	musicFileName: string | null;
+	sfxFiles: Array<{ fileName: string; url: string }>;
+	wordsCount: number;
+	hasAudio: boolean;
 }
 
 export interface StudioQueueItem {

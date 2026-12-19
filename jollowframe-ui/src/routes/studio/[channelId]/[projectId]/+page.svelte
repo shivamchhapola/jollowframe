@@ -18,10 +18,19 @@
 	import ConceptGroundingStep from '$lib/components/studio/ConceptGroundingStep.svelte';
 	import NarrationStep from '$lib/components/studio/NarrationStep.svelte';
 	import AvBlueprintStep from '$lib/components/studio/AvBlueprintStep.svelte';
+	import AudioStep from '$lib/components/studio/AudioStep.svelte';
 	import PublishStep from '$lib/components/studio/PublishStep.svelte';
 	import JsonPreviewModal from '$lib/components/studio/JsonPreviewModal.svelte';
-	import { computeScriptMetrics, isPlaceholderSource, lintNarration } from '$lib/production-utils';
-	import type { ProductionDocument } from '$lib/types/production';
+	import {
+		computeBriefHash,
+		computeNarrationHash,
+		computeScriptMetrics,
+		isAvBlueprintStale,
+		isNarrationStale,
+		isPlaceholderSource,
+		lintNarration
+	} from '$lib/production-utils';
+	import type { AudioStatusPayload, ProductionDocument, TtsEngineId } from '$lib/types/production';
 
 	const studio = useStudio();
 
@@ -76,9 +85,25 @@
 	let researchError = $state<string | null>(null);
 	let researchProvider = $state<string | null>(null);
 	let jsonOpen = $state(false);
+	let audioStatus = $state.raw<AudioStatusPayload | null>(null);
+	let synthBusyLineId = $state<string | null>(null);
+	let synthBusyAll = $state(false);
+	let assembling = $state(false);
+	let audioMessage = $state<{ ok: boolean; text: string } | null>(null);
 
 	let saveTimer: ReturnType<typeof setTimeout> | null = null;
 	let genTimer: ReturnType<typeof setTimeout> | null = null;
+	let audioTimer: ReturnType<typeof setTimeout> | null = null;
+
+	function setAudioMessage(next: { ok: boolean; text: string } | null) {
+		if (audioTimer) clearTimeout(audioTimer);
+		audioMessage = next;
+		if (next?.ok) {
+			audioTimer = setTimeout(() => {
+				audioMessage = null;
+			}, 5000);
+		}
+	}
 
 	function setSaveStatus(next: { ok: boolean; text: string } | null) {
 		if (saveTimer) clearTimeout(saveTimer);
@@ -103,10 +128,11 @@
 	onDestroy(() => {
 		if (saveTimer) clearTimeout(saveTimer);
 		if (genTimer) clearTimeout(genTimer);
+		if (audioTimer) clearTimeout(audioTimer);
 	});
 
 	let metrics = $derived(
-		doc ? computeScriptMetrics(doc.narration.lines) : computeScriptMetrics([])
+		doc ? computeScriptMetrics(doc.narration.lines, doc.narration.outroHoldSec) : computeScriptMetrics([])
 	);
 	let lintIssues = $derived(doc ? lintNarration(doc, metrics) : []);
 
@@ -134,8 +160,18 @@
 		];
 	});
 
+	async function loadAudioStatus(cId: string, pId: string) {
+		const res = await fetch(`/api/studio/${encodeURIComponent(cId)}/${encodeURIComponent(pId)}/audio`);
+		if (!res.ok) return;
+		const json = await res.json();
+		if (json?.ok) audioStatus = json;
+	}
+
 	async function loadProject(cId: string, pId: string) {
-		const res = await fetch(`/api/studio/${encodeURIComponent(cId)}/${encodeURIComponent(pId)}`);
+		const [res] = await Promise.all([
+			fetch(`/api/studio/${encodeURIComponent(cId)}/${encodeURIComponent(pId)}`),
+			loadAudioStatus(cId, pId)
+		]);
 		const data = await res.json();
 		if (!res.ok) throw new Error(data?.error || `Failed to load project (HTTP ${res.status}).`);
 		doc = data.doc;
@@ -146,12 +182,17 @@
 		dirty = false;
 		setSaveStatus(null);
 		setGenMessage(null);
+		setAudioMessage(null);
 		researchError = null;
 		const realSources = (data.doc?.brief?.verifiedSources || []).filter(
 			(s: string) => s.trim() && !isPlaceholderSource(s)
 		);
 		const status = String(data.project?.status || 'concept');
-		if (status === 'published' || status === 'scheduled' || data.doc?.avBlueprint?.locked) {
+		if (status === 'published' || status === 'scheduled' || status === 'rendered' || status === 'qc_passed') {
+			activeStep = 'publish';
+		} else if (data.doc?.avBlueprint?.locked && !data.project?.hasAudio) {
+			activeStep = 'audio';
+		} else if (data.doc?.avBlueprint?.locked) {
 			activeStep = 'publish';
 		} else if (data.doc?.narration?.locked) {
 			activeStep = 'blueprint';
@@ -257,14 +298,18 @@
 				const placeholderCount = doc.brief.verifiedSources.filter((s) => isPlaceholderSource(s)).length;
 				const keptReal = doc.brief.verifiedSources.filter((s) => !isPlaceholderSource(s));
 				doc.brief.verifiedSources = [...new Set([...keptReal, ...urls])];
+				// Auto-lock Concept once real web sources ground a facts_explainer
+				if (doc.brief.format === 'facts_explainer') {
+					doc.brief.locked = true;
+				}
 				markDirty();
 				await saveDoc(true);
 				setSaveStatus({
 					ok: true,
 					text:
 						placeholderCount > 0
-							? `Replaced ${placeholderCount} placeholder source${placeholderCount === 1 ? '' : 's'} with ${urls.length} verified web URL${urls.length === 1 ? '' : 's'}.`
-							: `Attached ${urls.length} verified web source${urls.length === 1 ? '' : 's'} via ${data.provider || 'search'}.`
+							? `Replaced ${placeholderCount} placeholder source${placeholderCount === 1 ? '' : 's'} with ${urls.length} verified web URL${urls.length === 1 ? '' : 's'} and locked Concept.`
+							: `Attached ${urls.length} verified web source${urls.length === 1 ? '' : 's'} via ${data.provider || 'search'}${doc.brief.format === 'facts_explainer' ? ' and locked Concept' : ''}.`
 				});
 			} else {
 				researchError = 'Search returned no usable URLs. Try a more specific query.';
@@ -276,7 +321,10 @@
 		}
 	}
 
-	async function handleGenerateNarration(scope: 'full' | 'hooks' | 'ending'): Promise<boolean> {
+	async function handleGenerateNarration(
+		scope: 'full' | 'hooks' | 'ending',
+		extraPrompt?: string
+	): Promise<boolean> {
 		if (!doc || !channelId || !projectId) return false;
 		generatingScope = scope;
 		setGenMessage(null);
@@ -286,7 +334,12 @@
 				{
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ doc, scope, model: selectedModel })
+					body: JSON.stringify({
+						doc,
+						scope,
+						model: selectedModel,
+						...(extraPrompt ? { extraPrompt } : {})
+					})
 				}
 			);
 			const data = await res.json();
@@ -295,6 +348,10 @@
 				return false;
 			}
 			doc = { ...doc, narration: data.narration };
+			// If script changed after AV Blueprint existed, auto-unlock AV without wiping it
+			if (doc.avBlueprint.visual.scenes.length > 0 && isAvBlueprintStale(doc)) {
+				doc = { ...doc, avBlueprint: { ...doc.avBlueprint, locked: false } };
+			}
 			dirty = false;
 			setGenMessage({
 				ok: true,
@@ -361,16 +418,172 @@
 		}
 	}
 
+	async function toggleConceptLock() {
+		if (!doc) return;
+		doc.brief.locked = !doc.brief.locked;
+		await saveDoc(false);
+	}
+
 	async function toggleNarrationLock() {
 		if (!doc) return;
 		doc.narration.locked = !doc.narration.locked;
+		if (doc.narration.locked) {
+			doc.narration.basedOnBriefHash = computeBriefHash(doc.brief);
+		}
 		await saveDoc(false);
 	}
 
 	async function toggleBlueprintLock() {
 		if (!doc) return;
 		doc.avBlueprint.locked = !doc.avBlueprint.locked;
+		if (doc.avBlueprint.locked) {
+			doc.avBlueprint.basedOnNarrationHash = computeNarrationHash(doc.narration);
+		}
 		await saveDoc(false);
+	}
+
+	async function markNarrationSynced() {
+		if (!doc) return;
+		doc.narration.basedOnBriefHash = computeBriefHash(doc.brief);
+		await saveDoc(false);
+	}
+
+	async function markBlueprintSynced() {
+		if (!doc) return;
+		doc.avBlueprint.basedOnNarrationHash = computeNarrationHash(doc.narration);
+		await saveDoc(false);
+	}
+
+	async function handleSynthAll(opts: { engineOverride?: TtsEngineId; forceAll?: boolean }) {
+		if (!doc || !channelId || !projectId) return;
+		synthBusyAll = true;
+		setAudioMessage(null);
+		try {
+			const res = await fetch(
+				`/api/studio/${encodeURIComponent(channelId)}/${encodeURIComponent(projectId)}/audio/synth`,
+				{
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						doc,
+						onlyMissingOrStale: !opts.forceAll,
+						engineOverride: opts.engineOverride
+					})
+				}
+			);
+			const data = await res.json();
+			if (data?.status) audioStatus = data.status;
+			if (projectMeta && (data.projectStatus || data.clearedAssembled)) {
+				projectMeta = {
+					...projectMeta,
+					status: data.projectStatus || projectMeta.status,
+					hasAudio: Boolean(data.status?.timeline)
+				};
+				studio.load(true);
+			}
+			dirty = false;
+			if (!res.ok || !data?.ok) {
+				setAudioMessage({ ok: false, text: data?.error || 'Audio synthesis failed.' });
+				return;
+			}
+			const errNote = data.errors?.length ? ` (${data.errors.length} failed: ${data.errors[0].error})` : '';
+			const batchNote = data.batchedCalls ? ` using ${data.batchedCalls} batched Gemini call${data.batchedCalls === 1 ? '' : 's'}` : '';
+			const clearNote = data.clearedAssembled ? ' Previous assembled track cleared — click Assemble Master & Timeline.' : '';
+			setAudioMessage({
+				ok: !data.errors?.length,
+				text: `Recorded ${data.synthesizedCount || 0} line clip(s)${batchNote}${errNote}.${clearNote}`
+			});
+		} catch (err) {
+			setAudioMessage({ ok: false, text: err instanceof Error ? err.message : 'Audio synthesis failed.' });
+		} finally {
+			synthBusyAll = false;
+		}
+	}
+
+	async function handleSynthLine(lineId: string, engineOverride?: TtsEngineId) {
+		if (!doc || !channelId || !projectId) return;
+		synthBusyLineId = lineId;
+		setAudioMessage(null);
+		try {
+			const res = await fetch(
+				`/api/studio/${encodeURIComponent(channelId)}/${encodeURIComponent(projectId)}/audio/synth`,
+				{
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						doc,
+						lineIds: [lineId],
+						onlyMissingOrStale: false,
+						engineOverride
+					})
+				}
+			);
+			const data = await res.json();
+			if (data?.status) audioStatus = data.status;
+			if (projectMeta && (data.projectStatus || data.clearedAssembled)) {
+				projectMeta = {
+					...projectMeta,
+					status: data.projectStatus || projectMeta.status,
+					hasAudio: Boolean(data.status?.timeline)
+				};
+				studio.load(true);
+			}
+			dirty = false;
+			if (!res.ok || !data?.ok) {
+				setAudioMessage({ ok: false, text: data?.error || 'Line recording failed.' });
+				return;
+			}
+			setAudioMessage({
+				ok: true,
+				text: data.clearedAssembled
+					? 'Line clip updated. Previous assembled track cleared — re-assemble when ready.'
+					: 'Line clip updated.'
+			});
+		} catch (err) {
+			setAudioMessage({ ok: false, text: err instanceof Error ? err.message : 'Line recording failed.' });
+		} finally {
+			synthBusyLineId = null;
+		}
+	}
+
+	async function handleAssemble(opts: { includeMusic: boolean; includeSfx: boolean }) {
+		if (!doc || !channelId || !projectId) return;
+		assembling = true;
+		setAudioMessage(null);
+		try {
+			const res = await fetch(
+				`/api/studio/${encodeURIComponent(channelId)}/${encodeURIComponent(projectId)}/audio/assemble`,
+				{
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						doc,
+						includeMusic: opts.includeMusic,
+						includeSfx: opts.includeSfx,
+						markAudioReady: true
+					})
+				}
+			);
+			const data = await res.json();
+			if (!res.ok || !data?.ok) {
+				setAudioMessage({ ok: false, text: data?.error || 'Master assembly failed.' });
+				return;
+			}
+			if (data.status) audioStatus = data.status;
+			if (projectMeta && data.projectStatus) {
+				projectMeta = { ...projectMeta, status: data.projectStatus, hasAudio: true };
+			}
+			dirty = false;
+			setAudioMessage({
+				ok: true,
+				text: `Assembled narration.mp3, words.json & timeline.json (${data.status?.timeline?.totalDurationSec?.toFixed(2) || '?'}s).`
+			});
+			studio.load(true);
+		} catch (err) {
+			setAudioMessage({ ok: false, text: err instanceof Error ? err.message : 'Assembly failed.' });
+		} finally {
+			assembling = false;
+		}
 	}
 
 	function handleKeydown(e: KeyboardEvent) {
@@ -385,6 +598,19 @@
 	);
 	let realSourceCount = $derived(
 		doc ? doc.brief.verifiedSources.filter((s) => s.trim() && !isPlaceholderSource(s)).length : 0
+	);
+	let narrationStale = $derived(doc ? isNarrationStale(doc) : false);
+	let blueprintStale = $derived(doc ? isAvBlueprintStale(doc) : false);
+	let audioStale = $derived(
+		Boolean(
+			audioStatus?.timeline &&
+				doc &&
+				(blueprintStale ||
+					doc.narration.lines.some((line) => {
+						const meta = audioStatus?.lines?.[line.id];
+						return !meta || meta.stale;
+					}))
+		)
 	);
 </script>
 
@@ -503,11 +729,15 @@
 		<StageStepper
 			{activeStep}
 			hasSources={realSourceCount > 0}
+			conceptLocked={Boolean(doc.brief.locked)}
 			hasScript={doc.narration.lines.length > 0}
 			scriptLocked={doc.narration.locked}
+			scriptStale={narrationStale}
 			hasBlueprint={doc.avBlueprint.visual.scenes.length > 0}
 			blueprintLocked={doc.avBlueprint.locked}
+			blueprintStale={blueprintStale}
 			hasAudio={Boolean(projectMeta?.hasAudio)}
+			{audioStale}
 			hasVideo={Boolean(projectMeta?.hasVideo)}
 			{isShipped}
 			onSelectStep={(step) => {
@@ -524,6 +754,7 @@
 				{researchError}
 				{researchProvider}
 				onResearch={handleResearch}
+				onToggleLock={toggleConceptLock}
 				onNextStep={() => (activeStep = 'narration')}
 				onDirty={markDirty}
 			/>
@@ -537,10 +768,12 @@
 				bind:selectedModel
 				{generatingScope}
 				{genMessage}
+				isStale={narrationStale}
 				onDismissMessage={() => setGenMessage(null)}
-				onGenerate={async (scope) => {
-					await handleGenerateNarration(scope);
+				onGenerate={async (scope, extraPrompt) => {
+					await handleGenerateNarration(scope, extraPrompt);
 				}}
+				onKeepAsIs={markNarrationSynced}
 				onToggleLock={toggleNarrationLock}
 				onNextStep={() => (activeStep = 'blueprint')}
 				onDirty={markDirty}
@@ -555,13 +788,29 @@
 				bind:selectedModel
 				{generatingScope}
 				{genMessage}
+				isStale={blueprintStale}
 				onDismissMessage={() => setGenMessage(null)}
 				onGenerateBlueprint={async () => {
 					await handleGenerateBlueprint();
 				}}
+				onKeepAsIs={markBlueprintSynced}
 				onLockScript={toggleNarrationLock}
 				onToggleLock={toggleBlueprintLock}
 				onOpenJson={() => (jsonOpen = true)}
+				onDirty={markDirty}
+			/>
+		{:else if activeStep === 'audio'}
+			<AudioStep
+				bind:doc
+				{audioStatus}
+				{synthBusyLineId}
+				{synthBusyAll}
+				{assembling}
+				{audioMessage}
+				onDismissMessage={() => setAudioMessage(null)}
+				onSynthAll={handleSynthAll}
+				onSynthLine={handleSynthLine}
+				onAssemble={handleAssemble}
 				onDirty={markDirty}
 			/>
 		{:else}

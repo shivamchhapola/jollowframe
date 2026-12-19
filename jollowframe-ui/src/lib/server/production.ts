@@ -7,12 +7,20 @@ import { formatSkillsPromptBlock, loadSkillsForStage } from './skills';
 import { formatResearchContext } from './research';
 import { getChannelAvatar } from '$lib/utils';
 import {
+	computeBriefHash,
+	computeNarrationHash,
 	computeScriptMetrics,
 	createDefaultAvBlueprint,
+	defaultVoiceForEngine,
+	EDGE_TTS_VOICES,
 	flattenNarrationText,
+	GEMINI_TTS_VOICES,
 	GIVEMOTION_FONTS,
 	INSTALLED_KOKORO_VOICES,
-	VOICE_FX_PRESETS
+	isPlaceholderSource,
+	QWEN_TTS_VOICES,
+	VOICE_FX_PRESETS,
+	voicesForEngine
 } from '$lib/production-utils';
 import type {
 	AvBlueprintSection,
@@ -32,9 +40,17 @@ import type {
 	SfxCue,
 	SpeakerVoiceSpec,
 	StudioQueueItem,
+	TtsEngineId,
 	VoiceDelivery,
 	VoiceFxPreset
 } from '$lib/types/production';
+
+const TTS_ENGINES: ReadonlySet<TtsEngineId> = new Set([
+	'gemini-tts',
+	'qwen3-tts',
+	'kokoro-onnx',
+	'edge-tts'
+]);
 
 const STATUS_RANK: Record<string, number> = {
 	concept: 0,
@@ -85,7 +101,12 @@ const FX_PRESETS: ReadonlySet<VoiceFxPreset> = new Set([
 	'custom'
 ]);
 
-const MUSIC_MODES: ReadonlySet<MusicMode> = new Set(['procedural_groove', 'ambient_bed', 'none']);
+const MUSIC_MODES: ReadonlySet<MusicMode> = new Set([
+	'procedural_groove',
+	'soundfont_cinematic',
+	'ambient_bed',
+	'none'
+]);
 const SFX_CATEGORIES: ReadonlySet<SfxCategory> = new Set([
 	'impact',
 	'transition',
@@ -367,6 +388,7 @@ export async function loadOrCreateProductionDoc(channelId: string, projectId: st
 		const initialSources: string[] = Array.isArray(manifest.topic?.verified_sources)
 			? manifest.topic.verified_sources.map(String).filter(Boolean)
 			: [];
+		const hasRealInitialSources = initialSources.some((s) => !isPlaceholderSource(s));
 
 		doc = {
 			version: 1,
@@ -374,6 +396,7 @@ export async function loadOrCreateProductionDoc(channelId: string, projectId: st
 			channelId,
 			updatedAt: new Date().toISOString(),
 			brief: {
+				locked: format !== 'facts_explainer' || hasRealInitialSources,
 				title: String(manifest.topic?.title_working || manifest.upload?.title || projectId),
 				subject: String(manifest.topic?.subject || ''),
 				angle: String(manifest.topic?.angle || ''),
@@ -474,12 +497,31 @@ export async function saveProductionDoc(
 	if (!manifest) return { ok: false, error: 'Project video.json not found.' };
 
 	const metrics = computeScriptMetrics(incoming.narration.lines || []);
+	const curBriefHash = computeBriefHash(incoming.brief);
+	const curNarrHash = computeNarrationHash(incoming.narration);
+
+	// Non-destructive invalidation: if upstream hash changed, auto-unlock downstream (never delete data!)
+	const narrationStale =
+		incoming.narration.lines.length > 0 &&
+		Boolean(incoming.narration.basedOnBriefHash) &&
+		incoming.narration.basedOnBriefHash !== curBriefHash;
+	const blueprintStale =
+		incoming.avBlueprint.visual.scenes.length > 0 &&
+		Boolean(incoming.avBlueprint.basedOnNarrationHash) &&
+		incoming.avBlueprint.basedOnNarrationHash !== curNarrHash;
+
 	const nextDoc: ProductionDocument = {
 		...incoming,
 		version: 1,
 		channelId,
 		projectId,
-		updatedAt: new Date().toISOString()
+		updatedAt: new Date().toISOString(),
+		narration: narrationStale
+			? { ...incoming.narration, locked: false }
+			: incoming.narration,
+		avBlueprint: blueprintStale
+			? { ...incoming.avBlueprint, locked: false }
+			: incoming.avBlueprint
 	};
 
 	await fs.writeJson(paths.productionJson, nextDoc, { spaces: 2 });
@@ -710,6 +752,7 @@ export async function generateNarrationStage(
 		doc: ProductionDocument;
 		scope?: 'full' | 'hooks' | 'ending';
 		model?: string;
+		extraPrompt?: string;
 	}
 ): Promise<{
 	ok: boolean;
@@ -723,6 +766,10 @@ export async function generateNarrationStage(
 
 	const doc = options.doc;
 	const scope = options.scope || 'full';
+	const extraPrompt = options.extraPrompt?.trim().slice(0, 800) || '';
+	const extraPromptBlock = extraPrompt
+		? `USER EXTRA INSTRUCTION FOR THIS RUN (HIGH PRIORITY — follow this closely): "${extraPrompt}"`
+		: '';
 	const skills = await loadSkillsForStage('narration', channelId, doc.brief.format);
 	const skillsBlock = formatSkillsPromptBlock(skills);
 	const skillIds = skills.map((s) => s.id);
@@ -777,6 +824,7 @@ export async function generateNarrationStage(
 			`Subject/premise: ${doc.brief.subject}`,
 			doc.brief.angle ? `Angle: ${doc.brief.angle}` : '',
 			doc.brief.customDirectives ? `Custom directives: ${doc.brief.customDirectives}` : '',
+			extraPromptBlock,
 			researchBlock ? `Verified web research:\n${researchBlock}` : '',
 			`Return JSON with ${wantCount} item${wantCount === 1 ? '' : 's'}: {"hookVariants":[{"formula":"curiosity_gap|visual_first|controversy|callout|transformation|list_tease","spoken":"...","onScreenText":"...","frameZeroVisual":"...","rationale":"..."}]}`
 		]
@@ -791,6 +839,7 @@ export async function generateNarrationStage(
 				: `Make the final line connect seamlessly back to Line 1 for replay loops.`,
 			`Current script:\n${existingText || doc.brief.subject}`,
 			doc.brief.customDirectives ? `Custom directives: ${doc.brief.customDirectives}` : '',
+			extraPromptBlock,
 			`Return JSON: {"endingLines":[{"sceneId":5,"role":"payoff|loop|cta_vote","speaker":"${defaultSpeaker}","delivery":"normal|deadpan|ominous|whisper|sarcastic|excited","text":"...","onScreenText":"...","directionNote":"...","speed":1.1,"pauseAfterSec":0.45}],"loopNote":"...","ctaLine":"...","choices":${doc.brief.format === 'serialized_interactive' ? '{"A":"...","B":"..."}' : 'null'}}`
 		]
 			.filter(Boolean)
@@ -805,8 +854,10 @@ export async function generateNarrationStage(
 			storyBlock,
 			`Target word count: ~${targetWords} words across 8–12 crisp spoken lines (grouped into 5–7 scenes numbered 1..N so visuals shift every ~2–5s).`,
 			`IMPORTANT: Generate exactly 3 distinct hookVariants using different formulas, and make lines[0] use hookVariants[0] verbatim (same spoken line, same onScreenText, and same frameZeroVisual as directionNote).`,
+			`AUDIO DISCIPLINE: Keep spoken "text" clean — NEVER put SSML (<break>) or inline stage tags ([laugh], (whisper)) inside "text". Put vocal acting cues (tone, emphasis, breath/pacing) in "delivery" and "directionNote" (for lines 2+), and use "leadInSec" (usually 0; 0.3–1.2s only when a visual beat must breathe before speech) and "pauseAfterSec" (0.14–0.32s normal, 0.4–0.7s before twists/punchlines).`,
 			`Allowed speaker IDs: ${speakerIds.length > 0 ? speakerIds.join(', ') : defaultSpeaker}`,
 			doc.brief.customDirectives ? `User creative directives: ${doc.brief.customDirectives}` : '',
+			extraPromptBlock,
 			researchBlock
 				? `Verified web research snippets (ground all factual claims in these):\n${researchBlock}`
 				: doc.brief.format === 'facts_explainer'
@@ -831,8 +882,9 @@ export async function generateNarrationStage(
 						delivery: 'normal',
 						text: 'Exact spoken line',
 						onScreenText: 'Punchy overlay text',
-						directionNote: 'Pacing / emphasis note for TTS',
+						directionNote: 'Vocal acting / emphasis cue for TTS (keep short; lines 2+)',
 						speed: 1.14,
+						leadInSec: 0,
 						pauseAfterSec: 0.22,
 						emphasisWords: ['key']
 					}
@@ -901,6 +953,7 @@ export async function generateNarrationStage(
 					onScreenText: String(l?.onScreenText || '').trim(),
 					directionNote: String(l?.directionNote || '').trim(),
 					speed: safeNum(l?.speed, 1.14, 0.75, 1.45),
+					leadInSec: l?.leadInSec !== undefined ? safeNum(l.leadInSec, 0, 0, 6) : undefined,
 					pauseAfterSec: safeNum(l?.pauseAfterSec, 0.24, 0.05, 1.6),
 					emphasisWords: Array.isArray(l?.emphasisWords)
 						? l.emphasisWords.map((w: unknown) => String(w).trim()).filter(Boolean).slice(0, 4)
@@ -1002,6 +1055,7 @@ export async function generateNarrationStage(
 
 		nextNarration = {
 			locked: false,
+			basedOnBriefHash: computeBriefHash(doc.brief),
 			hookVariants,
 			selectedHookId: hookVariants[0]?.id || null,
 			lines,
@@ -1063,10 +1117,16 @@ export async function generateAvBlueprintStage(
 
 	const system = [
 		`You are the Audio Director & GiveMotion Visual Director for Jollowframe Studio channel "${loaded.channel.name}".`,
-		`Turn the locked narration script into a concrete, machine-readable AV production blueprint ready for Kokoro ONNX + FFmpeg + GiveMotion.`,
+		`Turn the locked narration script into a concrete, machine-readable AV production blueprint ready for our multi-engine TTS stack + FFmpeg + GiveMotion.`,
 		`Palette rule: NEVER default to generic dark navy/blue unless the subject is literally ocean or deep space. Pick a bold, subject-authentic hex palette (high contrast ink on bg).`,
-		`Installed Kokoro voices (use ONLY these IDs): ${INSTALLED_KOKORO_VOICES.map((v) => v.id).join(', ')}.`,
+		`TTS engines in priority order (pick the best fit; prefer "gemini-tts" as #1 default because lines sharing engine+voice are batched into 1 call/video, or "qwen3-tts" as #2 local RTX 3050 GPU expressive engine):`,
+		`- "gemini-tts" (#1 Cloud Expressive, supports emotion instructions): ${GEMINI_TTS_VOICES.map((v) => v.id).join(', ')}.`,
+		`- "qwen3-tts" (#2 Local GPU qwen3-tts-1.7b:q5_k, supports emotion instructions): ${QWEN_TTS_VOICES.map((v) => v.id).join(', ')}.`,
+		`- "kokoro-onnx" (#3 Fast Local CPU, no emotion instructions): ${INSTALLED_KOKORO_VOICES.map((v) => v.id).join(', ')}.`,
+		`- "edge-tts" (#4 Free Cloud Backup): ${EDGE_TTS_VOICES.map((v) => v.id).join(', ')}.`,
 		`Allowed FFmpeg FX presets: ${Object.keys(VOICE_FX_PRESETS).join(', ')}.`,
+		`Music modes (local GeneralUser-GS.sf2 SoundFont + SciPy DSP reverb): "procedural_groove" (default rhythmic groove), "soundfont_cinematic" (dark/dramatic strings + e-piano), "ambient_bed" (Brownian rain + hum + soft strings), "none". Supply concrete mood + chordProgression (e.g. "Dm -> C -> Bb -> A7").`,
+		`SFX library: 89 local CC0 WAV/OGG cues matched by keyword in prompt/fileName (door, creak, book, page, glass, metal, wood, punch, footstep, cloth, bell, click, switch, glitch, confirmation, scroll, whoosh, pluck, scratch) — use concrete nouns so the right sample loads.`,
 		`Built-in GiveMotion fonts (use ONLY these): ${GIVEMOTION_FONTS.join(', ')}.`,
 		`Allowed channel visual styles: ${loaded.channel.allowedStyles.join(', ')}${doc.brief.format === 'serialized_interactive' ? ', ps1-ps2-low-poly' : ''}.`,
 		skillsBlock ? `Active engine skills:\n\n${skillsBlock}` : '',
@@ -1092,7 +1152,8 @@ export async function generateAvBlueprintStage(
 					{
 						speakerId: uniqueSpeakers[0] || 'narrator',
 						label: 'Host',
-						voiceId: 'am_michael',
+						engine: 'gemini-tts',
+						voiceId: 'Puck',
 						baseSpeed: 1.14,
 						fxPreset: 'clean_warm',
 						notes: 'Delivery rationale'
@@ -1197,13 +1258,21 @@ export async function generateAvBlueprintStage(
 		.map((s: any): SpeakerVoiceSpec | null => {
 			const sid = String(s?.speakerId || '').trim();
 			if (!sid) return null;
-			const voiceId = VALID_VOICE_IDS.has(String(s?.voiceId || '')) ? String(s.voiceId) : 'am_michael';
+			const rawEngine = String(s?.engine || 'gemini-tts').trim() as TtsEngineId;
+			const engine: TtsEngineId = TTS_ENGINES.has(rawEngine) ? rawEngine : 'gemini-tts';
+			const allowedVoices = new Set(voicesForEngine(engine).map((v) => v.id));
+			const requestedVoice = String(s?.voiceId || '').trim();
+			const voiceId = allowedVoices.has(requestedVoice)
+				? requestedVoice
+				: defaultVoiceForEngine(engine, sid);
 			const rawFx = String(s?.fxPreset || 'clean_warm') as VoiceFxPreset;
 			return {
 				speakerId: sid,
 				label: String(s?.label || sid),
-				engine: 'kokoro-onnx',
+				engine,
 				voiceId,
+				...(engine === 'gemini-tts' ? { geminiModel: 'google/gemini-3.8-flash-lite-tts' } : {}),
+				...(engine === 'qwen3-tts' ? { qwenModel: 'qwen3-tts-1.7b:q5_k' } : {}),
 				baseSpeed: safeNum(s?.baseSpeed, 1.14, 0.75, 1.45),
 				fxPreset: FX_PRESETS.has(rawFx) ? rawFx : 'clean_warm',
 				notes: String(s?.notes || '').trim()
@@ -1219,8 +1288,9 @@ export async function generateAvBlueprintStage(
 				existing || {
 					speakerId: sid,
 					label: sid,
-					engine: 'kokoro-onnx',
-					voiceId: sid.includes('entity') ? 'am_onyx' : 'am_michael',
+					engine: 'gemini-tts',
+					voiceId: defaultVoiceForEngine('gemini-tts', sid),
+					geminiModel: 'google/gemini-3.8-flash-lite-tts',
 					baseSpeed: sid.includes('entity') ? 0.9 : 1.14,
 					fxPreset: sid.includes('entity') ? 'entity_deep_reverb' : 'clean_warm',
 					notes: ''
@@ -1291,6 +1361,7 @@ export async function generateAvBlueprintStage(
 	const rawPauseLine = String(raw?.music?.pauseCue?.lineId || '');
 	const avBlueprint: AvBlueprintSection = {
 		locked: false,
+		basedOnNarrationHash: computeNarrationHash(doc.narration),
 		audioEngine: {
 			masterLoudnessLufs: safeNum(raw?.audioEngine?.masterLoudnessLufs, -16, -24, -10),
 			truePeakDb: -1.5,

@@ -1,0 +1,62 @@
+[
+  {
+    "word": "It\u2019s",
+    "start": 0.03,
+    "end": 0.19
+  },
+  {
+    "word": "not",
+    "start": 0.19,
+    "end": 0.29
+  },
+  {
+    "word": "magic",
+    "start": 0.29,
+    "end": 0.59
+  },
+  {
+    "word": "it\u2019s",
+    "start": 0.91,
+    "end": 1.19
+  },
+  {
+    "word": "resin",
+    "start": 1.19,
+    "end": 1.33
+  },
+  {
+    "word": "The",
+    "start": 2.21,
+    "end": 2.27
+  },
+  {
+    "word": "sap",
+    "start": 2.27,
+    "end": 2.45
+  },
+  {
+    "word": "flow",
+    "start": 2.45,
+    "end": 2.71
+  },
+  {
+    "word": "spikes",
+    "start": 2.71,
+    "end": 3.05
+  },
+  {
+    "word": "before",
+    "start": 3.05,
+    "end": 3.57
+  },
+  {
+    "word": "magnitude-5+",
+    "start": 3.57,
+    "end": 3.99
+  },
+  {
+    "word": "quakes",
+    "start": 4.75,
+    "end": 5.17
+  }
+]

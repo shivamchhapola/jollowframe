@@ -1,7 +1,7 @@
 {
   "id": "trh-005-time-dilation-feet",
   "channel": "teeny-tiny-rabbit-holes",
-  "status": "scheduled",
+  "status": "published",
   "topic": {
     "title_working": "Your Feet Are Younger Than Your Head",
     "subject": "Gravitational time dilation at human scale and NIST atomic clock experiments",
@@ -37,16 +37,16 @@
       "shorts",
       "space"
     ],
-    "privacy": "private",
-    "scheduled_time_utc": "2026-12-19T13:00:00Z",
+    "privacy": "public",
+    "scheduled_time_utc": null,
     "youtube_id": "ZgEAQp7OLc0",
     "categoryId": "28",
-    "youtube_thumbnail_url": "https://i9.ytimg.com/vi/ZgEAQp7OLc0/maxresdefault.jpg?sqp=CPDWmNkG&rs=AOn4CLDZ0pk9Z3t3RBXibztkwsITpRImng",
+    "youtube_thumbnail_url": "https://i.ytimg.com/vi/ZgEAQp7OLc0/maxresdefault.jpg",
     "stats": {
-      "viewCount": 2,
-      "likeCount": 0,
+      "viewCount": 647,
+      "likeCount": 3,
       "commentCount": 0
     },
-    "last_synced_utc": "2026-12-19T07:00:32.216Z"
+    "last_synced_utc": "2026-12-19T19:10:59.294Z"
   }
 }

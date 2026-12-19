@@ -1,0 +1,623 @@
+[
+  {
+    "word": "This",
+    "start": 0.18,
+    "end": 0.28,
+    "token": "@this",
+    "speaker": "narrator",
+    "lineId": "ln-350c30",
+    "sceneId": 1
+  },
+  {
+    "word": "tree",
+    "start": 0.28,
+    "end": 0.58,
+    "token": "@tree",
+    "speaker": "narrator",
+    "lineId": "ln-350c30",
+    "sceneId": 1
+  },
+  {
+    "word": "predicts",
+    "start": 0.58,
+    "end": 1.02,
+    "token": "@predicts",
+    "speaker": "narrator",
+    "lineId": "ln-350c30",
+    "sceneId": 1
+  },
+  {
+    "word": "earthquakes",
+    "start": 1.02,
+    "end": 1.4,
+    "token": "@earthquakes",
+    "speaker": "narrator",
+    "lineId": "ln-350c30",
+    "sceneId": 1
+  },
+  {
+    "word": "How",
+    "start": 2.3,
+    "end": 2.36,
+    "token": "@how",
+    "speaker": "narrator",
+    "lineId": "ln-350c30",
+    "sceneId": 1
+  },
+  {
+    "word": "Meet",
+    "start": 3.095,
+    "end": 3.155,
+    "token": "@meet",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "the",
+    "start": 3.155,
+    "end": 3.255,
+    "token": "@the",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "eucalyptus",
+    "start": 3.255,
+    "end": 3.855,
+    "token": "@eucalyptus",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "a",
+    "start": 4.095,
+    "end": 4.315,
+    "token": "@a",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "tree",
+    "start": 4.315,
+    "end": 4.515,
+    "token": "@tree#2",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "that",
+    "start": 4.515,
+    "end": 4.735,
+    "token": "@that",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "reacts",
+    "start": 4.735,
+    "end": 5.055,
+    "token": "@reacts",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "to",
+    "start": 5.055,
+    "end": 5.335,
+    "token": "@to",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "underground",
+    "start": 5.335,
+    "end": 5.755,
+    "token": "@underground",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "gas",
+    "start": 5.755,
+    "end": 6.155,
+    "token": "@gas",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "shifts",
+    "start": 6.155,
+    "end": 6.615,
+    "token": "@shifts",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "days",
+    "start": 6.615,
+    "end": 6.995,
+    "token": "@days",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "before",
+    "start": 6.995,
+    "end": 7.435,
+    "token": "@before",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "a",
+    "start": 7.435,
+    "end": 7.635,
+    "token": "@a#2",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "quake",
+    "start": 7.635,
+    "end": 7.795,
+    "token": "@quake",
+    "speaker": "narrator",
+    "lineId": "ln-f4396a",
+    "sceneId": 2
+  },
+  {
+    "word": "It\u2019s",
+    "start": 8.39,
+    "end": 8.55,
+    "token": "@its",
+    "speaker": "narrator",
+    "lineId": "ln-b61916",
+    "sceneId": 3
+  },
+  {
+    "word": "not",
+    "start": 8.55,
+    "end": 8.65,
+    "token": "@not",
+    "speaker": "narrator",
+    "lineId": "ln-b61916",
+    "sceneId": 3
+  },
+  {
+    "word": "magic",
+    "start": 8.65,
+    "end": 8.95,
+    "token": "@magic",
+    "speaker": "narrator",
+    "lineId": "ln-b61916",
+    "sceneId": 3
+  },
+  {
+    "word": "it\u2019s",
+    "start": 9.27,
+    "end": 9.55,
+    "token": "@its#2",
+    "speaker": "narrator",
+    "lineId": "ln-b61916",
+    "sceneId": 3
+  },
+  {
+    "word": "resin",
+    "start": 9.55,
+    "end": 9.69,
+    "token": "@resin",
+    "speaker": "narrator",
+    "lineId": "ln-b61916",
+    "sceneId": 3
+  },
+  {
+    "word": "The",
+    "start": 10.57,
+    "end": 10.63,
+    "token": "@the#2",
+    "speaker": "narrator",
+    "lineId": "ln-b61916",
+    "sceneId": 3
+  },
+  {
+    "word": "sap",
+    "start": 10.63,
+    "end": 10.81,
+    "token": "@sap",
+    "speaker": "narrator",
+    "lineId": "ln-b61916",
+    "sceneId": 3
+  },
+  {
+    "word": "flow",
+    "start": 10.81,
+    "end": 11.07,
+    "token": "@flow",
+    "speaker": "narrator",
+    "lineId": "ln-b61916",
+    "sceneId": 3
+  },
+  {
+    "word": "spikes",
+    "start": 11.07,
+    "end": 11.41,
+    "token": "@spikes",
+    "speaker": "narrator",
+    "lineId": "ln-b61916",
+    "sceneId": 3
+  },
+  {
+    "word": "before",
+    "start": 11.41,
+    "end": 11.93,
+    "token": "@before#2",
+    "speaker": "narrator",
+    "lineId": "ln-b61916",
+    "sceneId": 3
+  },
+  {
+    "word": "magnitude-5+",
+    "start": 11.93,
+    "end": 12.35,
+    "token": "@magnitude5",
+    "speaker": "narrator",
+    "lineId": "ln-b61916",
+    "sceneId": 3
+  },
+  {
+    "word": "quakes",
+    "start": 13.11,
+    "end": 13.53,
+    "token": "@quakes",
+    "speaker": "narrator",
+    "lineId": "ln-b61916",
+    "sceneId": 3
+  },
+  {
+    "word": "Researchers",
+    "start": 14.115,
+    "end": 14.315,
+    "token": "@researchers",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "in",
+    "start": 14.315,
+    "end": 14.715,
+    "token": "@in",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "Japan",
+    "start": 14.715,
+    "end": 14.915,
+    "token": "@japan",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "logged",
+    "start": 14.915,
+    "end": 15.335,
+    "token": "@logged",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "this",
+    "start": 15.335,
+    "end": 15.635,
+    "token": "@this#2",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "the",
+    "start": 16.075,
+    "end": 16.135,
+    "token": "@the#3",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "tree\u2019s",
+    "start": 16.135,
+    "end": 16.335,
+    "token": "@trees",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "sap",
+    "start": 16.335,
+    "end": 16.615,
+    "token": "@sap#2",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "acts",
+    "start": 16.615,
+    "end": 16.935,
+    "token": "@acts",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "like",
+    "start": 16.935,
+    "end": 17.155,
+    "token": "@like",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "a",
+    "start": 17.155,
+    "end": 17.255,
+    "token": "@a#3",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "natural",
+    "start": 17.255,
+    "end": 17.675,
+    "token": "@natural",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "seismometer",
+    "start": 17.675,
+    "end": 18.275,
+    "token": "@seismometer",
+    "speaker": "narrator",
+    "lineId": "ln-1430d6",
+    "sceneId": 4
+  },
+  {
+    "word": "But",
+    "start": 18.85,
+    "end": 18.91,
+    "token": "@but",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "why",
+    "start": 18.91,
+    "end": 19.15,
+    "token": "@why",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "Subtle",
+    "start": 20.21,
+    "end": 20.43,
+    "token": "@subtle",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "gas",
+    "start": 20.43,
+    "end": 20.75,
+    "token": "@gas#2",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "pressure",
+    "start": 20.75,
+    "end": 21.01,
+    "token": "@pressure",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "changes",
+    "start": 21.01,
+    "end": 21.51,
+    "token": "@changes",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "trigger",
+    "start": 21.51,
+    "end": 21.83,
+    "token": "@trigger",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "the",
+    "start": 21.83,
+    "end": 22.07,
+    "token": "@the#4",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "resin",
+    "start": 22.07,
+    "end": 22.25,
+    "token": "@resin#2",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "flow",
+    "start": 22.25,
+    "end": 22.51,
+    "token": "@flow#2",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "a",
+    "start": 22.99,
+    "end": 23.05,
+    "token": "@a#4",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "silent",
+    "start": 23.05,
+    "end": 23.29,
+    "token": "@silent",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "scream",
+    "start": 23.29,
+    "end": 23.71,
+    "token": "@scream",
+    "speaker": "narrator",
+    "lineId": "ln-52ef15",
+    "sceneId": 5
+  },
+  {
+    "word": "Plants",
+    "start": 24.585,
+    "end": 24.645,
+    "token": "@plants",
+    "speaker": "narrator",
+    "lineId": "ln-6cc84d",
+    "sceneId": 6
+  },
+  {
+    "word": "can\u2019t",
+    "start": 24.645,
+    "end": 24.845,
+    "token": "@cant",
+    "speaker": "narrator",
+    "lineId": "ln-6cc84d",
+    "sceneId": 6
+  },
+  {
+    "word": "run",
+    "start": 24.845,
+    "end": 25.025,
+    "token": "@run",
+    "speaker": "narrator",
+    "lineId": "ln-6cc84d",
+    "sceneId": 6
+  },
+  {
+    "word": "but",
+    "start": 25.425,
+    "end": 25.645,
+    "token": "@but#2",
+    "speaker": "narrator",
+    "lineId": "ln-6cc84d",
+    "sceneId": 6
+  },
+  {
+    "word": "they",
+    "start": 25.645,
+    "end": 25.905,
+    "token": "@they",
+    "speaker": "narrator",
+    "lineId": "ln-6cc84d",
+    "sceneId": 6
+  },
+  {
+    "word": "can",
+    "start": 25.905,
+    "end": 26.065,
+    "token": "@can",
+    "speaker": "narrator",
+    "lineId": "ln-6cc84d",
+    "sceneId": 6
+  },
+  {
+    "word": "warn",
+    "start": 26.065,
+    "end": 26.305,
+    "token": "@warn",
+    "speaker": "narrator",
+    "lineId": "ln-6cc84d",
+    "sceneId": 6
+  },
+  {
+    "word": "us",
+    "start": 26.305,
+    "end": 26.545,
+    "token": "@us",
+    "speaker": "narrator",
+    "lineId": "ln-6cc84d",
+    "sceneId": 6
+  },
+  {
+    "word": "if",
+    "start": 26.545,
+    "end": 27.185,
+    "token": "@if",
+    "speaker": "narrator",
+    "lineId": "ln-6cc84d",
+    "sceneId": 6
+  },
+  {
+    "word": "we\u2019re",
+    "start": 27.185,
+    "end": 27.425,
+    "token": "@were",
+    "speaker": "narrator",
+    "lineId": "ln-6cc84d",
+    "sceneId": 6
+  },
+  {
+    "word": "listening",
+    "start": 27.425,
+    "end": 27.645,
+    "token": "@listening",
+    "speaker": "narrator",
+    "lineId": "ln-6cc84d",
+    "sceneId": 6
+  }
+]

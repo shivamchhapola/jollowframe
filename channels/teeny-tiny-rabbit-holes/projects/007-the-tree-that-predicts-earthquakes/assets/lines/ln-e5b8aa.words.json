@@ -1,0 +1,42 @@
+[
+  {
+    "word": "That",
+    "start": 0.19,
+    "end": 0.25
+  },
+  {
+    "word": "stress",
+    "start": 0.25,
+    "end": 0.51
+  },
+  {
+    "word": "forces",
+    "start": 0.51,
+    "end": 1.09
+  },
+  {
+    "word": "sap",
+    "start": 1.09,
+    "end": 1.53
+  },
+  {
+    "word": "out",
+    "start": 1.53,
+    "end": 1.93
+  },
+  {
+    "word": "of",
+    "start": 1.93,
+    "end": 2.05
+  },
+  {
+    "word": "the",
+    "start": 2.05,
+    "end": 2.15
+  },
+  {
+    "word": "bark",
+    "start": 2.15,
+    "end": 2.33
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "word": "It\u2019s",
+    "start": 0.1,
+    "end": 0.34
+  },
+  {
+    "word": "not",
+    "start": 0.34,
+    "end": 0.44
+  },
+  {
+    "word": "magic",
+    "start": 0.44,
+    "end": 0.66
+  },
+  {
+    "word": "It\u2019s",
+    "start": 1.28,
+    "end": 1.56
+  },
+  {
+    "word": "physics",
+    "start": 1.56,
+    "end": 1.74
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "word": "Before",
+    "start": 0.3,
+    "end": 0.36
+  },
+  {
+    "word": "a",
+    "start": 0.36,
+    "end": 0.48
+  },
+  {
+    "word": "quake",
+    "start": 0.48,
+    "end": 0.64
+  },
+  {
+    "word": "underground",
+    "start": 1.06,
+    "end": 1.46
+  },
+  {
+    "word": "gas",
+    "start": 1.46,
+    "end": 1.9
+  },
+  {
+    "word": "pressure",
+    "start": 1.9,
+    "end": 2.16
+  },
+  {
+    "word": "shifts",
+    "start": 2.16,
+    "end": 2.66
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "word": "Researchers",
+    "start": 0.04,
+    "end": 0.24
+  },
+  {
+    "word": "in",
+    "start": 0.24,
+    "end": 0.64
+  },
+  {
+    "word": "Japan",
+    "start": 0.64,
+    "end": 0.84
+  },
+  {
+    "word": "logged",
+    "start": 0.84,
+    "end": 1.26
+  },
+  {
+    "word": "this",
+    "start": 1.26,
+    "end": 1.56
+  },
+  {
+    "word": "the",
+    "start": 2.0,
+    "end": 2.06
+  },
+  {
+    "word": "tree\u2019s",
+    "start": 2.06,
+    "end": 2.26
+  },
+  {
+    "word": "sap",
+    "start": 2.26,
+    "end": 2.54
+  },
+  {
+    "word": "acts",
+    "start": 2.54,
+    "end": 2.86
+  },
+  {
+    "word": "like",
+    "start": 2.86,
+    "end": 3.08
+  },
+  {
+    "word": "a",
+    "start": 3.08,
+    "end": 3.18
+  },
+  {
+    "word": "natural",
+    "start": 3.18,
+    "end": 3.6
+  },
+  {
+    "word": "seismometer",
+    "start": 3.6,
+    "end": 4.2
+  }
+]

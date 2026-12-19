@@ -3,17 +3,18 @@ name: narration-av-blueprint
 description: >-
   Jollowframe's canonical Stage 2 + Stage 3 skill bridging short-form scriptwriting
   (WATCH, video-hook-writer, youtube-shorts, SCENE, BEATS, comments-decide-horror-comedy)
-  to concrete local production specs: line-by-line narration with Kokoro ONNX voice casting,
+  to concrete production specs: line-by-line narration with multi-engine TTS voice casting
+  (Gemini TTS #1 batched, Qwen3-TTS 1.7B Q5_K #2 local GPU, Kokoro ONNX #3 local CPU, Edge TTS #4 cloud),
   FFmpeg voice FX presets, music/ambience ducking + silence drops, SFX cue sheets, and
   GiveMotion visual direction (subject-matched palette, built-in fonts, per-scene shot list,
   @word caption specs). Enforces strict fact-grounding and anti-slop lint rules.
-version: 1.0.0
+version: 1.1.0
 ---
 
 # narration-av-blueprint
 
-Jollowframe's production bridge between a promoted concept (`video.json`) and future automated
-audio generation (Stage 4: Kokoro ONNX + FFmpeg + faster-whisper) and video rendering
+Jollowframe's production bridge between a promoted concept (`video.json`) and automated
+audio generation (Stage 4: Gemini TTS / Qwen3-TTS GPU / Kokoro ONNX / Edge TTS + FFmpeg + faster-whisper) and video rendering
 (Stage 5: GiveMotion HTML/CSS/JS/SVG).
 
 ## Stage 2: Script & Narration Craft (Text-First)
@@ -31,7 +32,8 @@ Deliver 3–5 labeled hook variants using distinct formulas from `video-hook-wri
 - **Frame 0 is already in motion:** Never open on black frames, logos, slow zooms, greetings ("Hey guys"), "Did you know...", or "In this video...".
 
 ### 3. Pacing & Retention Math
-- **WPM calibration:** Kokoro ONNX narration at `speed: 1.12–1.18` speaks roughly **160–175 WPM** (~2.7–2.9 words/sec, excluding pauses). At `speed: 1.00`, ~145–155 WPM.
+- **WPM calibration:** Narration at `speed: 1.12–1.18` speaks roughly **160–175 WPM** (~2.7–2.9 words/sec, excluding pauses). At `speed: 1.00`, ~145–155 WPM.
+- **Clean spoken text (no SSML or inline stage tags):** Never embed `<break>`, `[sigh]`, `[laugh]`, or `(whispering)` inside `text`. Express performance via `delivery` (`normal|deadpan|excited|whisper|ominous|sarcastic`) and `directionNote` (a short vocal acting cue), and control animation/comedy timing via `leadInSec` (`0` default; `0.3–1.2s` when a visual needs to land before speech) and `pauseAfterSec`.
 - **Short-form targets:**
   - Punchy Explainer: 28–45s (~75–120 words, 8–12 lines).
   - Serialized Horror-Comedy Episode: 35–55s (~90–135 words, 9–13 lines).
@@ -50,12 +52,20 @@ Deliver 3–5 labeled hook variants using distinct formulas from `video-hook-wri
 
 ## Stage 3: AV Production Blueprint (Machine-Readable Spec)
 
-### 1. Voice Casting & Audio Engine (Kokoro ONNX Local)
-Installed English voices on this workstation:
-- American male: `am_adam`, `am_echo`, `am_eric`, `am_fenrir`, `am_liam`, `am_michael`, `am_onyx`, `am_puck`
-- British male: `bm_daniel`, `bm_fable`, `bm_george`, `bm_lewis`
-- American female: `af_alloy`, `af_aoede`, `af_bella`, `af_heart`, `af_jessica`, `af_kore`, `af_nicole`, `af_nova`, `af_river`, `af_sarah`, `af_sky`
-- British female: `bf_alice`, `bf_emma`, `bf_isabella`, `bf_lily`
+### 1. Voice Casting & Audio Engine (Multi-Engine Priority Order)
+Use engines in priority order; keep speakers sharing a voice on the **same** `engine` + `voiceId` so `gemini-tts` automatically batches them into **1 API call per video** (preserving free RPD quota). Use `fxPreset` (e.g., `whisper_close_mic`) for a character's whisper variant rather than inventing a second voice unnecessarily.
+
+1. **`gemini-tts` (#1 Cloud Expressive · Default, supports `instructions` + 1-call batching):**
+   `google/gemini-3.8-flash-lite-tts` — voices: `Puck`, `Charon`, `Kore`, `Fenrir`, `Aoede`, `Orus`, `Zephyr`, `Leda`, `Algenib`, `Sulafat`.
+2. **`qwen3-tts` (#2 Local RTX 3050 GPU · `qwen3-tts-1.7b:q5_k`, supports `instructions`):**
+   voices: `ryan`, `aiden`, `dylan`, `eric`, `serena`, `vivian`, `ono_anna`, `sohee`, `uncle_fu`.
+3. **`kokoro-onnx` (#3 Fast Local CPU · no emotion instructions):**
+   - American male: `am_adam`, `am_echo`, `am_eric`, `am_fenrir`, `am_liam`, `am_michael`, `am_onyx`, `am_puck`
+   - British male: `bm_daniel`, `bm_fable`, `bm_george`, `bm_lewis`
+   - American female: `af_alloy`, `af_aoede`, `af_bella`, `af_heart`, `af_jessica`, `af_kore`, `af_nicole`, `af_nova`, `af_river`, `af_sarah`, `af_sky`
+   - British female: `bf_alice`, `bf_emma`, `bf_isabella`, `bf_lily`
+4. **`edge-tts` (#4 Free Cloud Backup):**
+   `en-US-AndrewMultilingualNeural`, `en-US-ChristopherNeural`, `en-US-BrianMultilingualNeural`, `en-US-AvaMultilingualNeural`, `en-US-EmmaMultilingualNeural`, `en-GB-RyanNeural`, `en-GB-SoniaNeural`.
 
 Standard FFmpeg voice FX presets:
 - `clean_warm`: `loudnorm=I=-16:TP=-1.5:LRA=7` (default explainer host)
@@ -67,8 +77,8 @@ Target master loudness: `-16 LUFS` (`TP=-1.5`, `LRA=7`), `48kHz` mono WAV + `192
 
 ### 2. Audio Hierarchy (Music / Ambience + SFX)
 Priority order: **Voiceover → Key SFX → Music/Ambience**.
-- **Music/Ambience:** Duck to `0.18–0.28` under speech (`data-duck`). Include **one intentional silence/drop cue** right before the twist, punchline, or entity line (`0.45–1.05s` drop to `0.08`).
-- **SFX:** Keep lean (4–6 intentional cues per Short). Tie every SFX to a `lineIndex` and exact `triggerWord` (`@token` compatible with GiveMotion `data-start="@word"`). Categories: `impact`, `transition`, `foley`, `ui`, `comedic`, `sting`.
+- **Music/Ambience:** Modes: `procedural_groove` (SoundFont `GeneralUser-GS.sf2` groove with Marimba/Pad/Bass/drums + DSP fallback), `soundfont_cinematic` (dark/dramatic Strings + E-Piano), `ambient_bed` (Brownian rain + hum + soft strings), `none`. Always supply `bpm`, `musicalKey`, `chordProgression` (e.g. `Dm -> C -> Bb -> A7`), and `mood`. Duck to `0.18–0.28` under speech (`data-duck`). Include **one intentional silence/drop cue** right before the twist, punchline, or entity line (`0.45–1.05s` drop to `0.08`).
+- **SFX:** Keep lean (4–6 intentional cues per Short). Tie every SFX to a `lineIndex` and exact `triggerWord` (`@token` compatible with GiveMotion `data-start="@word"`). Categories: `impact`, `transition`, `foley`, `ui`, `comedic`, `sting`. Prefer concrete nouns that match our local CC0 library (`door`, `creak`, `book`, `page`, `glass`, `metal`, `wood`, `punch`, `footstep`, `cloth`, `bell`, `click`, `switch`, `glitch`, `confirmation`, `scroll`, `whoosh`, `pluck`, `scratch`).
 
 ### 3. Visual Direction (GiveMotion Ready)
 - **Subject-matched palette:** NEVER reuse a default dark-blue palette across unrelated topics. Match mood to subject (e.g., medieval parchment/crimson for 1518 Strasbourg; volcanic obsidian/amber for physics; fluorescent teal/acid-lime for 3 AM gas station; deep abyssal navy/cyan only for ocean/space).

@@ -6,6 +6,8 @@
 	import BookOpen from '@lucide/svelte/icons/book-open';
 	import ShieldCheck from '@lucide/svelte/icons/shield-check';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import Lock from '@lucide/svelte/icons/lock';
+	import LockOpen from '@lucide/svelte/icons/lock-open';
 	import * as Card from '$lib/components/ui/card';
 	import { Button } from '$lib/components/ui/button';
 	import { Badge } from '$lib/components/ui/badge';
@@ -25,6 +27,7 @@
 		researchError = null,
 		researchProvider = null,
 		onResearch,
+		onToggleLock,
 		onNextStep,
 		onDirty
 	}: {
@@ -42,11 +45,13 @@
 		researchError?: string | null;
 		researchProvider?: string | null;
 		onResearch: (query: string) => void | Promise<void>;
+		onToggleLock: () => void | Promise<void>;
 		onNextStep: () => void;
 		onDirty: () => void;
 	} = $props();
 
 	let newSourceInput = $state('');
+	let isLocked = $derived(Boolean(doc.brief.locked));
 
 	function addManualSource() {
 		const trimmed = newSourceInput.trim();
@@ -92,18 +97,39 @@
 	<!-- Left: Brief & Creative Directives -->
 	<div class="flex flex-col gap-6 lg:col-span-7">
 		<Card.Root>
-			<Card.Header class="pb-4">
-				<Card.Title class="text-base">Video Brief</Card.Title>
-				<Card.Description class="text-xs">
-					Every change here feeds directly into Script & Narration and the AV Blueprint.
-				</Card.Description>
+			<Card.Header class="flex-row flex-wrap items-start justify-between gap-3 pb-4">
+				<div>
+					<Card.Title class="text-base">Video Brief</Card.Title>
+					<Card.Description class="text-xs">
+						Every change here feeds directly into Script & Narration and the AV Blueprint.
+					</Card.Description>
+				</div>
+				<Button
+					variant={isLocked ? 'secondary' : 'outline'}
+					size="sm"
+					onclick={onToggleLock}
+				>
+					{#if isLocked}
+						<Lock data-icon="inline-start" aria-hidden="true" class="text-success" />
+						Concept Locked (Unlock)
+					{:else}
+						<LockOpen data-icon="inline-start" aria-hidden="true" />
+						Lock Concept
+					{/if}
+				</Button>
 			</Card.Header>
 			<Card.Content class="flex flex-col gap-4">
+				{#if isLocked}
+					<Alert variant="info" class="py-2 text-xs">
+						Concept is locked. Unlock to edit — changing the brief flags existing Script & downstream stages as <strong>Out of sync</strong> without deleting your work.
+					</Alert>
+				{/if}
 				<div class="flex flex-col gap-1.5">
 					<Label for="brief-title">Working Title</Label>
 					<Input
 						id="brief-title"
 						bind:value={doc.brief.title}
+						disabled={isLocked}
 						oninput={onDirty}
 						placeholder="e.g. The Summer an Entire City Couldn't Stop Dancing"
 					/>
@@ -114,6 +140,7 @@
 					<Textarea
 						id="brief-subject"
 						bind:value={doc.brief.subject}
+						disabled={isLocked}
 						oninput={onDirty}
 						rows={4}
 						placeholder="Core phenomenon, story beat, or verified premise..."
@@ -126,6 +153,7 @@
 						<Input
 							id="brief-angle"
 							bind:value={doc.brief.angle}
+							disabled={isLocked}
 							oninput={onDirty}
 							placeholder="e.g. Medieval bureaucrats cure dancing with more dancing"
 						/>
@@ -135,6 +163,7 @@
 						<Input
 							id="brief-narrator"
 							bind:value={doc.brief.narratorProfile}
+							disabled={isLocked}
 							oninput={onDirty}
 							placeholder="curious-science-host"
 						/>
@@ -149,6 +178,7 @@
 							type="number"
 							min="15"
 							max="180"
+							disabled={isLocked}
 							value={String(doc.brief.targetDurationSec)}
 							oninput={(e) => {
 								const v = Number((e.currentTarget as HTMLInputElement).value);
@@ -163,6 +193,7 @@
 						<label class="flex cursor-pointer items-center gap-2.5 text-sm">
 							<Checkbox
 								bind:checked={doc.brief.hasHumor}
+								disabled={isLocked}
 								onchange={onDirty}
 							/>
 							<span class="font-medium text-foreground">Include dry / sharp humor</span>
@@ -177,6 +208,7 @@
 					<Textarea
 						id="brief-directives"
 						bind:value={doc.brief.customDirectives}
+						disabled={isLocked}
 						oninput={onDirty}
 						rows={3}
 						placeholder="Steer tone, pacing, banned jokes, specific facts to include, or visual motifs..."
@@ -231,6 +263,7 @@
 						<Input
 							id="winning-vote"
 							bind:value={doc.brief.winningVote}
+							disabled={isLocked}
 							oninput={onDirty}
 							placeholder="e.g. Option B — hand over two free hot dogs"
 						/>

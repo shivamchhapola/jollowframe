@@ -1,0 +1,27 @@
+[
+  {
+    "word": "This",
+    "start": 0.0,
+    "end": 0.1
+  },
+  {
+    "word": "tree",
+    "start": 0.1,
+    "end": 0.4
+  },
+  {
+    "word": "predicts",
+    "start": 0.4,
+    "end": 0.84
+  },
+  {
+    "word": "earthquakes",
+    "start": 0.84,
+    "end": 1.22
+  },
+  {
+    "word": "How",
+    "start": 2.12,
+    "end": 2.18
+  }
+]

@@ -1,7 +1,7 @@
 {
   "id": "007-the-tree-that-predicts-earthquakes",
   "channel": "teeny-tiny-rabbit-holes",
-  "status": "scripted",
+  "status": "audio_ready",
   "topic": {
     "title_working": "The Tree That Predicts Earthquakes",
     "subject": "A species of eucalyptus exudes resin days before a seismic event, reacting to subtle shifts in underground gas pressure. Researchers have logged a statistically significant spike in sap flow preceding magnitude‑5+ quakes in Japan.",
@@ -18,8 +18,8 @@
     "genre_or_style": "2d-vector"
   },
   "content": {
-    "script": "This tree bleeds days before the ground shakes. In Japan, researchers logged a strange pattern. Eucalyptus resin spikes right before a magnitude-five quake. The roots sense subtle shifts in underground gas pressure. The tree isn't predicting the quake. It’s reacting to the stress already breaking the soil. So the tree isn’t a crystal ball. So when the leaves start weeping? The ground is already cracking.",
-    "target_duration_sec": 25.2,
+    "script": "This tree predicts earthquakes. How? Meet the eucalyptus—a tree that reacts to underground gas shifts days before a quake. It’s not magic—it’s resin. The sap flow spikes before magnitude-5+ quakes. Researchers in Japan logged this—the tree’s sap acts like a natural seismometer. But why? Subtle gas pressure changes trigger the resin flow—a silent scream. Plants can’t run, but they can warn us—if we’re listening.",
+    "target_duration_sec": 28.925,
     "has_humor": true
   },
   "technical": {

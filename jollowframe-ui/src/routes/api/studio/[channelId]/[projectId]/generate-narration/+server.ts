@@ -13,10 +13,13 @@ export const POST: RequestHandler = async ({ params, request }) => {
 		const scope =
 			body?.scope === 'hooks' || body?.scope === 'ending' ? body.scope : 'full';
 		const model = typeof body?.model === 'string' ? body.model : undefined;
+		const extraPrompt =
+			typeof body?.extraPrompt === 'string' ? body.extraPrompt.trim().slice(0, 800) : undefined;
 		const res = await generateNarrationStage(params.channelId, params.projectId, {
 			doc,
 			scope,
-			model
+			model,
+			extraPrompt
 		});
 		return json(res, { status: res.ok ? 200 : 400 });
 	} catch (err) {

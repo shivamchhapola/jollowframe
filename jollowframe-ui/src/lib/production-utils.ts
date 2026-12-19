@@ -7,6 +7,7 @@ import type {
 	NarrationLine,
 	ProductionDocument,
 	ScriptLintIssue,
+	TtsEngineId,
 	VoiceFxPreset
 } from '$lib/types/production';
 
@@ -39,6 +40,65 @@ export const INSTALLED_KOKORO_VOICES: Array<{ id: string; label: string; group: 
 	{ id: 'bf_isabella', label: 'bf_isabella — Calm Storytelling (UK F)', group: 'British Female' },
 	{ id: 'bf_lily', label: 'bf_lily — Dry Playful (UK F)', group: 'British Female' }
 ];
+
+export const GEMINI_TTS_MODELS: Array<{ id: string; label: string }> = [
+	{ id: 'google/gemini-3.8-flash-lite-tts', label: 'Gemini 3.8 Flash-Lite TTS (Supports style instructions)' },
+	{ id: 'google/gemini-2.5-flash-preview-tts', label: 'Gemini 2.5 Flash Preview TTS' }
+];
+
+export const GEMINI_TTS_VOICES: Array<{ id: string; label: string; group: string }> = [
+	{ id: 'Puck', label: 'Puck — Upbeat, witty, conversational', group: 'Gemini Expressive' },
+	{ id: 'Charon', label: 'Charon — Informative, deep, steady', group: 'Gemini Expressive' },
+	{ id: 'Kore', label: 'Kore — Firm, clear narrator', group: 'Gemini Expressive' },
+	{ id: 'Fenrir', label: 'Fenrir — Excitable, punchy energy', group: 'Gemini Expressive' },
+	{ id: 'Aoede', label: 'Aoede — Breezy, natural storytelling', group: 'Gemini Expressive' },
+	{ id: 'Orus', label: 'Orus — Crisp, grounded deadpan', group: 'Gemini Expressive' },
+	{ id: 'Zephyr', label: 'Zephyr — Bright, warm host', group: 'Gemini Expressive' },
+	{ id: 'Leda', label: 'Leda — Youthful, agile delivery', group: 'Gemini Expressive' },
+	{ id: 'Algenib', label: 'Algenib — Gravelly, eerie / monster', group: 'Gemini Expressive' },
+	{ id: 'Sulafat', label: 'Sulafat — Warm, smooth documentary', group: 'Gemini Expressive' }
+];
+
+export const EDGE_TTS_VOICES: Array<{ id: string; label: string; group: string }> = [
+	{ id: 'en-US-AndrewMultilingualNeural', label: 'Andrew (US M) — Natural clerk / host', group: 'Edge Neural' },
+	{ id: 'en-US-ChristopherNeural', label: 'Christopher (US M) — Deep / entity', group: 'Edge Neural' },
+	{ id: 'en-US-BrianMultilingualNeural', label: 'Brian (US M) — Warm explainer', group: 'Edge Neural' },
+	{ id: 'en-US-AvaMultilingualNeural', label: 'Ava (US F) — Expressive host', group: 'Edge Neural' },
+	{ id: 'en-US-EmmaMultilingualNeural', label: 'Emma (US F) — Friendly narrator', group: 'Edge Neural' },
+	{ id: 'en-GB-RyanNeural', label: 'Ryan (UK M) — Dry British', group: 'Edge Neural' },
+	{ id: 'en-GB-SoniaNeural', label: 'Sonia (UK F) — Crisp British', group: 'Edge Neural' }
+];
+
+export const QWEN_TTS_MODELS: Array<{ id: string; label: string }> = [
+	{ id: 'qwen3-tts-1.7b:q5_k', label: 'Qwen3-TTS 1.7B Q5_K (Local GPU · 1.57 GB · Emotion instructions)' }
+];
+
+export const QWEN_TTS_VOICES: Array<{ id: string; label: string; group: string }> = [
+	{ id: 'ryan', label: 'ryan — Clear expressive host (EN M)', group: 'Qwen3 Local' },
+	{ id: 'aiden', label: 'aiden — Calm conversational (EN M)', group: 'Qwen3 Local' },
+	{ id: 'dylan', label: 'dylan — Grounded natural (M)', group: 'Qwen3 Local' },
+	{ id: 'eric', label: 'eric — Deep narrative (M)', group: 'Qwen3 Local' },
+	{ id: 'serena', label: 'serena — Warm clear host (F)', group: 'Qwen3 Local' },
+	{ id: 'vivian', label: 'vivian — Crisp direct (F)', group: 'Qwen3 Local' },
+	{ id: 'ono_anna', label: 'ono_anna — Soft character (F)', group: 'Qwen3 Local' },
+	{ id: 'sohee', label: 'sohee — Bright expressive (F)', group: 'Qwen3 Local' },
+	{ id: 'uncle_fu', label: 'uncle_fu — Older gravelly character (M)', group: 'Qwen3 Local' }
+];
+
+export function voicesForEngine(engine: TtsEngineId): Array<{ id: string; label: string; group: string }> {
+	if (engine === 'gemini-tts') return GEMINI_TTS_VOICES;
+	if (engine === 'qwen3-tts') return QWEN_TTS_VOICES;
+	if (engine === 'edge-tts') return EDGE_TTS_VOICES;
+	return INSTALLED_KOKORO_VOICES;
+}
+
+export function defaultVoiceForEngine(engine: TtsEngineId, speakerId = ''): string {
+	const isEntity = speakerId.toLowerCase().includes('entity');
+	if (engine === 'gemini-tts') return isEntity ? 'Algenib' : 'Puck';
+	if (engine === 'qwen3-tts') return isEntity ? 'eric' : 'ryan';
+	if (engine === 'edge-tts') return isEntity ? 'en-US-ChristopherNeural' : 'en-US-AndrewMultilingualNeural';
+	return isEntity ? 'am_onyx' : 'am_michael';
+}
 
 export const VOICE_FX_PRESETS: Record<VoiceFxPreset, { label: string; filter: string; description: string }> = {
 	clean_warm: {
@@ -107,10 +167,10 @@ export function formatSec(sec: number): string {
 	return `${String(mins).padStart(2, '0')}:${rem.toFixed(1).padStart(4, '0')}`;
 }
 
-export function computeScriptMetrics(lines: NarrationLine[]): ComputedScriptMetrics {
+export function computeScriptMetrics(lines: NarrationLine[], outroHoldSec = 0.6): ComputedScriptMetrics {
 	const BASE_WPM = 152; // Kokoro ONNX measured baseline at speed=1.0
 	const LEAD_IN_SEC = 0.18;
-	const TAIL_SEC = 0.5;
+	const TAIL_SEC = Math.max(0.1, Math.min(8, Number(outroHoldSec) || 0.6));
 
 	let cursor = LEAD_IN_SEC;
 	let totalWords = 0;
@@ -123,9 +183,11 @@ export function computeScriptMetrics(lines: NarrationLine[]): ComputedScriptMetr
 		const line = lines[i];
 		const wc = countWords(line.text);
 		const speed = Math.max(0.65, Math.min(1.6, Number(line.speed) || 1.14));
-		const pause = Math.max(0, Math.min(3, Number(line.pauseAfterSec ?? 0.24)));
+		const leadIn = Math.max(0, Math.min(6, Number(line.leadInSec ?? 0)));
+		const pause = Math.max(0, Math.min(6, Number(line.pauseAfterSec ?? 0.24)));
 		const speakDurSec = wc > 0 ? Math.max(0.45, (wc / ((BASE_WPM * speed) / 60))) : 0;
 
+		cursor += leadIn;
 		const startSec = Number(cursor.toFixed(2));
 		const endSec = Number((cursor + speakDurSec).toFixed(2));
 		cursor = endSec + pause;
@@ -238,6 +300,67 @@ export const PLACEHOLDER_SOURCES = new Set([
 
 export function isPlaceholderSource(source: string): boolean {
 	return PLACEHOLDER_SOURCES.has((source || '').trim().toLowerCase());
+}
+
+function shortStableHash(input: string): string {
+	// Deterministic 32-bit FNV-1a hex hash (isomorphic for browser + Node)
+	let h = 0x811c9dc5;
+	for (let i = 0; i < input.length; i++) {
+		h ^= input.charCodeAt(i);
+		h = Math.imul(h, 0x01000193);
+	}
+	return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+export function computeBriefHash(brief: ProductionDocument['brief']): string {
+	const sources = [...(brief.verifiedSources || [])]
+		.map((s) => s.trim())
+		.filter(Boolean)
+		.sort();
+	return shortStableHash(
+		JSON.stringify({
+			title: (brief.title || '').trim(),
+			subject: (brief.subject || '').trim(),
+			angle: (brief.angle || '').trim(),
+			format: brief.format,
+			targetDurationSec: Number(brief.targetDurationSec || 40),
+			hasHumor: Boolean(brief.hasHumor),
+			winningVote: (brief.winningVote || '').trim(),
+			customDirectives: (brief.customDirectives || '').trim(),
+			verifiedSources: sources
+		})
+	);
+}
+
+export function computeNarrationHash(narration: ProductionDocument['narration']): string {
+	return shortStableHash(
+		JSON.stringify(
+			(narration.lines || []).map((l) => ({
+				id: l.id,
+				sceneId: Number(l.sceneId || 1),
+				role: l.role,
+				speaker: l.speaker,
+				delivery: l.delivery,
+				text: (l.text || '').trim(),
+				onScreenText: (l.onScreenText || '').trim(),
+				speed: Number(l.speed || 1.14).toFixed(2),
+				leadInSec: Number(l.leadInSec ?? 0).toFixed(2),
+				pauseAfterSec: Number(l.pauseAfterSec ?? 0.24).toFixed(2)
+			}))
+		)
+	);
+}
+
+export function isNarrationStale(doc: ProductionDocument): boolean {
+	if (!doc.narration.lines.length) return false;
+	if (!doc.narration.basedOnBriefHash) return false;
+	return doc.narration.basedOnBriefHash !== computeBriefHash(doc.brief);
+}
+
+export function isAvBlueprintStale(doc: ProductionDocument): boolean {
+	if (!doc.avBlueprint.visual.scenes.length) return false;
+	if (!doc.avBlueprint.basedOnNarrationHash) return false;
+	return doc.avBlueprint.basedOnNarrationHash !== computeNarrationHash(doc.narration);
 }
 
 export function lintNarration(
@@ -461,8 +584,9 @@ export function createDefaultAvBlueprint(
 						{
 							speakerId: 'clerk',
 							label: 'Protagonist / Clerk',
-							engine: 'kokoro-onnx',
-							voiceId: 'am_adam',
+							engine: 'gemini-tts',
+							voiceId: 'Puck',
+							geminiModel: 'google/gemini-3.8-flash-lite-tts',
 							baseSpeed: 1.14,
 							fxPreset: 'clean_warm',
 							notes: 'Deadpan relatable tension'
@@ -470,8 +594,9 @@ export function createDefaultAvBlueprint(
 						{
 							speakerId: 'clerk_whisper',
 							label: 'Protagonist (Whisper)',
-							engine: 'kokoro-onnx',
-							voiceId: 'am_adam',
+							engine: 'gemini-tts',
+							voiceId: 'Puck',
+							geminiModel: 'google/gemini-3.8-flash-lite-tts',
 							baseSpeed: 1.1,
 							fxPreset: 'whisper_close_mic',
 							notes: 'Panicked aside'
@@ -479,8 +604,9 @@ export function createDefaultAvBlueprint(
 						{
 							speakerId: 'entity',
 							label: 'Entity / Threat',
-							engine: 'kokoro-onnx',
-							voiceId: 'am_onyx',
+							engine: 'gemini-tts',
+							voiceId: 'Algenib',
+							geminiModel: 'google/gemini-3.8-flash-lite-tts',
 							baseSpeed: 0.9,
 							fxPreset: 'entity_deep_reverb',
 							notes: 'Calm, eerie, low register'
@@ -490,8 +616,9 @@ export function createDefaultAvBlueprint(
 						{
 							speakerId: 'narrator',
 							label: narratorProfile || 'Host Narrator',
-							engine: 'kokoro-onnx',
-							voiceId: 'am_michael',
+							engine: 'gemini-tts',
+							voiceId: 'Puck',
+							geminiModel: 'google/gemini-3.8-flash-lite-tts',
 							baseSpeed: 1.15,
 							fxPreset: 'clean_warm',
 							notes: 'Crisp, curious, slightly witty pacing'

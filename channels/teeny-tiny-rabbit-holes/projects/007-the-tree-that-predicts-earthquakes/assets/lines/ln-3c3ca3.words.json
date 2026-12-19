@@ -1,0 +1,37 @@
+[
+  {
+    "word": "it",
+    "start": 0.08,
+    "end": 0.24
+  },
+  {
+    "word": "might",
+    "start": 0.24,
+    "end": 0.42
+  },
+  {
+    "word": "be",
+    "start": 0.42,
+    "end": 0.58
+  },
+  {
+    "word": "checking",
+    "start": 0.58,
+    "end": 0.76
+  },
+  {
+    "word": "the",
+    "start": 0.76,
+    "end": 1.04
+  },
+  {
+    "word": "fault",
+    "start": 1.04,
+    "end": 1.18
+  },
+  {
+    "word": "lines",
+    "start": 1.18,
+    "end": 1.4
+  }
+]

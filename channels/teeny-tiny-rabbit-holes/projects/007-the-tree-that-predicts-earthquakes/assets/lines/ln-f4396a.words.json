@@ -1,0 +1,77 @@
+[
+  {
+    "word": "Meet",
+    "start": 0.17,
+    "end": 0.23
+  },
+  {
+    "word": "the",
+    "start": 0.23,
+    "end": 0.33
+  },
+  {
+    "word": "eucalyptus",
+    "start": 0.33,
+    "end": 0.93
+  },
+  {
+    "word": "a",
+    "start": 1.17,
+    "end": 1.39
+  },
+  {
+    "word": "tree",
+    "start": 1.39,
+    "end": 1.59
+  },
+  {
+    "word": "that",
+    "start": 1.59,
+    "end": 1.81
+  },
+  {
+    "word": "reacts",
+    "start": 1.81,
+    "end": 2.13
+  },
+  {
+    "word": "to",
+    "start": 2.13,
+    "end": 2.41
+  },
+  {
+    "word": "underground",
+    "start": 2.41,
+    "end": 2.83
+  },
+  {
+    "word": "gas",
+    "start": 2.83,
+    "end": 3.23
+  },
+  {
+    "word": "shifts",
+    "start": 3.23,
+    "end": 3.69
+  },
+  {
+    "word": "days",
+    "start": 3.69,
+    "end": 4.07
+  },
+  {
+    "word": "before",
+    "start": 4.07,
+    "end": 4.51
+  },
+  {
+    "word": "a",
+    "start": 4.51,
+    "end": 4.71
+  },
+  {
+    "word": "quake",
+    "start": 4.71,
+    "end": 4.87
+  }
+]

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Sparkles from '@lucide/svelte/icons/sparkles';
+	import Check from '@lucide/svelte/icons/check';
 	import Lock from '@lucide/svelte/icons/lock';
 	import LockOpen from '@lucide/svelte/icons/lock-open';
 	import Plus from '@lucide/svelte/icons/plus';
@@ -21,10 +22,13 @@
 	import { Spinner } from '$lib/components/ui/spinner';
 	import { Alert } from '$lib/components/ui/alert';
 	import {
+		defaultVoiceForEngine,
 		formatSec,
+		GEMINI_TTS_MODELS,
 		GIVEMOTION_FONTS,
-		INSTALLED_KOKORO_VOICES,
-		VOICE_FX_PRESETS
+		QWEN_TTS_MODELS,
+		VOICE_FX_PRESETS,
+		voicesForEngine
 	} from '$lib/production-utils';
 	import type {
 		CameraMove,
@@ -33,6 +37,7 @@
 		MusicMode,
 		ProductionDocument,
 		SfxCategory,
+		TtsEngineId,
 		VoiceFxPreset
 	} from '$lib/types/production';
 
@@ -45,8 +50,10 @@
 		selectedModel = $bindable('auto'),
 		generatingScope = null,
 		genMessage = null,
+		isStale = false,
 		onDismissMessage,
 		onGenerateBlueprint,
+		onKeepAsIs,
 		onLockScript,
 		onToggleLock,
 		onOpenJson,
@@ -60,19 +67,40 @@
 		selectedModel: string;
 		generatingScope: 'full' | 'hooks' | 'ending' | 'blueprint' | null;
 		genMessage: { ok: boolean; text: string } | null;
+		isStale?: boolean;
 		onDismissMessage?: () => void;
 		onGenerateBlueprint: () => void | Promise<void>;
+		onKeepAsIs?: () => void | Promise<void>;
 		onLockScript?: () => void | Promise<void>;
 		onToggleLock: () => void | Promise<void>;
 		onOpenJson: () => void;
 		onDirty: () => void;
 	} = $props();
 
-	const voiceOptions: SelectOption[] = INSTALLED_KOKORO_VOICES.map((v) => ({
-		value: v.id,
-		label: v.id,
-		description: v.label.split('—')[1]?.trim() || v.group
+	const engineOptions: SelectOption[] = [
+		{ value: 'gemini-tts', label: 'Gemini TTS', description: 'Most expressive · batched 1 RPD/video' },
+		{ value: 'qwen3-tts', label: 'Qwen3-TTS (Local GPU)', description: 'RTX 3050 Vulkan · breaths + emotion' },
+		{ value: 'kokoro-onnx', label: 'Kokoro ONNX', description: 'Unlimited fast local CPU' },
+		{ value: 'edge-tts', label: 'Edge Neural', description: 'Free Microsoft cloud (~0 MB local)' }
+	];
+
+	const geminiModelOptions: SelectOption[] = GEMINI_TTS_MODELS.map((m) => ({
+		value: m.id,
+		label: m.label
 	}));
+
+	const qwenModelOptions: SelectOption[] = QWEN_TTS_MODELS.map((m) => ({
+		value: m.id,
+		label: m.label
+	}));
+
+	function getVoiceOptions(engine: TtsEngineId): SelectOption[] {
+		return voicesForEngine(engine).map((v) => ({
+			value: v.id,
+			label: v.id,
+			description: v.label.split('—')[1]?.trim() || v.group
+		}));
+	}
 
 	const fxOptions: SelectOption[] = (Object.keys(VOICE_FX_PRESETS) as VoiceFxPreset[]).map((k) => ({
 		value: k,
@@ -87,8 +115,9 @@
 	];
 
 	const musicModeOptions: SelectOption[] = [
-		{ value: 'procedural_groove', label: 'Procedural Groove (NumPy)' },
-		{ value: 'ambient_bed', label: 'Ambient Bed / Drone' },
+		{ value: 'procedural_groove', label: 'Groove (SoundFont · DSP fallback)' },
+		{ value: 'soundfont_cinematic', label: 'Cinematic Strings / E-Piano (SoundFont)' },
+		{ value: 'ambient_bed', label: 'Ambient Bed (Brownian + Strings)' },
 		{ value: 'none', label: 'No Music' }
 	];
 
@@ -283,6 +312,34 @@
 		</Card.Content>
 	</Card.Root>
 
+	{#if isStale}
+		<Alert variant="warning" class="text-xs">
+			<div class="flex flex-wrap items-center justify-between gap-3">
+				<span>
+					<strong>Out of sync:</strong> Script & Narration changed since this AV Blueprint was built. Your voices, music, SFX, and palette are intact — regenerate to re-sync or keep as-is.
+				</span>
+				<div class="flex shrink-0 flex-wrap items-center gap-2">
+					{#if onKeepAsIs}
+						<Button variant="outline" size="sm" class="h-7 text-xs" onclick={onKeepAsIs}>
+							<Check data-icon="inline-start" aria-hidden="true" />
+							Keep Current Blueprint
+						</Button>
+					{/if}
+					<Button
+						variant="default"
+						size="sm"
+						class="h-7 text-xs"
+						disabled={!gatewayReady || isBusy || doc.narration.lines.length === 0}
+						onclick={onGenerateBlueprint}
+					>
+						<Sparkles data-icon="inline-start" aria-hidden="true" />
+						Regenerate
+					</Button>
+				</div>
+			</div>
+		</Alert>
+	{/if}
+
 	{#if genMessage}
 		<Alert
 			variant={genMessage.ok ? 'success' : 'destructive'}
@@ -322,7 +379,7 @@
 				<div>
 					<Card.Title class="text-base">Voice Casting & Audio Engine</Card.Title>
 					<Card.Description class="text-xs">
-						Uses verified local Kokoro ONNX voices installed in <span class="font-mono">~/.cache/kokoro</span> + FFmpeg FX chains.
+						Priority order: <span class="font-mono">gemini-tts</span> (1-call batch) → <span class="font-mono">qwen3-tts</span> (local RTX 3050) → <span class="font-mono">kokoro-onnx</span> → <span class="font-mono">edge-tts</span>.
 					</Card.Description>
 				</div>
 			</div>
@@ -382,15 +439,31 @@
 								<Input bind:value={sp.speakerId} oninput={onDirty} class="h-9 font-mono text-xs" />
 							</div>
 							<div class="xl:col-span-2">
-								<Label class="mb-1 block text-[11px] text-muted-foreground">Role Label</Label>
-								<Input bind:value={sp.label} oninput={onDirty} class="h-9 text-xs" />
+								<Label class="mb-1 block text-[11px] text-muted-foreground">TTS Engine</Label>
+								<Select
+									value={sp.engine}
+									options={engineOptions}
+									ariaLabel="TTS engine for {sp.speakerId}"
+									onchange={(v) => {
+										const nextEngine = v as TtsEngineId;
+										sp.engine = nextEngine;
+										sp.voiceId = defaultVoiceForEngine(nextEngine, sp.speakerId);
+										if (nextEngine === 'gemini-tts' && !sp.geminiModel) {
+											sp.geminiModel = 'google/gemini-3.8-flash-lite-tts';
+										}
+										if (nextEngine === 'qwen3-tts' && !sp.qwenModel) {
+											sp.qwenModel = 'qwen3-tts-1.7b:q5_k';
+										}
+										onDirty();
+									}}
+								/>
 							</div>
 							<div class="xl:col-span-3">
-								<Label class="mb-1 block text-[11px] text-muted-foreground">Kokoro Voice</Label>
+								<Label class="mb-1 block text-[11px] text-muted-foreground">Voice</Label>
 								<Select
 									value={sp.voiceId}
-									options={voiceOptions}
-									ariaLabel="Kokoro voice for {sp.speakerId}"
+									options={getVoiceOptions(sp.engine)}
+									ariaLabel="Voice for {sp.speakerId}"
 									onchange={(v) => {
 										sp.voiceId = v;
 										onDirty();
@@ -432,6 +505,45 @@
 								{/if}
 							</div>
 						</div>
+						{#if sp.engine === 'gemini-tts'}
+							<div class="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+								<div>
+									<Label class="mb-1 block text-[11px] text-muted-foreground">Gemini TTS Model</Label>
+									<Select
+										value={sp.geminiModel || 'google/gemini-3.8-flash-lite-tts'}
+										options={geminiModelOptions}
+										ariaLabel="Gemini TTS model"
+										onchange={(v) => {
+											sp.geminiModel = v;
+											onDirty();
+										}}
+									/>
+								</div>
+								<div>
+									<Label class="mb-1 block text-[11px] text-muted-foreground">Role Label / Voice Character</Label>
+									<Input bind:value={sp.label} oninput={onDirty} class="h-9 text-xs" />
+								</div>
+							</div>
+						{:else if sp.engine === 'qwen3-tts'}
+							<div class="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+								<div>
+									<Label class="mb-1 block text-[11px] text-muted-foreground">Qwen3-TTS Local Model (speech.cpp)</Label>
+									<Select
+										value={sp.qwenModel || 'qwen3-tts-1.7b:q5_k'}
+										options={qwenModelOptions}
+										ariaLabel="Qwen3-TTS model"
+										onchange={(v) => {
+											sp.qwenModel = v;
+											onDirty();
+										}}
+									/>
+								</div>
+								<div>
+									<Label class="mb-1 block text-[11px] text-muted-foreground">Role Label / Voice Character</Label>
+									<Input bind:value={sp.label} oninput={onDirty} class="h-9 text-xs" />
+								</div>
+							</div>
+						{/if}
 						{#if sp.fxPreset === 'custom'}
 							<div class="mt-2.5">
 								<Label class="mb-1 block text-[11px] text-muted-foreground">Custom FFmpeg <span class="font-mono">-af</span> Filter Graph</Label>

@@ -47,8 +47,10 @@
 		selectedModel = $bindable('auto'),
 		generatingScope = null,
 		genMessage = null,
+		isStale = false,
 		onDismissMessage,
 		onGenerate,
+		onKeepAsIs,
 		onToggleLock,
 		onNextStep,
 		onDirty
@@ -61,14 +63,17 @@
 		selectedModel: string;
 		generatingScope: 'full' | 'hooks' | 'ending' | 'blueprint' | null;
 		genMessage: { ok: boolean; text: string } | null;
+		isStale?: boolean;
 		onDismissMessage?: () => void;
-		onGenerate: (scope: 'full' | 'hooks' | 'ending') => void | Promise<void>;
+		onGenerate: (scope: 'full' | 'hooks' | 'ending', extraPrompt?: string) => void | Promise<void>;
+		onKeepAsIs?: () => void | Promise<void>;
 		onToggleLock: () => void | Promise<void>;
 		onNextStep: () => void;
 		onDirty: () => void;
 	} = $props();
 
 	let showLint = $state(true);
+	let extraPrompt = $state('');
 
 	const roleOptions: SelectOption[] = [
 		{ value: 'hook', label: 'Hook' },
@@ -198,56 +203,105 @@
 	<!-- AI Toolbar (shown once script exists so empty state has ONE clear primary CTA) -->
 	{#if doc.narration.lines.length > 0}
 		<Card.Root>
-			<Card.Content class="flex flex-col gap-4 p-4 lg:flex-row lg:items-end lg:justify-between">
-				<div class="flex flex-1 flex-wrap items-end gap-3">
-					<div class="w-full min-w-[230px] sm:w-[270px]">
-						<Label for="narr-model" class="mb-1.5 block text-xs">AI Model / Combo</Label>
-						<Select
-							id="narr-model"
-							bind:value={selectedModel}
-							options={modelOptions}
+			<Card.Content class="flex flex-col gap-3 p-4">
+				<div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+					<div class="flex flex-1 flex-wrap items-end gap-3">
+						<div class="w-full min-w-[230px] sm:w-[270px]">
+							<Label for="narr-model" class="mb-1.5 block text-xs">AI Model / Combo</Label>
+							<Select
+								id="narr-model"
+								bind:value={selectedModel}
+								options={modelOptions}
+								disabled={!gatewayReady || isBusy}
+								ariaLabel="Model for narration generation"
+							/>
+						</div>
+
+						<Button
+							variant="default"
+							size="sm"
 							disabled={!gatewayReady || isBusy}
-							ariaLabel="Model for narration generation"
-						/>
+							onclick={() => onGenerate('full', extraPrompt.trim() || undefined)}
+						>
+							{#if generatingScope === 'full'}
+								<Spinner class="size-3.5" />
+								Writing script…
+							{:else}
+								<Sparkles data-icon="inline-start" aria-hidden="true" />
+								Regenerate Script
+							{/if}
+						</Button>
 					</div>
 
-					<Button
-						variant="default"
-						size="sm"
-						disabled={!gatewayReady || isBusy}
-						onclick={() => onGenerate('full')}
-					>
-						{#if generatingScope === 'full'}
-							<Spinner class="size-3.5" />
-							Writing script…
-						{:else}
-							<Sparkles data-icon="inline-start" aria-hidden="true" />
-							Regenerate Script
-						{/if}
-					</Button>
+					<div class="flex flex-wrap items-center gap-2">
+						<Button
+							variant={doc.narration.locked ? 'secondary' : 'outline'}
+							size="sm"
+							onclick={onToggleLock}
+						>
+							{#if doc.narration.locked}
+								<Lock data-icon="inline-start" aria-hidden="true" class="text-success" />
+								Script Ready (Unlock)
+							{:else}
+								<LockOpen data-icon="inline-start" aria-hidden="true" />
+								Mark Script Ready
+							{/if}
+						</Button>
+						<Button variant="secondary" size="sm" onclick={onNextStep}>
+							AV Blueprint
+							<ArrowRight data-icon="inline-end" aria-hidden="true" />
+						</Button>
+					</div>
 				</div>
 
-				<div class="flex flex-wrap items-center gap-2">
-					<Button
-						variant={doc.narration.locked ? 'secondary' : 'outline'}
-						size="sm"
-						onclick={onToggleLock}
-					>
-						{#if doc.narration.locked}
-							<Lock data-icon="inline-start" aria-hidden="true" class="text-success" />
-							Script Ready (Unlock)
-						{:else}
-							<LockOpen data-icon="inline-start" aria-hidden="true" />
-							Mark Script Ready
-						{/if}
-					</Button>
-					<Button variant="secondary" size="sm" onclick={onNextStep}>
-						AV Blueprint
-						<ArrowRight data-icon="inline-end" aria-hidden="true" />
-					</Button>
+				<div class="flex flex-col gap-1.5 border-t border-border/60 pt-3 sm:flex-row sm:items-center">
+					<Label for="narr-extra-prompt" class="shrink-0 text-xs text-muted-foreground">
+						Extra prompt
+					</Label>
+					<Input
+						id="narr-extra-prompt"
+						bind:value={extraPrompt}
+						disabled={!gatewayReady || isBusy}
+						placeholder='Optional: "make it longer", "more serious", "faster hook", "less sarcastic"…'
+						class="h-8 flex-1 text-xs"
+						onkeydown={(e) => {
+							if (e.key === 'Enter' && gatewayReady && !isBusy) {
+								e.preventDefault();
+								onGenerate('full', extraPrompt.trim() || undefined);
+							}
+						}}
+					/>
 				</div>
 			</Card.Content>
 		</Card.Root>
+	{/if}
+
+	{#if isStale}
+		<Alert variant="warning" class="text-xs">
+			<div class="flex flex-wrap items-center justify-between gap-3">
+				<span>
+					<strong>Out of sync:</strong> Concept & Facts changed since this script was generated. Your draft is intact — regenerate with AI or keep it as-is.
+				</span>
+				<div class="flex shrink-0 flex-wrap items-center gap-2">
+					{#if onKeepAsIs}
+						<Button variant="outline" size="sm" class="h-7 text-xs" onclick={onKeepAsIs}>
+							<Check data-icon="inline-start" aria-hidden="true" />
+							Keep Current Script
+						</Button>
+					{/if}
+					<Button
+						variant="default"
+						size="sm"
+						class="h-7 text-xs"
+						disabled={!gatewayReady || isBusy}
+						onclick={() => onGenerate('full', extraPrompt.trim() || undefined)}
+					>
+						<Sparkles data-icon="inline-start" aria-hidden="true" />
+						Regenerate
+					</Button>
+				</div>
+			</div>
+		</Alert>
 	{/if}
 
 	{#if genMessage}
@@ -363,14 +417,14 @@
 					variant="outline"
 					size="sm"
 					disabled={!gatewayReady || isBusy}
-					onclick={() => onGenerate('hooks')}
+					onclick={() => onGenerate('hooks', extraPrompt.trim() || undefined)}
 				>
 					{#if generatingScope === 'hooks'}
 						<Spinner class="size-3.5" />
 						Generating…
 					{:else}
 						<Wand2 data-icon="inline-start" aria-hidden="true" />
-						{doc.narration.hookVariants.length > 0 ? '+ Generate 1 More Hook' : 'Generate 3 Hooks'}
+						{doc.narration.hookVariants.length > 0 ? 'Generate 1 more' : 'Generate 3 Hooks'}
 					{/if}
 				</Button>
 			</div>
@@ -471,7 +525,7 @@
 								ariaLabel="Model for narration generation"
 							/>
 						</div>
-						<Button variant="default" size="sm" disabled={!gatewayReady || isBusy} onclick={() => onGenerate('full')}>
+						<Button variant="default" size="sm" disabled={!gatewayReady || isBusy} onclick={() => onGenerate('full', extraPrompt.trim() || undefined)}>
 							{#if generatingScope === 'full'}
 								<Spinner class="size-3.5" />
 								Writing script…
@@ -643,7 +697,7 @@
 						variant="outline"
 						size="sm"
 						disabled={!gatewayReady || isBusy}
-						onclick={() => onGenerate('ending')}
+						onclick={() => onGenerate('ending', extraPrompt.trim() || undefined)}
 					>
 						{#if generatingScope === 'ending'}
 							<Spinner class="size-3.5" />

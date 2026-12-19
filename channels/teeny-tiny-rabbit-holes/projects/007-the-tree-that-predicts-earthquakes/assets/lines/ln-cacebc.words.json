@@ -1,0 +1,42 @@
+[
+  {
+    "word": "Japanese",
+    "start": 0.43,
+    "end": 0.49
+  },
+  {
+    "word": "studies",
+    "start": 0.49,
+    "end": 0.73
+  },
+  {
+    "word": "logged",
+    "start": 0.73,
+    "end": 1.07
+  },
+  {
+    "word": "these",
+    "start": 1.07,
+    "end": 1.33
+  },
+  {
+    "word": "spikes",
+    "start": 1.33,
+    "end": 1.57
+  },
+  {
+    "word": "before",
+    "start": 1.57,
+    "end": 1.97
+  },
+  {
+    "word": "major",
+    "start": 1.97,
+    "end": 2.21
+  },
+  {
+    "word": "quakes",
+    "start": 2.21,
+    "end": 2.67
+  }
+]

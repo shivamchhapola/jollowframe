@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Check from '@lucide/svelte/icons/check';
+	import AlertTriangle from '@lucide/svelte/icons/alert-triangle';
 	import Compass from '@lucide/svelte/icons/compass';
 	import FileText from '@lucide/svelte/icons/file-text';
 	import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
@@ -8,27 +9,35 @@
 	import Upload from '@lucide/svelte/icons/upload';
 	import { cn } from '$lib/utils';
 
-	export type StudioStepId = 'concept' | 'narration' | 'blueprint' | 'publish';
+	export type StudioStepId = 'concept' | 'narration' | 'blueprint' | 'audio' | 'publish';
 
 	let {
 		activeStep = 'narration',
 		hasSources = false,
+		conceptLocked = false,
 		hasScript = false,
 		scriptLocked = false,
+		scriptStale = false,
 		hasBlueprint = false,
 		blueprintLocked = false,
+		blueprintStale = false,
 		hasAudio = false,
+		audioStale = false,
 		hasVideo = false,
 		isShipped = false,
 		onSelectStep
 	}: {
 		activeStep: StudioStepId;
 		hasSources?: boolean;
+		conceptLocked?: boolean;
 		hasScript?: boolean;
 		scriptLocked?: boolean;
+		scriptStale?: boolean;
 		hasBlueprint?: boolean;
 		blueprintLocked?: boolean;
+		blueprintStale?: boolean;
 		hasAudio?: boolean;
+		audioStale?: boolean;
 		hasVideo?: boolean;
 		isShipped?: boolean;
 		onSelectStep: (step: StudioStepId) => void;
@@ -40,8 +49,9 @@
 			num: '1',
 			label: 'Concept & Facts',
 			kind: 'tab' as const,
-			done: hasSources,
-			locked: false,
+			done: hasSources || conceptLocked,
+			locked: conceptLocked,
+			stale: false,
 			icon: Compass
 		},
 		{
@@ -50,7 +60,8 @@
 			label: 'Script & Narration',
 			kind: 'tab' as const,
 			done: hasScript,
-			locked: scriptLocked,
+			locked: scriptLocked && !scriptStale,
+			stale: scriptStale,
 			icon: FileText
 		},
 		{
@@ -59,17 +70,18 @@
 			label: 'AV Blueprint',
 			kind: 'tab' as const,
 			done: hasBlueprint,
-			locked: blueprintLocked,
+			locked: blueprintLocked && !blueprintStale,
+			stale: blueprintStale,
 			icon: SlidersHorizontal
 		},
 		{
 			id: 'audio',
 			num: '4',
 			label: 'Audio',
-			sub: hasAudio ? 'Present' : 'Soon',
-			kind: 'disabled' as const,
+			kind: 'tab' as const,
 			done: hasAudio,
-			locked: false,
+			locked: hasAudio && !audioStale,
+			stale: audioStale,
 			icon: AudioWaveform
 		},
 		{
@@ -80,6 +92,7 @@
 			kind: 'disabled' as const,
 			done: hasVideo,
 			locked: false,
+			stale: false,
 			icon: Clapperboard
 		},
 		{
@@ -88,7 +101,8 @@
 			label: 'Publish',
 			kind: 'tab' as const,
 			done: isShipped,
-			locked: false,
+			locked: isShipped,
+			stale: false,
 			icon: Upload
 		}
 	]);
@@ -118,16 +132,21 @@
 						<span
 							class={cn(
 								'inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold tabular-nums',
-								step.locked || step.done
-									? step.locked
-										? 'bg-success/20 text-success'
-										: 'bg-primary/20 text-primary'
-									: isActive
-										? 'bg-primary text-primary-foreground'
-										: 'bg-muted text-muted-foreground'
+								step.stale
+									? 'bg-warning/20 text-warning'
+									: step.locked || step.done
+										? step.locked
+											? 'bg-success/20 text-success'
+											: 'bg-primary/20 text-primary'
+										: isActive
+											? 'bg-primary text-primary-foreground'
+											: 'bg-muted text-muted-foreground'
 							)}
+							title={step.stale ? 'Out of sync with an earlier step' : undefined}
 						>
-							{#if step.locked || step.done}
+							{#if step.stale}
+								<AlertTriangle aria-hidden="true" class="size-3" />
+							{:else if step.locked || step.done}
 								<Check aria-hidden="true" class="size-3" />
 							{:else}
 								{step.num}

@@ -1,0 +1,57 @@
+[
+  {
+    "word": "Plants",
+    "start": 0.27,
+    "end": 0.33
+  },
+  {
+    "word": "can\u2019t",
+    "start": 0.33,
+    "end": 0.53
+  },
+  {
+    "word": "run",
+    "start": 0.53,
+    "end": 0.71
+  },
+  {
+    "word": "but",
+    "start": 1.11,
+    "end": 1.33
+  },
+  {
+    "word": "they",
+    "start": 1.33,
+    "end": 1.59
+  },
+  {
+    "word": "can",
+    "start": 1.59,
+    "end": 1.75
+  },
+  {
+    "word": "warn",
+    "start": 1.75,
+    "end": 1.99
+  },
+  {
+    "word": "us",
+    "start": 1.99,
+    "end": 2.23
+  },
+  {
+    "word": "if",
+    "start": 2.23,
+    "end": 2.87
+  },
+  {
+    "word": "we\u2019re",
+    "start": 2.87,
+    "end": 3.11
+  },
+  {
+    "word": "listening",
+    "start": 3.11,
+    "end": 3.33
+  }
+]
