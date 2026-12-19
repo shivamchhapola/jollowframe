@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
+	import Clapperboard from '@lucide/svelte/icons/clapperboard';
 	import { useStudio } from '$lib/studio.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Breadcrumb } from '$lib/components/ui/breadcrumb';
@@ -236,6 +237,14 @@
 			</div>
 
 			<div class="flex shrink-0 flex-wrap items-center gap-2">
+				<Button
+					href="/studio/{channelId}/{projectId}"
+					variant="secondary"
+					size="sm"
+				>
+					<Clapperboard data-icon="inline-start" aria-hidden="true" />
+					Open in Studio
+				</Button>
 				{#if project.upload?.youtube_id}
 					<Button
 						href="https://youtube.com/shorts/{project.upload.youtube_id}"

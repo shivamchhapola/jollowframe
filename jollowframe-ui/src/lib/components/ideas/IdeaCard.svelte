@@ -161,11 +161,11 @@
 			{#if idea.status === 'promoted'}
 				{#if idea.promotedProjectId}
 					<Button
-						href="/channel/{channelId}/project/{idea.promotedProjectId}"
+						href="/studio/{channelId}/{idea.promotedProjectId}"
 						variant="secondary"
 						size="sm"
 					>
-						Open Project
+						Open in Studio
 						<ArrowUpRight data-icon="inline-end" aria-hidden="true" />
 					</Button>
 				{:else if idea.promotedStoryId}

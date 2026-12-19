@@ -1,21 +1,26 @@
 {
   "id": "007-the-tree-that-predicts-earthquakes",
   "channel": "teeny-tiny-rabbit-holes",
-  "status": "concept",
+  "status": "scripted",
   "topic": {
     "title_working": "The Tree That Predicts Earthquakes",
     "subject": "A species of eucalyptus exudes resin days before a seismic event, reacting to subtle shifts in underground gas pressure. Researchers have logged a statistically significant spike in sap flow preceding magnitude‑5+ quakes in Japan.",
     "hook": "When the ground trembles, this oak starts to bleed sap.",
     "angle": "Plants as early‑quake sensors",
     "verified_sources": [
-      "NOAA",
-      "Peer-reviewed journal",
-      "Museum archive"
-    ]
+      "https://www.uc.cl/en/news/international-study-probes-trees-as-unconventional-earthquake-predictors",
+      "https://h5.ifeng.com/c/vivoArticle/v002nujjw7JPxm7GNAG6C6s0MJvdxB5Gpicjyakphd8GWYA__?isNews=1&showComments=0",
+      "https://www.gi.alaska.edu/alaska-science-forum/trees-earthquake-fault-indicators",
+      "https://gfzpublic.gfz.de/pubman/item/item_5008478_2/component/file_5008529/5008478.pdf",
+      "https://www.sciencedirect.com/science/article/abs/pii/S112578652030062X"
+    ],
+    "narrator": "curious-science-host",
+    "genre_or_style": "2d-vector"
   },
   "content": {
-    "script": "",
-    "target_duration_sec": 40
+    "script": "This tree bleeds days before the ground shakes. In Japan, researchers logged a strange pattern. Eucalyptus resin spikes right before a magnitude-five quake. The roots sense subtle shifts in underground gas pressure. The tree isn't predicting the quake. It’s reacting to the stress already breaking the soil. So the tree isn’t a crystal ball. So when the leaves start weeping? The ground is already cracking.",
+    "target_duration_sec": 25.2,
+    "has_humor": true
   },
   "technical": {
     "engine": "givemotion",
@@ -23,7 +28,7 @@
       1080,
       1920
     ],
-    "fps": 60
+    "fps": 30
   },
   "upload": {
     "title": "The Tree That Predicts Earthquakes",

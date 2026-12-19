@@ -3,6 +3,7 @@
 	import LayoutDashboard from '@lucide/svelte/icons/layout-dashboard';
 	import Film from '@lucide/svelte/icons/film';
 	import Lightbulb from '@lucide/svelte/icons/lightbulb';
+	import Clapperboard from '@lucide/svelte/icons/clapperboard';
 	import HardDrive from '@lucide/svelte/icons/hard-drive';
 	import Settings from '@lucide/svelte/icons/settings';
 	import Sun from '@lucide/svelte/icons/sun';
@@ -88,6 +89,24 @@
 					<span class="truncate">Dashboard</span>
 				</a>
 				<a
+					href="/ideas"
+					onclick={closeMobile}
+					aria-current={pathname === '/ideas' ? 'page' : undefined}
+					class={navClass(pathname === '/ideas')}
+				>
+					<Lightbulb aria-hidden="true" class="size-4 shrink-0" />
+					<span class="flex-1 truncate">Ideas</span>
+				</a>
+				<a
+					href="/studio"
+					onclick={closeMobile}
+					aria-current={pathname.startsWith('/studio') ? 'page' : undefined}
+					class={navClass(pathname.startsWith('/studio'))}
+				>
+					<Clapperboard aria-hidden="true" class="size-4 shrink-0" />
+					<span class="flex-1 truncate">Studio</span>
+				</a>
+				<a
 					href="/videos"
 					onclick={closeMobile}
 					aria-current={pathname === '/videos' ? 'page' : undefined}
@@ -98,15 +117,6 @@
 					{#if !loading && totalProjects > 0}
 						<span class="text-xs tabular-nums text-muted-foreground">{totalProjects}</span>
 					{/if}
-				</a>
-				<a
-					href="/ideas"
-					onclick={closeMobile}
-					aria-current={pathname === '/ideas' ? 'page' : undefined}
-					class={navClass(pathname === '/ideas')}
-				>
-					<Lightbulb aria-hidden="true" class="size-4 shrink-0" />
-					<span class="flex-1 truncate">Ideas</span>
 				</a>
 				<a
 					href="/storage"

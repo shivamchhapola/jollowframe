@@ -3,6 +3,8 @@ import path from 'path';
 import crypto from 'node:crypto';
 import { checkGatewayHealth, getActiveGatewayConfig } from './gateways';
 import { CHANNELS_DIR, isValidId, resolveSafeChild } from './paths';
+import { formatSkillsPromptBlock, loadSkillsForStage } from './skills';
+import { formatResearchContext, searchWebViaGateway } from './research';
 
 export type ChannelFormat = 'facts_explainer' | 'serialized_interactive' | 'general_shorts';
 export type IdeaMode = 'standalone' | 'new_story' | 'next_episode';
@@ -52,6 +54,7 @@ export interface ChannelIdeaContext {
 	existingTitles: string[];
 	stories: StorySummary[];
 	playbookSnippet: string;
+	skillsLoaded: string[];
 }
 
 function detectFormat(channelJson: Record<string, any>): ChannelFormat {
@@ -145,18 +148,9 @@ export async function getChannelIdeaContext(channelId: string): Promise<ChannelI
 		if (s.title) existingTitles.push(String(s.title));
 	}
 
-	// Optional channel-specific SKILL.md playbook (trimmed for low-tier prompt budgets)
-	let playbookSnippet = '';
-	const skillsDir = path.join(channelDir, 'skills');
-	const skillFolders = await fs.readdir(skillsDir).catch(() => []);
-	for (const sf of skillFolders) {
-		const skillFile = path.join(skillsDir, sf, 'SKILL.md');
-		if (await fs.pathExists(skillFile)) {
-			const raw = await fs.readFile(skillFile, 'utf8').catch(() => '');
-			playbookSnippet = raw.slice(0, 2200);
-			break;
-		}
-	}
+	// Compose task-relevant global + channel skills from the engine
+	const skills = await loadSkillsForStage('ideas', channelId, format);
+	const playbookSnippet = formatSkillsPromptBlock(skills);
 
 	return {
 		channelId,
@@ -170,7 +164,8 @@ export async function getChannelIdeaContext(channelId: string): Promise<ChannelI
 			: [],
 		existingTitles: [...new Set(existingTitles)],
 		stories,
-		playbookSnippet
+		playbookSnippet,
+		skillsLoaded: skills.map((s) => s.id)
 	};
 }
 
@@ -183,6 +178,7 @@ function buildPrompts(
 		storyId?: string | null;
 		winningVote?: string;
 		focusTopic?: string;
+		researchContext?: string;
 	}
 ): { system: string; user: string } {
 	const avoidList = [...new Set([...ctx.existingTitles, ...existingIdeaTitles])].slice(0, 60);
@@ -263,7 +259,9 @@ function buildPrompts(
 			ctx.narratorTone ? `Narrator tone: ${ctx.narratorTone}` : '',
 			stylesLine,
 			`Goal: Generate surprising, factually grounded, scroll-stopping Short concepts that earn high 0-3s retention without clickbait lies or vague generalities.`,
-			`Anti-slop rules: Avoid "Did you know...", "Here's the thing", "Let that sink in", and overdone textbook facts. Prefer specific, bizarre, verifiable real-world phenomena.`,
+			`STRICT TRUTH RULE: Never invent fake species names, fake towns, fake years, fake studies, or placeholder citations. Every concept must be a real, well-documented phenomenon (or directly grounded in the web research snippets below if provided). If unsure of a specific source URL, leave sourcesToCheck as [] instead of inventing labels.`,
+			`Anti-slop rules: Avoid "Did you know...", "Here's the thing", "Let that sink in", delve, tapestry, realm, seamless, unleash, unlock, and overdone textbook facts.`,
+			ctx.playbookSnippet ? `Active engine skills:\n\n${ctx.playbookSnippet}` : '',
 			`Respond with ONLY a valid JSON array (no commentary outside JSON).`
 		]
 			.filter(Boolean)
@@ -271,10 +269,15 @@ function buildPrompts(
 		user: [
 			`Generate exactly ${options.count} distinct YouTube Shorts ideas for "${ctx.name}".`,
 			focusBlock,
+			options.researchContext
+				? `Web research snippets (ground ideas in these real facts and cite their exact URLs/titles in sourcesToCheck):\n${options.researchContext}`
+				: '',
 			avoidBlock,
 			`Return a JSON array of exactly ${options.count} objects with this exact shape:`,
-			`[{"title":"Punchy working title","hook":"Concrete first 2-3 second opening hook (no 'Did you know')","premise":"Specific subject matter & key surprising twist in 2 sentences","angle":"Curiosity gap angle in 4-8 words","visualStyle":"${ctx.allowedStyles[0] || '2d-vector'}","sourcesToCheck":["NOAA / NASA / Peer-reviewed journal / Museum archive"]}]`
-		].join('\n\n')
+			`[{"title":"Punchy working title","hook":"Concrete first 2-3 second opening hook (<=12 words, no 'Did you know')","premise":"Specific real-world subject matter & key surprising twist in 2 sentences","angle":"Curiosity gap angle in 4-8 words","visualStyle":"${ctx.allowedStyles[0] || '2d-vector'}","sourcesToCheck":[]}]`
+		]
+			.filter(Boolean)
+			.join('\n\n')
 	};
 }
 
@@ -317,12 +320,15 @@ export async function generateIdeas(
 		winningVote?: string;
 		focusTopic?: string;
 		model?: string;
+		useWebResearch?: boolean;
 	}
 ): Promise<{
 	ok: boolean;
 	added?: IdeaItem[];
 	ideas?: IdeaItem[];
 	modelUsed?: string;
+	skillsUsed?: string[];
+	researchUsed?: boolean;
 	error?: string;
 }> {
 	const ctx = await getChannelIdeaContext(channelId);
@@ -348,7 +354,7 @@ export async function generateIdeas(
 	const requestedModel = options.model?.trim();
 	const availableModels = health.models || [];
 	const preferredAutoModel =
-		['ideas-free', 'auto/best-free', 'auto/cheap', 'auto/fast'].find((m) =>
+		['narration-free', 'ideas-free', 'auto/best-free', 'auto/cheap', 'auto/fast'].find((m) =>
 			availableModels.includes(m)
 		) ||
 		availableModels[0] ||
@@ -365,6 +371,20 @@ export async function generateIdeas(
 			: 'standalone';
 
 	const existingIdeas = await readIdeas(channelId);
+
+	let researchContext = '';
+	let researchUsed = false;
+	if (options.useWebResearch && ctx.format === 'facts_explainer') {
+		const query = options.focusTopic?.trim()
+			? `${options.focusTopic.trim()} bizarre true science history discovery`
+			: 'strange real scientific discoveries weird true history phenomena';
+		const sr = await searchWebViaGateway(query, 5);
+		if (sr.ok && sr.results.length > 0) {
+			researchContext = formatResearchContext(sr.results);
+			researchUsed = Boolean(researchContext);
+		}
+	}
+
 	const prompts = buildPrompts(
 		ctx,
 		existingIdeas.map((i) => i.title),
@@ -373,7 +393,8 @@ export async function generateIdeas(
 			mode,
 			storyId: options.storyId,
 			winningVote: options.winningVote,
-			focusTopic: options.focusTopic
+			focusTopic: options.focusTopic,
+			researchContext
 		}
 	);
 
@@ -462,7 +483,14 @@ export async function generateIdeas(
 		const nextIdeas = [...added, ...existingIdeas];
 		await writeIdeas(channelId, nextIdeas);
 
-		return { ok: true, added, ideas: nextIdeas, modelUsed: actualModel };
+		return {
+			ok: true,
+			added,
+			ideas: nextIdeas,
+			modelUsed: actualModel,
+			skillsUsed: ctx.skillsLoaded,
+			researchUsed
+		};
 	} catch (err) {
 		const msg =
 			err instanceof Error && err.name === 'AbortError'

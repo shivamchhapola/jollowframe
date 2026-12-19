@@ -7,6 +7,7 @@
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Select, type SelectOption } from '$lib/components/ui/select';
+	import { Checkbox } from '$lib/components/ui/checkbox';
 	import { Alert } from '$lib/components/ui/alert';
 	import { Spinner } from '$lib/components/ui/spinner';
 	import { cn } from '$lib/utils';
@@ -20,6 +21,7 @@
 		serializedMode = $bindable<'new_story' | 'next_episode'>('new_story'),
 		selectedStoryId = $bindable(''),
 		winningVote = $bindable(''),
+		useWebResearch = $bindable(false),
 		generating = false,
 		onGenerate
 	}: {
@@ -30,6 +32,7 @@
 		serializedMode?: 'new_story' | 'next_episode';
 		selectedStoryId?: string;
 		winningVote?: string;
+		useWebResearch?: boolean;
 		generating?: boolean;
 		onGenerate: () => void | Promise<void>;
 	} = $props();
@@ -276,12 +279,23 @@
 	</Card.Content>
 
 	<Card.Footer class="flex-wrap justify-between gap-3">
-		<p class="text-xs text-muted-foreground">
-			{#if data.channel.narratorTone}
-				Tone: <span class="text-foreground">{data.channel.narratorTone}</span> ·
+		<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
+			{#if data.channel.format === 'facts_explainer'}
+				<label class="flex cursor-pointer items-center gap-2 font-medium text-foreground">
+					<Checkbox bind:checked={useWebResearch} />
+					<span>Ground with web search (anti-hallucination)</span>
+				</label>
 			{/if}
-			Saved in <span class="font-mono">channels/{data.channel.id}/ideas.json</span>
-		</p>
+			<span>
+				{#if data.channel.narratorTone}
+					Tone: <span class="text-foreground">{data.channel.narratorTone}</span> ·
+				{/if}
+				{#if data.channel.skillsLoaded?.length}
+					{data.channel.skillsLoaded.length} skills active ·
+				{/if}
+				<span class="font-mono">channels/{data.channel.id}/ideas.json</span>
+			</span>
+		</div>
 
 		<Button
 			variant="default"

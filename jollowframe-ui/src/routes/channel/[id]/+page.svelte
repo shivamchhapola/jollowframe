@@ -13,6 +13,7 @@
 	import Play from '@lucide/svelte/icons/play';
 	import CheckSquare from '@lucide/svelte/icons/check-square';
 	import Lightbulb from '@lucide/svelte/icons/lightbulb';
+	import Clapperboard from '@lucide/svelte/icons/clapperboard';
 	import X from '@lucide/svelte/icons/x';
 	import { useStudio } from '$lib/studio.svelte';
 	import { VideoTable } from '$lib/components';
@@ -54,7 +55,7 @@
 	let selectMode = $state(false);
 	let selectedIds = $state<string[]>([]);
 	let syncMessage = $state<{ ok: boolean; text: string } | null>(null);
-	let statusTab = $state<'all' | StatusGroup>('all');
+	let statusTab = $state<'live_scheduled' | 'published' | 'scheduled' | 'in_studio' | 'all'>('live_scheduled');
 	let searchQuery = $state('');
 	let viewMode = $state<'grid' | 'list'>('grid');
 
@@ -91,7 +92,7 @@
 		syncMessage = null;
 		selectMode = false;
 		selectedIds = [];
-		statusTab = 'all';
+		statusTab = 'live_scheduled';
 		searchQuery = '';
 
 		loadChannel(id)
@@ -112,9 +113,15 @@
 
 	let allProjects = $derived(channel?.projects || []);
 	let counts = $derived.by(() => {
-		const c = { all: allProjects.length, published: 0, scheduled: 0, ready: 0, draft: 0 };
+		const c = { live_scheduled: 0, published: 0, scheduled: 0, in_studio: 0, all: allProjects.length };
 		for (const p of allProjects) {
-			c[getStatusMeta(p.status).group]++;
+			const g = getStatusMeta(p.status).group;
+			if (g === 'published' || g === 'scheduled') {
+				c.live_scheduled++;
+				c[g]++;
+			} else {
+				c.in_studio++;
+			}
 		}
 		return c;
 	});
@@ -122,7 +129,10 @@
 	let filteredProjects = $derived.by(() => {
 		const q = searchQuery.trim().toLowerCase();
 		return allProjects.filter((p) => {
-			if (statusTab !== 'all' && getStatusMeta(p.status).group !== statusTab) return false;
+			const g = getStatusMeta(p.status).group;
+			if (statusTab === 'live_scheduled' && g !== 'published' && g !== 'scheduled') return false;
+			if (statusTab === 'in_studio' && (g === 'published' || g === 'scheduled')) return false;
+			if ((statusTab === 'published' || statusTab === 'scheduled') && g !== statusTab) return false;
 			if (q) {
 				const haystack = [p.id, p.upload?.title, p.topic?.title_working, p.topic?.subject]
 					.filter(Boolean)
@@ -176,7 +186,7 @@
 		updateQuery({ limit: nextSize, page: 1 });
 	}
 
-	function handleTabChange(nextTab: 'all' | StatusGroup) {
+	function handleTabChange(nextTab: 'live_scheduled' | 'published' | 'scheduled' | 'in_studio' | 'all') {
 		statusTab = nextTab;
 		selectedIds = [];
 		updateQuery({ page: 1 });
@@ -239,12 +249,12 @@
 		}
 	]);
 
-	const tabs: Array<{ id: 'all' | StatusGroup; label: string }> = [
-		{ id: 'all', label: 'All' },
+	const tabs: Array<{ id: 'live_scheduled' | 'published' | 'scheduled' | 'in_studio' | 'all'; label: string }> = [
+		{ id: 'live_scheduled', label: 'Live & Scheduled' },
 		{ id: 'published', label: 'Published' },
 		{ id: 'scheduled', label: 'Scheduled' },
-		{ id: 'ready', label: 'Ready' },
-		{ id: 'draft', label: 'Drafts' }
+		{ id: 'in_studio', label: 'In Studio' },
+		{ id: 'all', label: 'All' }
 	];
 </script>
 
@@ -332,9 +342,13 @@
 			</div>
 
 			<div class="flex shrink-0 flex-wrap items-center gap-2">
+				<Button href="/studio/{channelId}" variant="outline" size="sm">
+					<Clapperboard data-icon="inline-start" aria-hidden="true" />
+					Open Studio
+				</Button>
 				<Button href="/ideas?channel={channelId}" variant="outline" size="sm">
 					<Lightbulb data-icon="inline-start" aria-hidden="true" />
-					Generate Ideas
+					Ideas
 				</Button>
 				{#if !ytStatus?.connected && ytStatus?.hasClientSecret}
 					<Button href="/api/youtube/auth?channelId={channelId}" variant="default" size="sm">
@@ -400,13 +414,13 @@
 						/>
 					</div>
 
-					{#if searchQuery || statusTab !== 'all'}
+					{#if searchQuery || statusTab !== 'live_scheduled'}
 						<Button
 							variant="ghost"
 							size="sm"
 							onclick={() => {
 								searchQuery = '';
-								handleTabChange('all');
+								handleTabChange('live_scheduled');
 							}}
 						>
 							<X data-icon="inline-start" aria-hidden="true" />
@@ -513,21 +527,28 @@
 			</Empty>
 		{:else if filteredProjects.length === 0}
 			<Empty
-				title="No matching videos"
-				description="No videos match your current search or status filter."
+				title={statusTab === 'live_scheduled' ? 'No published or scheduled videos yet' : 'No matching videos'}
+				description={statusTab === 'live_scheduled'
+					? 'Active drafts live in Studio until you publish or schedule them.'
+					: 'No videos match your current search or status filter.'}
 			>
 				{#snippet icon()}<Film aria-hidden="true" />{/snippet}
 				{#snippet action()}
-					<Button
-						variant="outline"
-						size="sm"
-						onclick={() => {
-							searchQuery = '';
-							handleTabChange('all');
-						}}
-					>
-						Reset Filters
-					</Button>
+					<div class="flex gap-2">
+						{#if statusTab === 'live_scheduled'}
+							<Button href="/studio/{channelId}" variant="default" size="sm">Open Studio</Button>
+						{/if}
+						<Button
+							variant="outline"
+							size="sm"
+							onclick={() => {
+								searchQuery = '';
+								handleTabChange('all');
+							}}
+						>
+							Show All
+						</Button>
+					</div>
 				{/snippet}
 			</Empty>
 		{:else if viewMode === 'grid'}
@@ -536,6 +557,8 @@
 					{#each paginatedProjects as project (project.id)}
 						{@const title = project.topic?.title_working || project.id}
 						{@const isSelected = selectMode && visibleSelectedIds.includes(project.id)}
+						{@const isShipped = project.status === 'published' || project.status === 'scheduled'}
+						{@const projectHref = isShipped ? `/channel/${channelId}/project/${project.id}` : `/studio/${channelId}/${project.id}`}
 						<Card.Root
 							class={cn(
 								'flex flex-col overflow-hidden transition-colors sm:flex-row',
@@ -546,7 +569,7 @@
 							<div class="relative flex shrink-0 items-center justify-center bg-muted/40 p-3 sm:w-[136px]">
 								<div class="relative aspect-[9/16] w-[112px] overflow-hidden rounded-md border border-border bg-black sm:w-full">
 									<a
-										href="/channel/{channelId}/project/{project.id}"
+										href={projectHref}
 										aria-label="Open {title}"
 										class="group block size-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
 									>
@@ -594,7 +617,7 @@
 										<div class="min-w-0">
 											<h2 class="text-base font-semibold leading-snug text-foreground">
 												<a
-													href="/channel/{channelId}/project/{project.id}"
+													href={projectHref}
 													class="hover:text-primary focus-visible:outline-none focus-visible:underline"
 												>
 													{title}
@@ -650,8 +673,8 @@
 											YouTube
 										</Button>
 									{/if}
-									<Button href="/channel/{channelId}/project/{project.id}" variant="secondary" size="sm">
-										Manage Video
+									<Button href={projectHref} variant="secondary" size="sm">
+										{isShipped ? 'Manage Video' : 'Open in Studio'}
 									</Button>
 								</div>
 							</div>

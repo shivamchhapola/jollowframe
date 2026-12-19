@@ -23,7 +23,8 @@ export const GET: RequestHandler = async ({ params }) => {
 				allowedStyles: ctx.allowedStyles,
 				narratorTone: ctx.narratorTone,
 				existingCount: ctx.existingTitles.length,
-				stories: ctx.stories
+				stories: ctx.stories,
+				skillsLoaded: ctx.skillsLoaded
 			},
 			ideas,
 			gateway: {

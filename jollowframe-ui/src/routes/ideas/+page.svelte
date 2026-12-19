@@ -43,6 +43,7 @@
 	let serializedMode = $state<'new_story' | 'next_episode'>('new_story');
 	let selectedStoryId = $state('');
 	let winningVote = $state('');
+	let useWebResearch = $state(false);
 
 	// Board filter
 	let statusTab = $state<'all' | IdeaStatus>('all');
@@ -168,7 +169,8 @@
 					storyId: isSerialized && serializedMode === 'next_episode' ? selectedStoryId : null,
 					winningVote: isSerialized && serializedMode === 'next_episode' ? winningVote.trim() : '',
 					focusTopic: focusTopic.trim(),
-					model: selectedModel
+					model: selectedModel,
+					useWebResearch: data.channel.format === 'facts_explainer' ? useWebResearch : false
 				})
 			});
 			const result = await res.json();
@@ -244,8 +246,8 @@
 				feedback = {
 					ok: true,
 					text: `Created concept project ${result.promotedProjectId}.`,
-					linkHref: `/channel/${activeChannelId}/project/${result.promotedProjectId}`,
-					linkLabel: 'Open project'
+					linkHref: `/studio/${activeChannelId}/${result.promotedProjectId}`,
+					linkLabel: 'Open in Studio'
 				};
 			}
 		} catch (err) {
@@ -345,6 +347,7 @@
 			bind:serializedMode
 			bind:selectedStoryId
 			bind:winningVote
+			bind:useWebResearch
 			{generating}
 			onGenerate={handleGenerate}
 		/>

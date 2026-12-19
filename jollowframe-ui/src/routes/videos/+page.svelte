@@ -22,8 +22,10 @@
 	let loading = $derived(studio.loading);
 	let error = $derived(studio.error);
 
+	type VideosTab = 'live_scheduled' | 'scheduled' | 'published' | 'in_studio' | 'all';
+
 	let statusFilter = $derived(
-		($page.url.searchParams.get('status') as 'all' | StatusGroup) || 'all'
+		($page.url.searchParams.get('status') as VideosTab) || 'live_scheduled'
 	);
 	let channelFilter = $derived($page.url.searchParams.get('channel') || 'all');
 	let sortBy = $derived(
@@ -40,7 +42,8 @@
 			const str = v === null || v === undefined ? '' : String(v);
 			if (
 				!str ||
-				str === 'all' ||
+				(k === 'status' && str === 'live_scheduled') ||
+				(k !== 'status' && str === 'all') ||
 				(k === 'sort' && str === 'schedule_first') ||
 				(k === 'page' && str === '1') ||
 				(k === 'limit' && str === '10')
@@ -68,11 +71,17 @@
 	];
 
 	let counts = $derived.by(() => {
-		const c = { all: 0, published: 0, scheduled: 0, ready: 0, draft: 0 };
+		const c = { live_scheduled: 0, scheduled: 0, published: 0, in_studio: 0, all: 0 };
 		for (const p of allProjects) {
 			if (channelFilter !== 'all' && p.channelId !== channelFilter) continue;
 			c.all++;
-			c[getStatusMeta(p.status).group]++;
+			const g = getStatusMeta(p.status).group;
+			if (g === 'published' || g === 'scheduled') {
+				c.live_scheduled++;
+				c[g]++;
+			} else {
+				c.in_studio++;
+			}
 		}
 		return c;
 	});
@@ -81,7 +90,10 @@
 		const q = query.trim().toLowerCase();
 		const list = allProjects.filter((p) => {
 			if (channelFilter !== 'all' && p.channelId !== channelFilter) return false;
-			if (statusFilter !== 'all' && getStatusMeta(p.status).group !== statusFilter) return false;
+			const g = getStatusMeta(p.status).group;
+			if (statusFilter === 'live_scheduled' && g !== 'published' && g !== 'scheduled') return false;
+			if (statusFilter === 'in_studio' && (g === 'published' || g === 'scheduled')) return false;
+			if ((statusFilter === 'published' || statusFilter === 'scheduled') && g !== statusFilter) return false;
 			if (q) {
 				const haystack = [
 					p.id,
@@ -131,12 +143,12 @@
 	let safePage = $derived(Math.min(currentPage, totalPages));
 	let paginated = $derived(filtered.slice((safePage - 1) * pageSize, safePage * pageSize));
 
-	const tabs: Array<{ id: 'all' | StatusGroup; label: string }> = [
-		{ id: 'all', label: 'All' },
+	const tabs: Array<{ id: VideosTab; label: string }> = [
+		{ id: 'live_scheduled', label: 'Live & Scheduled' },
 		{ id: 'scheduled', label: 'Scheduled' },
-		{ id: 'ready', label: 'Ready' },
 		{ id: 'published', label: 'Published' },
-		{ id: 'draft', label: 'Drafts' }
+		{ id: 'in_studio', label: 'In Studio' },
+		{ id: 'all', label: 'All' }
 	];
 
 	function clearFilters() {
@@ -145,7 +157,7 @@
 	}
 
 	let hasActiveFilters = $derived(
-		statusFilter !== 'all' || channelFilter !== 'all' || query.trim().length > 0
+		statusFilter !== 'live_scheduled' || channelFilter !== 'all' || query.trim().length > 0
 	);
 </script>
 
@@ -158,7 +170,7 @@
 		<div>
 			<h1 class="text-2xl font-bold tracking-tight text-foreground sm:text-[28px]">Videos</h1>
 			<p class="mt-1 text-sm text-muted-foreground">
-				Browse, filter, and manage every video across your channels.
+				Published and scheduled YouTube Shorts across your channels. Active drafts live in Studio.
 			</p>
 		</div>
 	</div>

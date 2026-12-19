@@ -64,6 +64,8 @@
 			{@const title = project.upload?.title || project.topic?.title_working || project.id}
 			{@const subtitle = project.topic?.subject || project.id}
 			{@const isSelected = selectMode && selectedIds.includes(project.id)}
+			{@const isShipped = project.status === 'published' || project.status === 'scheduled'}
+			{@const rowHref = isShipped ? `/channel/${project.channelId}/project/${project.id}` : `/studio/${project.channelId}/${project.id}`}
 			{@const channelAvatar = channels.find((c) => c.id === project.channelId)?.avatarUrl}
 			<Table.Row data-selected={isSelected}>
 				{#if selectMode}
@@ -78,7 +80,7 @@
 				<Table.Cell class="max-w-[260px] px-3 sm:max-w-[320px] xl:max-w-[380px]">
 					<div class="flex min-w-0 items-center gap-3">
 						<a
-							href="/channel/{project.channelId}/project/{project.id}"
+							href={rowHref}
 							class="relative block h-12 w-7 shrink-0 overflow-hidden rounded border border-border bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 							tabindex="-1"
 							aria-hidden="true"
@@ -100,7 +102,7 @@
 						</a>
 						<div class="min-w-0 flex-1">
 							<a
-								href="/channel/{project.channelId}/project/{project.id}"
+								href={rowHref}
 								class="block truncate text-sm font-medium text-foreground hover:text-primary focus-visible:outline-none focus-visible:underline"
 								{title}
 							>
@@ -161,11 +163,11 @@
 							</Button>
 						{/if}
 						<Button
-							href="/channel/{project.channelId}/project/{project.id}"
+							href={rowHref}
 							variant="outline"
 							size="sm"
 						>
-							Manage
+							{isShipped ? 'Manage' : 'Studio'}
 						</Button>
 					</div>
 				</Table.Cell>

@@ -46,6 +46,7 @@ export interface IdeasResponse {
 		narratorTone?: string;
 		existingCount: number;
 		stories: StorySummary[];
+		skillsLoaded?: string[];
 	};
 	ideas: IdeaItem[];
 	gateway: {

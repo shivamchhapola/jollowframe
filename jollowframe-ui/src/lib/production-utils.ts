@@ -1,0 +1,564 @@
+import type {
+	AvBlueprintSection,
+	ChannelFormat,
+	ComputedLineTiming,
+	ComputedScriptMetrics,
+	HookFormula,
+	NarrationLine,
+	ProductionDocument,
+	ScriptLintIssue,
+	VoiceFxPreset
+} from '$lib/types/production';
+
+export const INSTALLED_KOKORO_VOICES: Array<{ id: string; label: string; group: string }> = [
+	{ id: 'am_michael', label: 'am_michael — Warm Science Host (US M)', group: 'American Male' },
+	{ id: 'am_adam', label: 'am_adam — Grounded Casual Clerk (US M)', group: 'American Male' },
+	{ id: 'am_onyx', label: 'am_onyx — Deep Resonant / Entity (US M)', group: 'American Male' },
+	{ id: 'am_echo', label: 'am_echo — Crisp Explainer (US M)', group: 'American Male' },
+	{ id: 'am_eric', label: 'am_eric — Calm Documentary (US M)', group: 'American Male' },
+	{ id: 'am_fenrir', label: 'am_fenrir — Dramatic Trailer (US M)', group: 'American Male' },
+	{ id: 'am_liam', label: 'am_liam — Young Conversational (US M)', group: 'American Male' },
+	{ id: 'am_puck', label: 'am_puck — Witty Energetic (US M)', group: 'American Male' },
+	{ id: 'bm_lewis', label: 'bm_lewis — Dry British Deadpan (UK M)', group: 'British Male' },
+	{ id: 'bm_george', label: 'bm_george — Classic Narrator (UK M)', group: 'British Male' },
+	{ id: 'bm_fable', label: 'bm_fable — Storybook Host (UK M)', group: 'British Male' },
+	{ id: 'bm_daniel', label: 'bm_daniel — News/Essay (UK M)', group: 'British Male' },
+	{ id: 'af_heart', label: 'af_heart — Warm Friendly (US F)', group: 'American Female' },
+	{ id: 'af_bella', label: 'af_bella — Clear Expressive (US F)', group: 'American Female' },
+	{ id: 'af_nova', label: 'af_nova — Bright Punchy (US F)', group: 'American Female' },
+	{ id: 'af_sarah', label: 'af_sarah — Steady Informative (US F)', group: 'American Female' },
+	{ id: 'af_sky', label: 'af_sky — Light Airy (US F)', group: 'American Female' },
+	{ id: 'af_nicole', label: 'af_nicole — Soft Whisper-Friendly (US F)', group: 'American Female' },
+	{ id: 'af_alloy', label: 'af_alloy — Neutral Clean (US F)', group: 'American Female' },
+	{ id: 'af_aoede', label: 'af_aoede — Warm Poetic (US F)', group: 'American Female' },
+	{ id: 'af_jessica', label: 'af_jessica — Crisp Direct (US F)', group: 'American Female' },
+	{ id: 'af_kore', label: 'af_kore — Sharp Editorial (US F)', group: 'American Female' },
+	{ id: 'af_river', label: 'af_river — Smooth Narrative (US F)', group: 'American Female' },
+	{ id: 'bf_emma', label: 'bf_emma — Polished Host (UK F)', group: 'British Female' },
+	{ id: 'bf_alice', label: 'bf_alice — Crisp Documentary (UK F)', group: 'British Female' },
+	{ id: 'bf_isabella', label: 'bf_isabella — Calm Storytelling (UK F)', group: 'British Female' },
+	{ id: 'bf_lily', label: 'bf_lily — Dry Playful (UK F)', group: 'British Female' }
+];
+
+export const VOICE_FX_PRESETS: Record<VoiceFxPreset, { label: string; filter: string; description: string }> = {
+	clean_warm: {
+		label: 'Clean Warm (-16 LUFS)',
+		filter: 'loudnorm=I=-16:TP=-1.5:LRA=7',
+		description: 'Normalized single-host explainer voice.'
+	},
+	whisper_close_mic: {
+		label: 'Whisper Close-Mic',
+		filter: 'highpass=f=180,acompressor=threshold=-22dB:ratio=3:attack=5:release=60,volume=0.86',
+		description: 'Tight close-mic compression for tense whisper beats.'
+	},
+	entity_deep_reverb: {
+		label: 'Entity Deep + Cavern Reverb',
+		filter: 'apad=pad_dur=0.35,asetrate=24000*0.84,aresample=24000,atempo=1.12,lowpass=f=2600,aecho=0.85:0.75:42|88:0.30|0.18,loudnorm=I=-16:TP=-1.5:LRA=7',
+		description: 'Pitched-down low-pass voice with cavernous echo.'
+	},
+	radio_static: {
+		label: 'Radio / Intercom Bandpass',
+		filter: 'highpass=f=320,lowpass=f=3200,acompressor=threshold=-20dB:ratio=4,volume=0.92',
+		description: 'Hotline, walkie-talkie, or intercom speaker effect.'
+	},
+	custom: {
+		label: 'Custom FFmpeg Chain',
+		filter: '',
+		description: 'Provide a custom -af filter graph.'
+	}
+};
+
+export const GIVEMOTION_FONTS = [
+	'Space Grotesk',
+	'Inter',
+	'Bebas Neue',
+	'Playfair Display',
+	'JetBrains Mono',
+	'Nunito',
+	'Caveat'
+] as const;
+
+export const HOOK_FORMULA_LABELS: Record<HookFormula, string> = {
+	curiosity_gap: 'Curiosity Gap',
+	visual_first: 'Visual-First',
+	controversy: 'Controversy',
+	callout: 'Callout',
+	transformation: 'Transformation',
+	list_tease: 'List Tease'
+};
+
+export function countWords(text: string): number {
+	const cleaned = (text || '').replace(/[—–…]/g, ' ').trim();
+	if (!cleaned) return 0;
+	return cleaned.split(/\s+/).filter(Boolean).length;
+}
+
+export function flattenNarrationText(lines: NarrationLine[]): string {
+	return lines
+		.map((l) => l.text.trim())
+		.filter(Boolean)
+		.join(' ');
+}
+
+export function formatSec(sec: number): string {
+	const safe = Math.max(0, sec);
+	const mins = Math.floor(safe / 60);
+	const rem = safe - mins * 60;
+	return `${String(mins).padStart(2, '0')}:${rem.toFixed(1).padStart(4, '0')}`;
+}
+
+export function computeScriptMetrics(lines: NarrationLine[]): ComputedScriptMetrics {
+	const BASE_WPM = 152; // Kokoro ONNX measured baseline at speed=1.0
+	const LEAD_IN_SEC = 0.18;
+	const TAIL_SEC = 0.5;
+
+	let cursor = LEAD_IN_SEC;
+	let totalWords = 0;
+	let totalSpeakSec = 0;
+	let ostCovered = 0;
+	const lineTimings: ComputedLineTiming[] = [];
+	const sceneRanges: Record<number, { startSec: number; endSec: number; lineCount: number }> = {};
+
+	for (let i = 0; i < lines.length; i++) {
+		const line = lines[i];
+		const wc = countWords(line.text);
+		const speed = Math.max(0.65, Math.min(1.6, Number(line.speed) || 1.14));
+		const pause = Math.max(0, Math.min(3, Number(line.pauseAfterSec ?? 0.24)));
+		const speakDurSec = wc > 0 ? Math.max(0.45, (wc / ((BASE_WPM * speed) / 60))) : 0;
+
+		const startSec = Number(cursor.toFixed(2));
+		const endSec = Number((cursor + speakDurSec).toFixed(2));
+		cursor = endSec + pause;
+
+		totalWords += wc;
+		totalSpeakSec += speakDurSec;
+		if (line.onScreenText?.trim()) ostCovered += 1;
+
+		lineTimings.push({
+			lineId: line.id,
+			index: i,
+			startSec,
+			endSec,
+			speakDurSec: Number(speakDurSec.toFixed(2)),
+			pauseAfterSec: pause,
+			wordCount: wc
+		});
+
+		const sid = Number(line.sceneId) || 1;
+		if (!sceneRanges[sid]) {
+			sceneRanges[sid] = { startSec, endSec: Number((endSec + pause).toFixed(2)), lineCount: 1 };
+		} else {
+			sceneRanges[sid].endSec = Number((endSec + pause).toFixed(2));
+			sceneRanges[sid].lineCount += 1;
+		}
+	}
+
+	const sceneIds = Object.keys(sceneRanges).map(Number);
+	const estimatedDurationSec =
+		lines.length > 0 ? Number((cursor + TAIL_SEC).toFixed(1)) : 0;
+	const effectiveWpm =
+		totalSpeakSec > 0 ? Math.round((totalWords / totalSpeakSec) * 60) : 0;
+	const avgSceneSec =
+		sceneIds.length > 0 ? Number((estimatedDurationSec / sceneIds.length).toFixed(1)) : 0;
+	const hookWordCount = lines.length > 0 ? countWords(lines[0].text) : 0;
+	const ostCoveragePct =
+		lines.length > 0 ? Math.round((ostCovered / lines.length) * 100) : 0;
+
+	return {
+		lineTimings,
+		totalWords,
+		estimatedDurationSec,
+		effectiveWpm,
+		sceneCount: sceneIds.length,
+		avgSceneSec,
+		hookWordCount,
+		ostCoveragePct,
+		sceneRanges
+	};
+}
+
+const SLOP_WORDS = [
+	'delve',
+	'tapestry',
+	'testament',
+	'realm',
+	'embark',
+	'beacon',
+	'multifaceted',
+	'paradigm',
+	'myriad',
+	'plethora',
+	'meticulous',
+	'intricate',
+	'interplay',
+	'seamless',
+	'effortless',
+	'cutting-edge',
+	'revolutionary',
+	'transformative',
+	'game-changer',
+	'game-changing',
+	'unleash',
+	'unlock',
+	'elevate',
+	'empower',
+	'harness',
+	'supercharge',
+	'turbocharge',
+	'leverage',
+	'robust',
+	'nestled',
+	'unparalleled',
+	'unrivalled'
+];
+
+const SLOP_PHRASES = [
+	'did you know',
+	'hey guys',
+	'in this video',
+	"here's the thing",
+	'let that sink in',
+	'little did they know',
+	"in today's fast-paced world",
+	'unlock the power of',
+	'say goodbye to',
+	'like and subscribe',
+	'smash that like'
+];
+
+const BANNED_NAMES = ['priya', 'marcus', 'lena', 'elara', 'acme', 'northwind', 'kestrel', 'halcyon', 'fieldnote'];
+
+export const PLACEHOLDER_SOURCES = new Set([
+	'peer-reviewed journal',
+	'museum archive',
+	'noaa',
+	'nasa',
+	'noaa / nasa / peer-reviewed journal / museum archive'
+]);
+
+export function isPlaceholderSource(source: string): boolean {
+	return PLACEHOLDER_SOURCES.has((source || '').trim().toLowerCase());
+}
+
+export function lintNarration(
+	doc: ProductionDocument,
+	metrics?: ComputedScriptMetrics
+): ScriptLintIssue[] {
+	const issues: ScriptLintIssue[] = [];
+	const m = metrics || computeScriptMetrics(doc.narration.lines);
+	const lines = doc.narration.lines;
+
+	// Fact-grounding checks apply even before script generation so placeholder sources get caught immediately
+	if (doc.brief.format === 'facts_explainer') {
+		const placeholderHits = doc.brief.verifiedSources.filter((s) => isPlaceholderSource(s));
+		if (placeholderHits.length > 0) {
+			issues.push({
+				id: 'placeholder-sources',
+				severity: 'error',
+				category: 'facts',
+				message: `Placeholder source label(s) found (${placeholderHits.join(', ')}). Run Web Fact-Check to replace with real citations.`
+			});
+		}
+	}
+
+	if (lines.length === 0) {
+		issues.push({
+			id: 'empty-script',
+			severity: 'info',
+			category: 'pacing',
+			message: 'No narration lines yet. Auto-generate with AI or add lines manually.'
+		});
+		return issues;
+	}
+
+	// Hook checks
+	const firstLine = lines[0];
+	const hookWc = countWords(firstLine.text);
+	if (hookWc > 14) {
+		issues.push({
+			id: 'hook-length',
+			severity: 'warning',
+			category: 'hook',
+			lineId: firstLine.id,
+			message: `Opening line is ${hookWc} words. Keep spoken hooks under 12 words to clear the 0–3s window.`
+		});
+	}
+	if (!firstLine.onScreenText?.trim()) {
+		issues.push({
+			id: 'hook-ost',
+			severity: 'warning',
+			category: 'captions',
+			lineId: firstLine.id,
+			message: 'Opening line is missing muted-first on-screen text (OST). ~80% of Shorts start on mute.'
+		});
+	} else if (countWords(firstLine.onScreenText) > 8) {
+		issues.push({
+			id: 'hook-ost-long',
+			severity: 'warning',
+			category: 'captions',
+			lineId: firstLine.id,
+			message: `Opening OST is ${countWords(firstLine.onScreenText)} words. Target 3–7 punchy words.`
+		});
+	}
+
+	// Per-line anti-slop & cliché checks
+	let emDashCount = 0;
+	for (const line of lines) {
+		const lower = line.text.toLowerCase();
+		emDashCount += (line.text.match(/—/g) || []).length;
+
+		for (const word of SLOP_WORDS) {
+			const re = new RegExp(`\\b${word}\\b`, 'i');
+			if (re.test(lower)) {
+				issues.push({
+					id: `slop-${line.id}-${word}`,
+					severity: 'error',
+					category: 'slop',
+					lineId: line.id,
+					message: `AI tell word "${word}" in line "${line.text.slice(0, 44)}…". Replace with a concrete noun or plain verb.`
+				});
+			}
+		}
+
+		for (const phrase of SLOP_PHRASES) {
+			if (lower.includes(phrase)) {
+				issues.push({
+					id: `phrase-${line.id}-${phrase}`,
+					severity: 'error',
+					category: 'slop',
+					lineId: line.id,
+					message: `Cliché phrase "${phrase}" detected. Cut throat-clearing and open directly on signal.`
+				});
+			}
+		}
+
+		for (const name of BANNED_NAMES) {
+			const re = new RegExp(`\\b${name}\\b`, 'i');
+			if (re.test(lower)) {
+				issues.push({
+					id: `name-${line.id}-${name}`,
+					severity: 'warning',
+					category: 'slop',
+					lineId: line.id,
+					message: `Overused AI cast name "${name}". Swap for a grounded, less generic name.`
+				});
+			}
+		}
+
+		if (line.onScreenText && countWords(line.onScreenText) > 9) {
+			issues.push({
+				id: `ost-long-${line.id}`,
+				severity: 'info',
+				category: 'captions',
+				lineId: line.id,
+				message: `OST line has ${countWords(line.onScreenText)} words; short overlay beats read faster on mobile.`
+			});
+		}
+	}
+
+	if (emDashCount > 3) {
+		issues.push({
+			id: 'em-dash-density',
+			severity: 'warning',
+			category: 'slop',
+			message: `Heavy em-dash usage (${emDashCount} across script). Mix colons, periods, or shorter sentences.`
+		});
+	}
+
+	// Duration & pacing checks
+	const target = doc.brief.targetDurationSec || 40;
+	if (m.estimatedDurationSec > target + 12) {
+		issues.push({
+			id: 'runtime-over',
+			severity: 'warning',
+			category: 'pacing',
+			message: `Estimated runtime (${m.estimatedDurationSec}s) runs ${Math.round(m.estimatedDurationSec - target)}s over your ${target}s target. Trim filler lines or raise speed.`
+		});
+	} else if (m.estimatedDurationSec < Math.max(15, target - 16)) {
+		issues.push({
+			id: 'runtime-under',
+			severity: 'info',
+			category: 'pacing',
+			message: `Estimated runtime (${m.estimatedDurationSec}s) is well under your ${target}s target. Fine for high-completion Shorts if the payoff lands.`
+		});
+	}
+
+	if (m.avgSceneSec > 7.5 && m.sceneCount > 0) {
+		issues.push({
+			id: 'scene-hold-long',
+			severity: 'warning',
+			category: 'pacing',
+			message: `Average scene lasts ${m.avgSceneSec}s. Plan sub-beats/camera shifts every 2–4s to prevent retention cliffs.`
+		});
+	}
+
+	if (m.ostCoveragePct < 60) {
+		issues.push({
+			id: 'ost-coverage-low',
+			severity: 'info',
+			category: 'captions',
+			message: `Only ${m.ostCoveragePct}% of lines have muted-first on-screen text overlays.`
+		});
+	}
+
+	// Fact-grounding checks for non-fiction channels (placeholder hits already checked above)
+	if (doc.brief.format === 'facts_explainer') {
+		const realSources = doc.brief.verifiedSources.filter(
+			(s) => s.trim() && !isPlaceholderSource(s)
+		);
+		const placeholderHits = doc.brief.verifiedSources.filter((s) => isPlaceholderSource(s));
+		if (placeholderHits.length === 0 && realSources.length === 0) {
+			issues.push({
+				id: 'missing-sources',
+				severity: 'warning',
+				category: 'facts',
+				message: 'No verified web sources attached yet. Run Web Fact-Check before locking a facts explainer.'
+			});
+		}
+		const cautionCount = doc.narration.factChecks.filter((f) => f.status !== 'verified').length;
+		if (cautionCount > 0) {
+			issues.push({
+				id: 'unverified-claims',
+				severity: 'warning',
+				category: 'facts',
+				message: `${cautionCount} claim(s) flagged for manual fact-check before recording.`
+			});
+		}
+	}
+
+	// Serialized ending check
+	if (doc.brief.format === 'serialized_interactive') {
+		const hasChoices = Boolean(doc.narration.choices?.A?.trim() && doc.narration.choices?.B?.trim());
+		if (!hasChoices) {
+			issues.push({
+				id: 'missing-ab-choices',
+				severity: 'warning',
+				category: 'ending',
+				message: 'Interactive episodes need two equally chaotic A and B viewer vote options.'
+			});
+		}
+	}
+
+	return issues;
+}
+
+export function createDefaultAvBlueprint(
+	format: ChannelFormat,
+	narratorProfile = 'curious-science-host',
+	resolution: [number, number] = [1080, 1920],
+	fps = 30
+): AvBlueprintSection {
+	const isSerialized = format === 'serialized_interactive';
+	return {
+		locked: false,
+		audioEngine: {
+			masterLoudnessLufs: -16,
+			truePeakDb: -1.5,
+			sampleRateHz: 48000,
+			whisperModel: 'base.en',
+			speakers: isSerialized
+				? [
+						{
+							speakerId: 'clerk',
+							label: 'Protagonist / Clerk',
+							engine: 'kokoro-onnx',
+							voiceId: 'am_adam',
+							baseSpeed: 1.14,
+							fxPreset: 'clean_warm',
+							notes: 'Deadpan relatable tension'
+						},
+						{
+							speakerId: 'clerk_whisper',
+							label: 'Protagonist (Whisper)',
+							engine: 'kokoro-onnx',
+							voiceId: 'am_adam',
+							baseSpeed: 1.1,
+							fxPreset: 'whisper_close_mic',
+							notes: 'Panicked aside'
+						},
+						{
+							speakerId: 'entity',
+							label: 'Entity / Threat',
+							engine: 'kokoro-onnx',
+							voiceId: 'am_onyx',
+							baseSpeed: 0.9,
+							fxPreset: 'entity_deep_reverb',
+							notes: 'Calm, eerie, low register'
+						}
+					]
+				: [
+						{
+							speakerId: 'narrator',
+							label: narratorProfile || 'Host Narrator',
+							engine: 'kokoro-onnx',
+							voiceId: 'am_michael',
+							baseSpeed: 1.15,
+							fxPreset: 'clean_warm',
+							notes: 'Crisp, curious, slightly witty pacing'
+						}
+					]
+		},
+		music: {
+			mode: isSerialized ? 'ambient_bed' : 'procedural_groove',
+			mood: isSerialized ? 'tense low fluorescent hum + rain drone' : 'curious rhythmic pluck',
+			bpm: isSerialized ? 92 : 120,
+			musicalKey: isSerialized ? 'D minor' : 'A minor',
+			chordProgression: isSerialized ? 'drone on D1/A1' : 'Am -> G -> F -> E7',
+			baseVolume: isSerialized ? 0.24 : 0.28,
+			duckRatio: 0.25,
+			fadeInSec: 0.2,
+			fadeOutSec: 1.0,
+			pauseCue: {
+				enabled: true,
+				lineId: null,
+				triggerWord: '',
+				offsetSec: -0.25,
+				durationSec: 0.85,
+				duckToVolume: 0.08,
+				reason: 'Brief silence drop right before the twist or punchline.'
+			},
+			notes: ''
+		},
+		sfx: [],
+		visual: {
+			style: isSerialized ? 'ps1-ps2-low-poly' : '2d-vector',
+			paletteName: isSerialized ? '3 AM Fluorescent Slate' : 'Editorial Amber Slate',
+			palette: isSerialized
+				? {
+						bg: '#0b1014',
+						surface: '#1b262c',
+						ink: '#edf2f4',
+						accent: '#d9f99d',
+						secondary: '#f59e0b',
+						danger: '#ef4444'
+					}
+				: {
+						bg: '#161412',
+						surface: '#24201c',
+						ink: '#f7f2ea',
+						accent: '#f59e0b',
+						secondary: '#38bdf8',
+						danger: '#ef4444'
+					},
+			typography: {
+				displayFont: isSerialized ? 'JetBrains Mono' : 'Space Grotesk',
+				bodyFont: 'Inter',
+				monoFont: 'JetBrains Mono'
+			},
+			resolution,
+			fps,
+			captions: {
+				enabled: true,
+				wordsPerLine: 4,
+				position: 'bottom',
+				bottomOffsetPx: 410,
+				accentHex: isSerialized ? '#d9f99d' : '#f59e0b'
+			},
+			scenes: [],
+			lightingNote: '',
+			thumbnailConcept: ''
+		},
+		skillsUsed: [],
+		generatedAt: null
+	};
+}

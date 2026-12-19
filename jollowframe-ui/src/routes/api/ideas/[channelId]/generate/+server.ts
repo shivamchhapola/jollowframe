@@ -10,7 +10,8 @@ export const POST: RequestHandler = async ({ params, request }) => {
 		storyId: typeof body?.storyId === 'string' ? body.storyId : null,
 		winningVote: typeof body?.winningVote === 'string' ? body.winningVote : '',
 		focusTopic: typeof body?.focusTopic === 'string' ? body.focusTopic : '',
-		model: typeof body?.model === 'string' ? body.model : 'auto'
+		model: typeof body?.model === 'string' ? body.model : 'auto',
+		useWebResearch: Boolean(body?.useWebResearch)
 	});
 	return json(result, { status: result.ok ? 200 : 400 });
 };
