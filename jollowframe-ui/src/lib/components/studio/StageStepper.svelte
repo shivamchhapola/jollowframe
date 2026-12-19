@@ -9,7 +9,7 @@
 	import Upload from '@lucide/svelte/icons/upload';
 	import { cn } from '$lib/utils';
 
-	export type StudioStepId = 'concept' | 'narration' | 'blueprint' | 'audio' | 'publish';
+	export type StudioStepId = 'concept' | 'narration' | 'blueprint' | 'audio' | 'video' | 'publish';
 
 	let {
 		activeStep = 'narration',
@@ -24,6 +24,7 @@
 		hasAudio = false,
 		audioStale = false,
 		hasVideo = false,
+		videoStale = false,
 		isShipped = false,
 		onSelectStep
 	}: {
@@ -39,6 +40,7 @@
 		hasAudio?: boolean;
 		audioStale?: boolean;
 		hasVideo?: boolean;
+		videoStale?: boolean;
 		isShipped?: boolean;
 		onSelectStep: (step: StudioStepId) => void;
 	} = $props();
@@ -88,11 +90,10 @@
 			id: 'video',
 			num: '5',
 			label: 'Video',
-			sub: hasVideo ? 'Rendered' : 'Soon',
-			kind: 'disabled' as const,
+			kind: 'tab' as const,
 			done: hasVideo,
-			locked: false,
-			stale: false,
+			locked: hasVideo && !videoStale,
+			stale: videoStale,
 			icon: Clapperboard
 		},
 		{
@@ -155,29 +156,6 @@
 						<Icon aria-hidden="true" class="size-3.5 shrink-0 opacity-80" />
 						<span>{step.label}</span>
 					</button>
-				{:else}
-					<div
-						class="flex h-9 w-full items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium whitespace-nowrap text-muted-foreground/55"
-						title="{step.label} automation is planned in the next milestone"
-					>
-						<span
-							class={cn(
-								'inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold tabular-nums',
-								step.done ? 'bg-success/20 text-success' : 'bg-muted/70 text-muted-foreground/60'
-							)}
-						>
-							{#if step.done}
-								<Check aria-hidden="true" class="size-3" />
-							{:else}
-								{step.num}
-							{/if}
-						</span>
-						<Icon aria-hidden="true" class="size-3.5 shrink-0 opacity-60" />
-						<span>{step.label}</span>
-						{#if step.sub}
-							<span class="hidden rounded bg-muted/70 px-1.5 py-0.5 text-[10px] font-normal xl:inline">{step.sub}</span>
-						{/if}
-					</div>
 				{/if}
 			</li>
 		{/each}

@@ -19,6 +19,7 @@
 	import NarrationStep from '$lib/components/studio/NarrationStep.svelte';
 	import AvBlueprintStep from '$lib/components/studio/AvBlueprintStep.svelte';
 	import AudioStep from '$lib/components/studio/AudioStep.svelte';
+	import VideoStep from '$lib/components/studio/VideoStep.svelte';
 	import PublishStep from '$lib/components/studio/PublishStep.svelte';
 	import JsonPreviewModal from '$lib/components/studio/JsonPreviewModal.svelte';
 	import {
@@ -90,10 +91,14 @@
 	let synthBusyAll = $state(false);
 	let assembling = $state(false);
 	let audioMessage = $state<{ ok: boolean; text: string } | null>(null);
+	let rendering = $state(false);
+	let renderMessage = $state<{ ok: boolean; text: string } | null>(null);
+	let previewUrl = $state<string | null>(null);
 
 	let saveTimer: ReturnType<typeof setTimeout> | null = null;
 	let genTimer: ReturnType<typeof setTimeout> | null = null;
 	let audioTimer: ReturnType<typeof setTimeout> | null = null;
+	let renderTimer: ReturnType<typeof setTimeout> | null = null;
 
 	function setAudioMessage(next: { ok: boolean; text: string } | null) {
 		if (audioTimer) clearTimeout(audioTimer);
@@ -125,10 +130,21 @@
 		}
 	}
 
+	function setRenderMessage(next: { ok: boolean; text: string } | null) {
+		if (renderTimer) clearTimeout(renderTimer);
+		renderMessage = next;
+		if (next?.ok) {
+			renderTimer = setTimeout(() => {
+				renderMessage = null;
+			}, 5000);
+		}
+	}
+
 	onDestroy(() => {
 		if (saveTimer) clearTimeout(saveTimer);
 		if (genTimer) clearTimeout(genTimer);
 		if (audioTimer) clearTimeout(audioTimer);
+		if (renderTimer) clearTimeout(renderTimer);
 	});
 
 	let metrics = $derived(
@@ -183,6 +199,8 @@
 		setSaveStatus(null);
 		setGenMessage(null);
 		setAudioMessage(null);
+		setRenderMessage(null);
+		previewUrl = null;
 		researchError = null;
 		const realSources = (data.doc?.brief?.verifiedSources || []).filter(
 			(s: string) => s.trim() && !isPlaceholderSource(s)
@@ -192,6 +210,8 @@
 			activeStep = 'publish';
 		} else if (data.doc?.avBlueprint?.locked && !data.project?.hasAudio) {
 			activeStep = 'audio';
+		} else if (data.doc?.avBlueprint?.locked && data.project?.hasAudio && !data.project?.hasVideo) {
+			activeStep = 'video';
 		} else if (data.doc?.avBlueprint?.locked) {
 			activeStep = 'publish';
 		} else if (data.doc?.narration?.locked) {
@@ -586,6 +606,70 @@
 		}
 	}
 
+	async function handleRenderPreview() {
+		if (!doc || !channelId || !projectId) return;
+		rendering = true;
+		setRenderMessage(null);
+		try {
+			const res = await fetch(
+				`/api/studio/${encodeURIComponent(channelId)}/${encodeURIComponent(projectId)}/video/generate-preview`,
+				{
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ doc })
+				}
+			);
+			const data = await res.json();
+			if (!res.ok || !data?.ok) {
+				setRenderMessage({ ok: false, text: data?.error || 'Preview generation failed.' });
+				return;
+			}
+			previewUrl = data.previewUrl || null;
+			setRenderMessage({
+				ok: true,
+				text: data.message || 'Preview HTML generated successfully.'
+			});
+		} catch (err) {
+			setRenderMessage({
+				ok: false,
+				text: err instanceof Error ? err.message : 'Render preview failed.'
+			});
+		} finally {
+			rendering = false;
+		}
+	}
+
+	async function handleLoadExistingPreview() {
+		if (!channelId || !projectId) return;
+		rendering = true;
+		setRenderMessage(null);
+		try {
+			const res = await fetch(
+				`/api/studio/${encodeURIComponent(channelId)}/${encodeURIComponent(projectId)}/video/generate-preview`
+			);
+			const data = await res.json();
+			if (!res.ok || !data?.ok || !data.previewUrl) {
+				setRenderMessage({
+					ok: false,
+					text: data?.error || 'No existing preview found. Generate one first.'
+				});
+				return;
+			}
+			previewUrl = data.previewUrl;
+			setRenderMessage({
+				ok: true,
+				text: 'Loaded existing preview from disk.'
+			});
+		} catch (err) {
+			setRenderMessage({
+				ok: false,
+				text: err instanceof Error ? err.message : 'Failed to load preview.'
+			});
+		} finally {
+			rendering = false;
+		}
+	}
+
 	function handleKeydown(e: KeyboardEvent) {
 		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
 			e.preventDefault();
@@ -612,6 +696,7 @@
 					}))
 		)
 	);
+	let videoStale = $derived(Boolean(projectMeta?.hasVideo && audioStale));
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
@@ -739,10 +824,12 @@
 			hasAudio={Boolean(projectMeta?.hasAudio)}
 			{audioStale}
 			hasVideo={Boolean(projectMeta?.hasVideo)}
+			{videoStale}
 			{isShipped}
 			onSelectStep={(step) => {
 				activeStep = step;
 				setGenMessage(null);
+				setRenderMessage(null);
 			}}
 		/>
 
@@ -811,6 +898,18 @@
 				onSynthAll={handleSynthAll}
 				onSynthLine={handleSynthLine}
 				onAssemble={handleAssemble}
+				onDirty={markDirty}
+			/>
+		{:else if activeStep === 'video'}
+			<VideoStep
+				bind:doc
+				{audioStatus}
+				generateMessage={renderMessage}
+				{rendering}
+				{previewUrl}
+				onDismissMessage={() => setRenderMessage(null)}
+				onGeneratePreview={handleLoadExistingPreview}
+				onRenderVideo={handleRenderPreview}
 				onDirty={markDirty}
 			/>
 		{:else}
