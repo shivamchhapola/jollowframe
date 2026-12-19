@@ -8,6 +8,8 @@
 	import FolderArchive from '@lucide/svelte/icons/folder-archive';
 	import ShieldCheck from '@lucide/svelte/icons/shield-check';
 	import { useStudio } from '$lib/studio.svelte';
+	import GitSyncCard from '$lib/components/GitSyncCard.svelte';
+	import StorageTreemap from '$lib/components/StorageTreemap.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Badge } from '$lib/components/ui/badge';
 	import * as Card from '$lib/components/ui/card';
@@ -77,6 +79,7 @@
 	let error = $state<string | null>(null);
 	let resultMessage = $state<{ ok: boolean; text: string } | null>(null);
 	let confirmOpen = $state(false);
+	let treeRefreshKey = $state(0);
 
 	let purgeCats = $state<Record<CatKey, boolean>>({
 		video: true,
@@ -217,6 +220,7 @@
 					ok: true,
 					text: `Purged ${data.deletedFiles} file${data.deletedFiles === 1 ? '' : 's'} and freed ${formatBytes(data.freedBytes)}. Manifests, scripts, and source code were kept intact.`
 				};
+				treeRefreshKey += 1;
 				await Promise.all([loadStorage(), studio.load(true)]);
 			} else {
 				resultMessage = {
@@ -368,6 +372,12 @@
 			</div>
 		</div>
 	</section>
+
+	<!-- GitHub Backup & Sync -->
+	<GitSyncCard onSynced={() => (treeRefreshKey += 1)} />
+
+	<!-- Visual Repository & Disk Treemap (Apache ECharts) -->
+	<StorageTreemap refreshKey={treeRefreshKey} />
 
 	<!-- Policy & Category Controls -->
 	<Card.Root>

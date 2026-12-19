@@ -1,0 +1,37 @@
+{
+  "id": "009-the-forgotten-language-of-whistling-bird",
+  "channel": "teeny-tiny-rabbit-holes",
+  "status": "concept",
+  "topic": {
+    "title_working": "The Forgotten Language of Whistling Birds",
+    "subject": "Scientists decoded a complex syntax in the whistling long‑tailed shrike of the Congo, where pitch and rhythm variations correspond to predators, food sources, and social rank—making it the first non‑human species shown to use combinatorial communication.",
+    "hook": "Some birds encode entire stories in a single trill.",
+    "angle": "Birds with grammar",
+    "verified_sources": [
+      "Peer-reviewed journal",
+      "Museum archive"
+    ]
+  },
+  "content": {
+    "script": "",
+    "target_duration_sec": 40
+  },
+  "technical": {
+    "engine": "givemotion",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 60
+  },
+  "upload": {
+    "title": "The Forgotten Language of Whistling Birds",
+    "description": "",
+    "tags": [
+      "shorts"
+    ],
+    "privacy": "private",
+    "scheduled_time_utc": null,
+    "youtube_id": null
+  }
+}

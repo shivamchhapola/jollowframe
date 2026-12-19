@@ -12,6 +12,7 @@
 	import ThumbsUp from '@lucide/svelte/icons/thumbs-up';
 	import Play from '@lucide/svelte/icons/play';
 	import CheckSquare from '@lucide/svelte/icons/check-square';
+	import Lightbulb from '@lucide/svelte/icons/lightbulb';
 	import X from '@lucide/svelte/icons/x';
 	import { useStudio } from '$lib/studio.svelte';
 	import { VideoTable } from '$lib/components';
@@ -330,14 +331,18 @@
 				</div>
 			</div>
 
-			{#if !ytStatus?.connected && ytStatus?.hasClientSecret}
-				<div class="shrink-0">
+			<div class="flex shrink-0 flex-wrap items-center gap-2">
+				<Button href="/ideas?channel={channelId}" variant="outline" size="sm">
+					<Lightbulb data-icon="inline-start" aria-hidden="true" />
+					Generate Ideas
+				</Button>
+				{#if !ytStatus?.connected && ytStatus?.hasClientSecret}
 					<Button href="/api/youtube/auth?channelId={channelId}" variant="default" size="sm">
 						<Link2 data-icon="inline-start" aria-hidden="true" />
 						Connect YouTube
 					</Button>
-				</div>
-			{/if}
+				{/if}
+			</div>
 		</header>
 
 		{#if justConnected && !syncMessage}

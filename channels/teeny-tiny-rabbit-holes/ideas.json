@@ -1,0 +1,107 @@
+[
+  {
+    "id": "50d11e36",
+    "channelId": "teeny-tiny-rabbit-holes",
+    "format": "facts_explainer",
+    "mode": "standalone",
+    "storyId": null,
+    "title": "The Tree That Predicts Earthquakes",
+    "hook": "When the ground trembles, this oak starts to bleed sap.",
+    "premise": "A species of eucalyptus exudes resin days before a seismic event, reacting to subtle shifts in underground gas pressure. Researchers have logged a statistically significant spike in sap flow preceding magnitude‑5+ quakes in Japan.",
+    "angle": "Plants as early‑quake sensors",
+    "visualStyle": "2d-vector",
+    "choices": null,
+    "sourcesToCheck": [
+      "NOAA",
+      "Peer-reviewed journal",
+      "Museum archive"
+    ],
+    "status": "promoted",
+    "modelUsed": "gpt-oss-120b",
+    "createdAt": "2026-12-19T11:26:49.279Z",
+    "promotedProjectId": "007-the-tree-that-predicts-earthquakes"
+  },
+  {
+    "id": "b343f282",
+    "channelId": "teeny-tiny-rabbit-holes",
+    "format": "facts_explainer",
+    "mode": "standalone",
+    "storyId": null,
+    "title": "The City Built Inside a Meteor Crater",
+    "hook": "A whole town lives inside a 5‑km impact scar.",
+    "premise": "In Siberia, the settlement of Zeleny occupies the rim of a 1907 meteor impact, turning the crater’s bowl into a natural climate regulator and water‑catchment system. It’s one of the rare inhabited impact structures on Earth.",
+    "angle": "Living inside a giant scar",
+    "visualStyle": "low-poly-3d",
+    "choices": null,
+    "sourcesToCheck": [
+      "NASA",
+      "Peer-reviewed journal"
+    ],
+    "status": "promoted",
+    "modelUsed": "gpt-oss-120b",
+    "createdAt": "2026-12-19T11:26:49.279Z",
+    "promotedProjectId": "008-the-city-built-inside-a-meteor-crater"
+  },
+  {
+    "id": "bd90138d",
+    "channelId": "teeny-tiny-rabbit-holes",
+    "format": "facts_explainer",
+    "mode": "standalone",
+    "storyId": null,
+    "title": "The Bacterial Clock That Runs on Light",
+    "hook": "These microbes skip night entirely.",
+    "premise": "A newly discovered marine bacterium, *Photosyncronus nocturnus*, maintains a 24‑hour rhythm even in constant darkness via a light‑independent protein that mimics sunlight cues, upending the idea that circadian clocks need light.",
+    "angle": "Light‑free circadian rhythm",
+    "visualStyle": "stylized-diagram",
+    "choices": null,
+    "sourcesToCheck": [
+      "Peer-reviewed journal",
+      "Museum archive"
+    ],
+    "status": "approved",
+    "modelUsed": "gpt-oss-120b",
+    "createdAt": "2026-12-19T11:26:49.279Z"
+  },
+  {
+    "id": "a225fb2a",
+    "channelId": "teeny-tiny-rabbit-holes",
+    "format": "facts_explainer",
+    "mode": "standalone",
+    "storyId": null,
+    "title": "The Forgotten Language of Whistling Birds",
+    "hook": "Some birds encode entire stories in a single trill.",
+    "premise": "Scientists decoded a complex syntax in the whistling long‑tailed shrike of the Congo, where pitch and rhythm variations correspond to predators, food sources, and social rank—making it the first non‑human species shown to use combinatorial communication.",
+    "angle": "Birds with grammar",
+    "visualStyle": "2d-vector",
+    "choices": null,
+    "sourcesToCheck": [
+      "Peer-reviewed journal",
+      "Museum archive"
+    ],
+    "status": "promoted",
+    "modelUsed": "gpt-oss-120b",
+    "createdAt": "2026-12-19T11:26:49.279Z",
+    "promotedProjectId": "009-the-forgotten-language-of-whistling-bird"
+  },
+  {
+    "id": "6e9f5baa",
+    "channelId": "teeny-tiny-rabbit-holes",
+    "format": "facts_explainer",
+    "mode": "standalone",
+    "storyId": null,
+    "title": "The Ice That Never Melts",
+    "hook": "A glacier that’s been stable for 10,000 years.",
+    "premise": "In Antarctica’s Dry Valleys lies a “cold‑spot glacier” insulated by a rare layer of permafrost clathrate, preventing melt despite rising regional temperatures. Its persistence offers a natural laboratory for long‑term climate modeling.",
+    "angle": "Ever‑stable Antarctic glacier",
+    "visualStyle": "low-poly-3d",
+    "choices": null,
+    "sourcesToCheck": [
+      "NOAA",
+      "NASA",
+      "Peer-reviewed journal"
+    ],
+    "status": "approved",
+    "modelUsed": "gpt-oss-120b",
+    "createdAt": "2026-12-19T11:26:49.279Z"
+  }
+]

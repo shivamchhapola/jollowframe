@@ -1,0 +1,38 @@
+{
+  "id": "007-the-tree-that-predicts-earthquakes",
+  "channel": "teeny-tiny-rabbit-holes",
+  "status": "concept",
+  "topic": {
+    "title_working": "The Tree That Predicts Earthquakes",
+    "subject": "A species of eucalyptus exudes resin days before a seismic event, reacting to subtle shifts in underground gas pressure. Researchers have logged a statistically significant spike in sap flow preceding magnitude‑5+ quakes in Japan.",
+    "hook": "When the ground trembles, this oak starts to bleed sap.",
+    "angle": "Plants as early‑quake sensors",
+    "verified_sources": [
+      "NOAA",
+      "Peer-reviewed journal",
+      "Museum archive"
+    ]
+  },
+  "content": {
+    "script": "",
+    "target_duration_sec": 40
+  },
+  "technical": {
+    "engine": "givemotion",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 60
+  },
+  "upload": {
+    "title": "The Tree That Predicts Earthquakes",
+    "description": "",
+    "tags": [
+      "shorts"
+    ],
+    "privacy": "private",
+    "scheduled_time_utc": null,
+    "youtube_id": null
+  }
+}

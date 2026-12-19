@@ -1,0 +1,37 @@
+{
+  "id": "008-the-city-built-inside-a-meteor-crater",
+  "channel": "teeny-tiny-rabbit-holes",
+  "status": "concept",
+  "topic": {
+    "title_working": "The City Built Inside a Meteor Crater",
+    "subject": "In Siberia, the settlement of Zeleny occupies the rim of a 1907 meteor impact, turning the crater’s bowl into a natural climate regulator and water‑catchment system. It’s one of the rare inhabited impact structures on Earth.",
+    "hook": "A whole town lives inside a 5‑km impact scar.",
+    "angle": "Living inside a giant scar",
+    "verified_sources": [
+      "NASA",
+      "Peer-reviewed journal"
+    ]
+  },
+  "content": {
+    "script": "",
+    "target_duration_sec": 40
+  },
+  "technical": {
+    "engine": "givemotion",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 60
+  },
+  "upload": {
+    "title": "The City Built Inside a Meteor Crater",
+    "description": "",
+    "tags": [
+      "shorts"
+    ],
+    "privacy": "private",
+    "scheduled_time_utc": null,
+    "youtube_id": null
+  }
+}

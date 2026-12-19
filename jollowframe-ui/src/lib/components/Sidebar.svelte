@@ -2,7 +2,9 @@
 	import { page } from '$app/stores';
 	import LayoutDashboard from '@lucide/svelte/icons/layout-dashboard';
 	import Film from '@lucide/svelte/icons/film';
+	import Lightbulb from '@lucide/svelte/icons/lightbulb';
 	import HardDrive from '@lucide/svelte/icons/hard-drive';
+	import Settings from '@lucide/svelte/icons/settings';
 	import Sun from '@lucide/svelte/icons/sun';
 	import Moon from '@lucide/svelte/icons/moon';
 	import X from '@lucide/svelte/icons/x';
@@ -98,6 +100,15 @@
 					{/if}
 				</a>
 				<a
+					href="/ideas"
+					onclick={closeMobile}
+					aria-current={pathname === '/ideas' ? 'page' : undefined}
+					class={navClass(pathname === '/ideas')}
+				>
+					<Lightbulb aria-hidden="true" class="size-4 shrink-0" />
+					<span class="flex-1 truncate">Ideas</span>
+				</a>
+				<a
 					href="/storage"
 					onclick={closeMobile}
 					aria-current={pathname === '/storage' ? 'page' : undefined}
@@ -113,6 +124,15 @@
 							{purgeableCount}
 						</span>
 					{/if}
+				</a>
+				<a
+					href="/settings"
+					onclick={closeMobile}
+					aria-current={pathname === '/settings' ? 'page' : undefined}
+					class={navClass(pathname === '/settings')}
+				>
+					<Settings aria-hidden="true" class="size-4 shrink-0" />
+					<span class="flex-1 truncate">Settings</span>
 				</a>
 			</div>
 

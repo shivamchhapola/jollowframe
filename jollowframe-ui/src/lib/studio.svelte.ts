@@ -10,8 +10,10 @@ export class StudioState {
 	error = $state<string | null>(null);
 	lastLoadedAt = $state<Date | null>(null);
 	purgeableOlderCount = $state(0);
+	freeLlmState = $state<'stopped' | 'starting' | 'running' | 'external' | 'error'>('stopped');
 
 	private inflight: Promise<void> | null = null;
+	private autoStartChecked = false;
 
 	async load(force = false): Promise<void> {
 		if (this.inflight && !force) return this.inflight;
@@ -42,6 +44,10 @@ export class StudioState {
 					const st = await storageRes.json().catch(() => null);
 					this.purgeableOlderCount = Number(st?.summary?.purgeableOlderCount || 0);
 				}
+				if (!this.autoStartChecked) {
+					this.autoStartChecked = true;
+					this.maybeAutoStartFreeLlm();
+				}
 			} catch (err) {
 				this.error =
 					err instanceof Error
@@ -56,6 +62,30 @@ export class StudioState {
 
 		this.inflight = run;
 		return run;
+	}
+
+	async maybeAutoStartFreeLlm(): Promise<void> {
+		try {
+			const res = await fetch('/api/freellmapi/status');
+			if (!res.ok) return;
+			const data = await res.json();
+			this.freeLlmState = data?.process?.state || 'stopped';
+			if (
+				data?.config?.autoStart &&
+				data?.validation?.valid &&
+				!data?.health?.reachable &&
+				data?.process?.state === 'stopped'
+			) {
+				this.freeLlmState = 'starting';
+				const startRes = await fetch('/api/freellmapi/start', { method: 'POST' });
+				const started = await startRes.json().catch(() => null);
+				if (started?.status?.process?.state) {
+					this.freeLlmState = started.status.process.state;
+				}
+			}
+		} catch {
+			// Silent background check — never block dashboard load
+		}
 	}
 
 	get allProjects() {
