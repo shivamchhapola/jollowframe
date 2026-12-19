@@ -1,10 +1,8 @@
 import fs from 'fs-extra';
 import path from 'path';
 import crypto from 'node:crypto';
-import { checkHealth, readConfig } from './freellmapi';
-
-const BASE_DIR = process.env.JOLLOWFRAME_BASE || path.join(process.cwd(), '..');
-const CHANNELS_DIR = path.join(BASE_DIR, 'channels');
+import { checkGatewayHealth, getActiveGatewayConfig } from './gateways';
+import { CHANNELS_DIR, isValidId, resolveSafeChild } from './paths';
 
 export type ChannelFormat = 'facts_explainer' | 'serialized_interactive' | 'general_shorts';
 export type IdeaMode = 'standalone' | 'new_story' | 'next_episode';
@@ -78,8 +76,9 @@ export function formatLabel(format: ChannelFormat): string {
 	}
 }
 
-function ideasPath(channelId: string): string {
-	return path.join(CHANNELS_DIR, channelId, 'ideas.json');
+function ideasPath(channelId: string): string | null {
+	if (!isValidId(channelId)) return null;
+	return resolveSafeChild(CHANNELS_DIR, channelId, 'ideas.json');
 }
 
 function slugify(input: string): string {
@@ -91,17 +90,23 @@ function slugify(input: string): string {
 }
 
 export async function readIdeas(channelId: string): Promise<IdeaItem[]> {
-	const data = await fs.readJson(ideasPath(channelId)).catch(() => null);
+	const file = ideasPath(channelId);
+	if (!file) return [];
+	const data = await fs.readJson(file).catch(() => null);
 	return Array.isArray(data) ? data : [];
 }
 
 export async function writeIdeas(channelId: string, ideas: IdeaItem[]): Promise<void> {
-	await fs.ensureDir(path.join(CHANNELS_DIR, channelId));
-	await fs.writeJson(ideasPath(channelId), ideas, { spaces: 2 });
+	const file = ideasPath(channelId);
+	if (!file) throw new Error(`Invalid channel ID: "${channelId}"`);
+	await fs.ensureDir(path.dirname(file));
+	await fs.writeJson(file, ideas, { spaces: 2 });
 }
 
 export async function getChannelIdeaContext(channelId: string): Promise<ChannelIdeaContext | null> {
-	const channelDir = path.join(CHANNELS_DIR, channelId);
+	if (!isValidId(channelId)) return null;
+	const channelDir = resolveSafeChild(CHANNELS_DIR, channelId);
+	if (!channelDir) return null;
 	const channelJson = await fs.readJson(path.join(channelDir, 'channel.json')).catch(() => null);
 	if (!channelJson) return null;
 
@@ -303,7 +308,7 @@ function extractJsonArray(rawText: string): unknown[] {
 	throw new Error('The model did not return a valid JSON array of ideas. Try again or pick another model.');
 }
 
-export async function generateIdeasWithFreeLlm(
+export async function generateIdeas(
 	channelId: string,
 	options: {
 		count?: number;
@@ -325,26 +330,31 @@ export async function generateIdeasWithFreeLlm(
 		return { ok: false, error: `Channel "${channelId}" not found.` };
 	}
 
-	const config = await readConfig();
-	const health = await checkHealth(config.baseUrl, config.apiKey, true);
+	const config = await getActiveGatewayConfig();
+	const health = await checkGatewayHealth(config.baseUrl, config.apiKey, true, config.label);
 	if (!health.reachable) {
 		return {
 			ok: false,
-			error: 'FreeLLMAPI is not reachable. Start it in Settings first.'
+			error: `${config.label} is not reachable. Start it in Settings first.`
 		};
 	}
 	if (health.needsKey) {
 		return {
 			ok: false,
-			error: 'FreeLLMAPI rejected the API key. Add your unified API key in Settings.'
+			error: `${config.label} rejected the API key. Add your API key in Settings.`
 		};
 	}
 
 	const requestedModel = options.model?.trim();
+	const availableModels = health.models || [];
+	const preferredAutoModel =
+		['ideas-free', 'auto/best-free', 'auto/cheap', 'auto/fast'].find((m) =>
+			availableModels.includes(m)
+		) ||
+		availableModels[0] ||
+		'auto';
 	const modelToUse =
-		requestedModel && requestedModel !== 'auto'
-			? requestedModel
-			: health.models?.[0] || 'auto';
+		requestedModel && requestedModel !== 'auto' ? requestedModel : preferredAutoModel;
 
 	const count = Math.max(1, Math.min(10, Math.floor(Number(options.count) || 5)));
 	const mode: IdeaMode =
@@ -393,7 +403,7 @@ export async function generateIdeasWithFreeLlm(
 			const errText = await res.text().catch(() => '');
 			return {
 				ok: false,
-				error: `FreeLLMAPI returned HTTP ${res.status}: ${errText.slice(0, 220) || res.statusText}`
+				error: `${config.label} returned HTTP ${res.status}: ${errText.slice(0, 220) || res.statusText}`
 			};
 		}
 

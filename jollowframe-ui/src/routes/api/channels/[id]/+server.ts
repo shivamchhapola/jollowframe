@@ -2,14 +2,23 @@ import { json } from '@sveltejs/kit';
 import fs from 'fs-extra';
 import path from 'path';
 import type { RequestHandler } from './$types';
+import {
+	CHANNELS_DIR,
+	isValidId,
+	resolveProjectMedia,
+	resolveSafeChild
+} from '$lib/server/paths';
 import { getChannelAvatar } from '$lib/utils';
-
-const BASE_DIR = process.env.JOLLOWFRAME_BASE || path.join(process.cwd(), '..');
-const CHANNELS_DIR = path.join(BASE_DIR, 'channels');
 
 export const GET: RequestHandler = async ({ params }) => {
 	const { id } = params;
-	const channelPath = path.join(CHANNELS_DIR, id);
+	if (!isValidId(id)) {
+		return json({ error: 'Invalid channel ID' }, { status: 400 });
+	}
+	const channelPath = resolveSafeChild(CHANNELS_DIR, id);
+	if (!channelPath) {
+		return json({ error: 'Invalid channel path' }, { status: 400 });
+	}
 	const projectsPath = path.join(channelPath, 'projects');
 
 	const channelData = await fs.readJson(path.join(channelPath, 'channel.json')).catch(() => null);
@@ -31,21 +40,13 @@ export const GET: RequestHandler = async ({ params }) => {
 				fs.readdir(projPath).catch(() => []),
 				fs.readdir(path.join(projPath, 'assets')).catch(() => [])
 			]);
-			const rootVideo = files.find((f) => f.endsWith('.mp4'));
-			const assetVideo = assetFiles.find((f) => f.endsWith('.mp4'));
-			const videoPath = rootVideo
-				? `/static/channels/${id}/projects/${projDir}/${rootVideo}`
-				: assetVideo
-					? `/static/channels/${id}/projects/${projDir}/assets/${assetVideo}`
-					: null;
-
-			const localThumb = assetFiles.find((f) => /-thumb\.(png|jpe?g|webp)$/i.test(f));
-			const thumbnailUrl = localThumb
-				? `/static/channels/${id}/projects/${projDir}/assets/${localThumb}`
-				: manifest.upload?.youtube_thumbnail_url ||
-					(manifest.upload?.youtube_id
-						? `https://i.ytimg.com/vi/${manifest.upload.youtube_id}/hqdefault.jpg`
-						: null);
+			const { videoPath, thumbnailUrl } = resolveProjectMedia(
+				id,
+				projDir,
+				manifest,
+				files,
+				assetFiles
+			);
 
 			return {
 				...manifest,

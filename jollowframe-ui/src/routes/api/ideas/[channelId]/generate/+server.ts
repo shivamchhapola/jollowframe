@@ -1,10 +1,10 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { generateIdeasWithFreeLlm } from '$lib/server/ideas';
+import { generateIdeas } from '$lib/server/ideas';
 
 export const POST: RequestHandler = async ({ params, request }) => {
 	const body = await request.json().catch(() => ({}));
-	const result = await generateIdeasWithFreeLlm(params.channelId, {
+	const result = await generateIdeas(params.channelId, {
 		count: typeof body?.count === 'number' ? body.count : Number(body?.count) || 5,
 		mode: body?.mode,
 		storyId: typeof body?.storyId === 'string' ? body.storyId : null,

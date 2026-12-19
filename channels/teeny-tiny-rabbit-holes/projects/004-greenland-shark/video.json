@@ -37,16 +37,16 @@
       "sharks",
       "shorts"
     ],
-    "privacy": "private",
-    "scheduled_time_utc": "2026-12-19T07:00:00Z",
+    "privacy": "public",
+    "scheduled_time_utc": null,
     "youtube_id": "-kkekOmOuC4",
     "categoryId": "28",
-    "youtube_thumbnail_url": "https://i9.ytimg.com/vi/-kkekOmOuC4/maxresdefault.jpg?sqp=CPDWmNkG&rs=AOn4CLDEr6cgPWwUpj4ha7NQrmEjWOyJUA",
+    "youtube_thumbnail_url": "https://i.ytimg.com/vi/-kkekOmOuC4/maxresdefault.jpg",
     "stats": {
-      "viewCount": 2,
-      "likeCount": 0,
+      "viewCount": 781,
+      "likeCount": 8,
       "commentCount": 0
     },
-    "last_synced_utc": "2026-12-19T07:00:32.217Z"
+    "last_synced_utc": "2026-12-19T13:01:01.713Z"
   }
 }

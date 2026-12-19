@@ -2,21 +2,22 @@ import { json } from '@sveltejs/kit';
 import fs from 'fs-extra';
 import path from 'path';
 import type { RequestHandler } from './$types';
-import { CHANNELS_DIR, walkProjectMedia, type StorageCategory } from '$lib/server/storage';
+import { CHANNELS_DIR, getDirStats, isValidId, resolveSafeChild } from '$lib/server/paths';
+import { walkProjectMedia, type StorageCategory } from '$lib/server/storage';
 
 interface PurgeTarget {
 	channelId: string;
 	projectId: string;
 }
 
-const VALID_ID = /^[a-zA-Z0-9._-]+$/;
-
 async function removeEmptyDirs(dir: string, stopAt: string) {
-	if (path.resolve(dir) === path.resolve(stopAt)) return;
-	const entries = await fs.readdir(dir).catch(() => null);
+	const resolvedDir = path.resolve(dir);
+	const resolvedStop = path.resolve(stopAt);
+	if (resolvedDir === resolvedStop || !resolvedDir.startsWith(resolvedStop + path.sep)) return;
+	const entries = await fs.readdir(resolvedDir).catch(() => null);
 	if (!entries || entries.length > 0) return;
-	await fs.rmdir(dir).catch(() => null);
-	await removeEmptyDirs(path.dirname(dir), stopAt);
+	await fs.rmdir(resolvedDir).catch(() => null);
+	await removeEmptyDirs(path.dirname(resolvedDir), resolvedStop);
 }
 
 export const POST: RequestHandler = async ({ request }) => {
@@ -36,8 +37,7 @@ export const POST: RequestHandler = async ({ request }) => {
 			thumbnails: Boolean(body?.categories?.thumbnails)
 		};
 
-		const selectedCats = (Object.keys(cats) as StorageCategory[]).filter((k) => cats[k]);
-		if (selectedCats.length === 0) {
+		if (!(Object.keys(cats) as StorageCategory[]).some((k) => cats[k])) {
 			return json({ ok: false, error: 'Select at least one file category to purge.' }, { status: 400 });
 		}
 
@@ -50,13 +50,13 @@ export const POST: RequestHandler = async ({ request }) => {
 		const skipped: Array<{ id: string; reason: string }> = [];
 
 		for (const target of rawTargets.slice(0, 100)) {
-			if (!VALID_ID.test(target?.channelId || '') || !VALID_ID.test(target?.projectId || '')) {
+			if (!isValidId(target?.channelId) || !isValidId(target?.projectId)) {
 				skipped.push({ id: `${target?.channelId}/${target?.projectId}`, reason: 'Invalid ID' });
 				continue;
 			}
 
-			const projectPath = path.resolve(CHANNELS_DIR, target.channelId, 'projects', target.projectId);
-			if (!projectPath.startsWith(path.resolve(CHANNELS_DIR) + path.sep)) {
+			const projectPath = resolveSafeChild(CHANNELS_DIR, target.channelId, 'projects', target.projectId);
+			if (!projectPath) {
 				skipped.push({ id: `${target.channelId}/${target.projectId}`, reason: 'Invalid path' });
 				continue;
 			}
@@ -76,6 +76,7 @@ export const POST: RequestHandler = async ({ request }) => {
 			}
 
 			const { files } = await walkProjectMedia(projectPath);
+			const touchedDirs = new Set<string>();
 			for (const f of files) {
 				if (!cats[f.category]) continue;
 				const resolved = path.resolve(f.absPath);
@@ -83,45 +84,30 @@ export const POST: RequestHandler = async ({ request }) => {
 				await fs.remove(resolved);
 				deletedFiles += 1;
 				freedBytes += f.size;
-				await removeEmptyDirs(path.dirname(resolved), projectPath);
+				touchedDirs.add(path.dirname(resolved));
+			}
+
+			// Prune empty dirs deepest-first once per parent folder
+			const sortedDirs = [...touchedDirs].sort((a, b) => b.length - a.length);
+			for (const dir of sortedDirs) {
+				await removeEmptyDirs(dir, projectPath);
 			}
 		}
 
 		for (const extra of rawExtras.slice(0, 20)) {
-			if (
-				!VALID_ID.test(extra?.channelId || '') ||
-				(extra?.folder !== 'out' && extra?.folder !== 'review')
-			) {
+			if (!isValidId(extra?.channelId) || (extra?.folder !== 'out' && extra?.folder !== 'review')) {
 				continue;
 			}
-			const extraPath = path.resolve(CHANNELS_DIR, extra.channelId, extra.folder);
-			if (!extraPath.startsWith(path.resolve(CHANNELS_DIR) + path.sep)) continue;
-			if (!(await fs.pathExists(extraPath))) continue;
+			const extraPath = resolveSafeChild(CHANNELS_DIR, extra.channelId, extra.folder);
+			if (!extraPath || !(await fs.pathExists(extraPath))) continue;
 
-			const countAndSize = async (d: string) => {
-				const items = await fs.readdir(d, { withFileTypes: true }).catch(() => []);
-				for (const it of items) {
-					const fp = path.join(d, it.name);
-					if (it.isDirectory()) await countAndSize(fp);
-					else if (it.isFile()) {
-						const st = await fs.stat(fp).catch(() => null);
-						if (st) {
-							deletedFiles += 1;
-							freedBytes += st.size;
-						}
-					}
-				}
-			};
-			await countAndSize(extraPath);
+			const stats = await getDirStats(extraPath, new Set());
+			deletedFiles += stats.files;
+			freedBytes += stats.bytes;
 			await fs.remove(extraPath);
 		}
 
-		return json({
-			ok: true,
-			deletedFiles,
-			freedBytes,
-			skipped
-		});
+		return json({ ok: true, deletedFiles, freedBytes, skipped });
 	} catch (err) {
 		console.error('Error purging storage:', err);
 		return json({ ok: false, error: 'Failed to purge selected files.' }, { status: 500 });

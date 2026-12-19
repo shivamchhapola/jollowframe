@@ -10,7 +10,8 @@ export class StudioState {
 	error = $state<string | null>(null);
 	lastLoadedAt = $state<Date | null>(null);
 	purgeableOlderCount = $state(0);
-	freeLlmState = $state<'stopped' | 'starting' | 'running' | 'external' | 'error'>('stopped');
+	activeGatewayId = $state<'omniroute' | 'freellmapi'>('omniroute');
+	activeGatewayState = $state<'stopped' | 'starting' | 'running' | 'external' | 'error'>('stopped');
 
 	private inflight: Promise<void> | null = null;
 	private autoStartChecked = false;
@@ -46,7 +47,7 @@ export class StudioState {
 				}
 				if (!this.autoStartChecked) {
 					this.autoStartChecked = true;
-					this.maybeAutoStartFreeLlm();
+					this.maybeAutoStartActiveGateway();
 				}
 			} catch (err) {
 				this.error =
@@ -64,23 +65,27 @@ export class StudioState {
 		return run;
 	}
 
-	async maybeAutoStartFreeLlm(): Promise<void> {
+	async maybeAutoStartActiveGateway(): Promise<void> {
 		try {
-			const res = await fetch('/api/freellmapi/status');
+			const res = await fetch('/api/gateways');
 			if (!res.ok) return;
-			const data = await res.json();
-			this.freeLlmState = data?.process?.state || 'stopped';
+			const overview = await res.json();
+			const activeId: 'omniroute' | 'freellmapi' =
+				overview?.activeGateway === 'freellmapi' ? 'freellmapi' : 'omniroute';
+			this.activeGatewayId = activeId;
+			const data = overview?.gateways?.[activeId];
+			this.activeGatewayState = data?.process?.state || 'stopped';
 			if (
 				data?.config?.autoStart &&
 				data?.validation?.valid &&
 				!data?.health?.reachable &&
 				data?.process?.state === 'stopped'
 			) {
-				this.freeLlmState = 'starting';
-				const startRes = await fetch('/api/freellmapi/start', { method: 'POST' });
+				this.activeGatewayState = 'starting';
+				const startRes = await fetch(`/api/gateways/${activeId}/start`, { method: 'POST' });
 				const started = await startRes.json().catch(() => null);
 				if (started?.status?.process?.state) {
-					this.freeLlmState = started.status.process.state;
+					this.activeGatewayState = started.status.process.state;
 				}
 			}
 		} catch {

@@ -1,7 +1,7 @@
 {
   "id": "yfh-001-night-shift-ep-01",
   "channel": "your-fault-honestly",
-  "status": "scheduled",
+  "status": "published",
   "topic": {
     "title_working": "Night 1: Never Look Directly at Its Eyes",
     "subject": "Story 01 (The 3 AM Night-Shift Rulebook) — Episode 1 interactive PS1/PS2 horror-comedy Short",
@@ -27,21 +27,28 @@
     "source_path": "stories/story-01-night-shift-rulebook/episodes/ep-01/src/ep-01.html"
   },
   "upload": {
-    "title": "Night 1 at a 3 AM Gas Station... (Your Fault, Honestly #1)",
+    "title": "Night 1 at a 3 AM Gas Station",
     "description": "First night on the 3 AM shift. Two sticky notes on the register: NEVER look directly at its eyes, and $1.50 extra for cheese. Now it wants a Tuesday 2-for-1 deal... on a Wednesday. What do I do?\n\nA: Look up for the override code (risk breaking Rule 1)\nB: Give it 2 free hot dogs (hope it just leaves)\n\nVote A or B in the comments — top comment decides Part 2!\n\n#shorts #horrorcomedy #ps1 #ps2 #interactive #creepy #storytime #yourfaulthonestly",
     "tags": [
-      "shorts",
-      "horror comedy",
-      "ps1 horror",
-      "ps2 graphics",
-      "interactive story",
       "comments decide",
       "gas station horror",
+      "horror comedy",
+      "interactive story",
+      "ps1 horror",
+      "ps2 graphics",
+      "shorts",
       "your fault honestly"
     ],
     "categoryId": "24",
-    "privacy": "private",
-    "scheduled_time_utc": "2026-12-19T13:00:00.000Z",
-    "youtube_id": "nhrDgzpsxiw"
+    "privacy": "public",
+    "scheduled_time_utc": null,
+    "youtube_id": "nhrDgzpsxiw",
+    "youtube_thumbnail_url": "https://i.ytimg.com/vi/nhrDgzpsxiw/maxresdefault.jpg",
+    "stats": {
+      "viewCount": 2,
+      "likeCount": 0,
+      "commentCount": 0
+    },
+    "last_synced_utc": "2026-12-19T13:01:51.267Z"
   }
 }

@@ -2,15 +2,24 @@ import { json } from '@sveltejs/kit';
 import fs from 'fs-extra';
 import path from 'path';
 import type { RequestHandler } from './$types';
+import {
+	CHANNELS_DIR,
+	isValidId,
+	resolveProjectMedia,
+	resolveSafeChild
+} from '$lib/server/paths';
 import { getChannelAvatar } from '$lib/utils';
-
-const BASE_DIR = process.env.JOLLOWFRAME_BASE || path.join(process.cwd(), '..');
-const CHANNELS_DIR = path.join(BASE_DIR, 'channels');
 
 export const GET: RequestHandler = async ({ params }) => {
 	const { channelId, projectId } = params;
-	const channelPath = path.join(CHANNELS_DIR, channelId);
-	const projectPath = path.join(channelPath, 'projects', projectId);
+	if (!isValidId(channelId) || !isValidId(projectId)) {
+		return json({ error: 'Invalid channel or project ID' }, { status: 400 });
+	}
+	const channelPath = resolveSafeChild(CHANNELS_DIR, channelId);
+	const projectPath = resolveSafeChild(CHANNELS_DIR, channelId, 'projects', projectId);
+	if (!channelPath || !projectPath) {
+		return json({ error: 'Invalid project path' }, { status: 400 });
+	}
 
 	const [manifest, channelData] = await Promise.all([
 		fs.readJson(path.join(projectPath, 'video.json')).catch(() => null),
@@ -21,30 +30,19 @@ export const GET: RequestHandler = async ({ params }) => {
 		return json({ error: 'Video not found' }, { status: 404 });
 	}
 
-	const srcDir = path.join(projectPath, 'src');
-	const assetsDir = path.join(projectPath, 'assets');
-
 	const [projectFiles, sourceFiles, assetFiles] = await Promise.all([
 		fs.readdir(projectPath).catch(() => []),
-		fs.readdir(srcDir).catch(() => []),
-		fs.readdir(assetsDir).catch(() => [])
+		fs.readdir(path.join(projectPath, 'src')).catch(() => []),
+		fs.readdir(path.join(projectPath, 'assets')).catch(() => [])
 	]);
 
-	const rootVideoFile = projectFiles.find((f) => f.endsWith('.mp4'));
-	const assetVideoFile = assetFiles.find((f) => f.endsWith('.mp4'));
-	const videoPath = rootVideoFile
-		? `/static/channels/${channelId}/projects/${projectId}/${rootVideoFile}`
-		: assetVideoFile
-			? `/static/channels/${channelId}/projects/${projectId}/assets/${assetVideoFile}`
-			: null;
-
-	const localThumb = assetFiles.find((f) => /-thumb\.(png|jpe?g|webp)$/i.test(f));
-	const thumbnailUrl = localThumb
-		? `/static/channels/${channelId}/projects/${projectId}/assets/${localThumb}`
-		: manifest.upload?.youtube_thumbnail_url ||
-			(manifest.upload?.youtube_id
-				? `https://i.ytimg.com/vi/${manifest.upload.youtube_id}/hqdefault.jpg`
-				: null);
+	const { videoPath, thumbnailUrl } = resolveProjectMedia(
+		channelId,
+		projectId,
+		manifest,
+		projectFiles,
+		assetFiles
+	);
 
 	return json({
 		...manifest,

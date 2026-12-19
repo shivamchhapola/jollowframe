@@ -2,10 +2,11 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import fs from 'fs-extra';
 import path from 'path';
+import { BASE_DIR } from './paths';
 
 const execFileAsync = promisify(execFile);
 
-export const BASE_DIR = path.resolve(process.env.JOLLOWFRAME_BASE || path.join(process.cwd(), '..'));
+export { BASE_DIR };
 
 export const FORBIDDEN_STAGE_RE =
 	/(^|\/)auth\/|\.env($|\.)(?!example$)|token\.json$|oauth.*client|client_secret|\.(mp4|mov|webm|mkv|avi|wav|mp3|m4a|ogg|flac|aac)$/i;

@@ -1,8 +1,8 @@
 import fs from 'fs-extra';
 import path from 'path';
+import { BASE_DIR, CHANNELS_DIR, getDirStats } from './paths';
 
-export const BASE_DIR = process.env.JOLLOWFRAME_BASE || path.join(process.cwd(), '..');
-export const CHANNELS_DIR = path.join(BASE_DIR, 'channels');
+export { BASE_DIR, CHANNELS_DIR };
 
 export const VIDEO_EXTS = new Set(['.mp4', '.mov', '.webm', '.mkv', '.avi']);
 export const AUDIO_EXTS = new Set(['.wav', '.mp3', '.m4a', '.ogg', '.flac', '.aac']);
@@ -74,7 +74,7 @@ export async function walkProjectMedia(projectPath: string): Promise<{
 	async function visit(dir: string) {
 		const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
 		for (const entry of entries) {
-			if (entry.name === 'node_modules' || entry.name === 'auth') continue;
+			if (entry.name === 'node_modules' || entry.name === 'auth' || entry.isSymbolicLink()) continue;
 			const full = path.join(dir, entry.name);
 			if (entry.isDirectory()) {
 				await visit(full);
@@ -138,23 +138,7 @@ export async function scanStorage(retentionDays = 30) {
 		for (const extraFolder of ['out', 'review']) {
 			const extraPath = path.join(channelPath, extraFolder);
 			if (await fs.pathExists(extraPath)) {
-				let count = 0;
-				let bytes = 0;
-				const walkExtra = async (d: string) => {
-					const items = await fs.readdir(d, { withFileTypes: true }).catch(() => []);
-					for (const it of items) {
-						const fp = path.join(d, it.name);
-						if (it.isDirectory()) await walkExtra(fp);
-						else if (it.isFile()) {
-							const st = await fs.stat(fp).catch(() => null);
-							if (st) {
-								count++;
-								bytes += st.size;
-							}
-						}
-					}
-				};
-				await walkExtra(extraPath);
+				const { files: count, bytes } = await getDirStats(extraPath, new Set());
 				if (count > 0) {
 					channelExtras.push({ channelId, channelName, folder: extraFolder, files: count, bytes });
 					reviewBytes += bytes;

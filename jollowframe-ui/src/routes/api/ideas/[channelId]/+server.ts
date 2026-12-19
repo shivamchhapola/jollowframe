@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { formatLabel, getChannelIdeaContext, readIdeas } from '$lib/server/ideas';
-import { checkHealth, readConfig } from '$lib/server/freellmapi';
+import { checkGatewayHealth, getActiveGatewayConfig } from '$lib/server/gateways';
 
 export const GET: RequestHandler = async ({ params }) => {
 	try {
@@ -10,8 +10,8 @@ export const GET: RequestHandler = async ({ params }) => {
 			return json({ error: 'Channel not found.' }, { status: 404 });
 		}
 
-		const [ideas, config] = await Promise.all([readIdeas(params.channelId), readConfig()]);
-		const health = await checkHealth(config.baseUrl, config.apiKey, true);
+		const [ideas, config] = await Promise.all([readIdeas(params.channelId), getActiveGatewayConfig()]);
+		const health = await checkGatewayHealth(config.baseUrl, config.apiKey, true, config.label);
 
 		return json({
 			channel: {
@@ -27,6 +27,8 @@ export const GET: RequestHandler = async ({ params }) => {
 			},
 			ideas,
 			gateway: {
+				id: config.id,
+				label: config.label,
 				reachable: health.reachable,
 				needsKey: Boolean(health.needsKey),
 				ready: health.reachable && !health.needsKey,
