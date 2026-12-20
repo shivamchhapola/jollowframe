@@ -1,4 +1,4 @@
-import type { FactCheckNote, NarrationLine, ProductionDocument } from '../types/production';
+import type { FactCheckNote, NarrationLine, ProductionDocument } from '../../types/production';
 import type { FactualGateReport, FlaggedClaim } from './types';
 
 const BLOCKING_STATUSES = new Set(['caution', 'needs_check', 'unsupported', 'unverified']);

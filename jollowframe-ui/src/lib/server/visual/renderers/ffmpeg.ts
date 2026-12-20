@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import fs from 'fs-extra';
-import type { TimelineManifest } from '../../types/production';
+import type { TimelineManifest } from '../../../types/production';
 import type { VideoProbeInfo, VisualShot } from '../types';
 
 export interface ProcessResult {

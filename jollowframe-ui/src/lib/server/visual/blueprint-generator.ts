@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import type { NarrationLine, ProductionDocument, SceneShotPlan, TimelineManifest } from '../types/production';
+import type { NarrationLine, ProductionDocument, SceneShotPlan, TimelineManifest } from '../../types/production';
 import type {
 	AssetProviderId,
 	CameraMovementSpec,

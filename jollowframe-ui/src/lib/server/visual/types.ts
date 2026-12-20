@@ -1,4 +1,4 @@
-import type { FactCheckNote, TimelineManifest } from '../types/production';
+import type { FactCheckNote, TimelineManifest } from '../../types/production';
 
 export type VisualType =
 	| 'photo'
@@ -299,7 +299,7 @@ export type VideoProbeInfo = {
 
 export type ProjectBundle = {
 	projectDir: string;
-	production: import('../types/production').ProductionDocument;
+	production: import('../../types/production').ProductionDocument;
 	timeline: TimelineManifest;
 	narrationPath: string | null;
 	musicPath: string | null;
