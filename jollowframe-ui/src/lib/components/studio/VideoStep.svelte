@@ -60,12 +60,14 @@
 	let status = $state<VideoStatusPayload | null>(null);
 	let loading = $state(true);
 	let loadError = $state<string | null>(null);
-	let busy = $state<'compose' | 'check' | 'stills' | 'approve' | 'render' | 'lock' | null>(null);
+	let busy = $state<'visual' | 'compose' | 'check' | 'stills' | 'approve' | 'render' | 'lock' | null>(null);
 	let refreshingSceneId = $state<number | null>(null);
 	let approvingSceneId = $state<number | null>(null);
 	let message = $state<{ ok: boolean; text: string } | null>(null);
 	let quality = $state('standard');
 	let extraPrompt = $state('');
+	let visualStatus = $state<any>(null);
+	let visualError = $state<string | null>(null);
 
 	let pollTimer: ReturnType<typeof setTimeout> | null = null;
 	let lastKey = '';
@@ -341,6 +343,34 @@
 		ro.observe(parent);
 		update();
 		return { destroy: () => ro.disconnect() };
+	}
+
+	async function handleVisualPipeline() {
+		if (busy) return;
+		busy = 'visual';
+		visualError = null;
+		message = null;
+		try {
+			const res = await fetch(`/api/studio/${encodeURIComponent(channelId)}/${encodeURIComponent(projectId)}/visual`, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ forceFactGate: false })
+			});
+			const data = await res.json().catch(() => ({}));
+			visualStatus = data;
+			if (!res.ok || !data.ok) {
+				visualError = String(data.factGate?.summary || data.error || 'Visual pipeline failed.');
+				message = { ok: false, text: visualError };
+			} else {
+				message = { ok: true, text: 'Visual pipeline complete. 1080×1920 final MP4 and attribution manifest generated.' };
+				onVideoChanged?.({ hasVideo: true, status: 'rendered' });
+			}
+		} catch (err) {
+			visualError = err instanceof Error ? err.message : 'Visual pipeline request failed.';
+			message = { ok: false, text: visualError };
+		} finally {
+			busy = null;
+		}
 	}
 
 	async function handleCompose() {
@@ -701,7 +731,51 @@
 			</Alert>
 		{/if}
 
-		<!-- Authoring controls -->
+		<!-- Automated visual production pipeline -->
+		<div class="rounded-xl border border-border bg-card p-4">
+			<div class="mb-3 flex items-start justify-between gap-3">
+				<div>
+					<h3 class="flex items-center gap-2 text-sm font-semibold">
+						<Camera size={14} aria-hidden="true" />
+						Teeny Tiny Visual Production
+						<RunKindBadge kind="local" label="Headless · no HTML authoring" />
+					</h3>
+					<p class="mt-0.5 max-w-2xl text-[11px] text-muted-foreground">
+						Uses the locked timeline and existing audio, validates factual claims, researches licensed media,
+						renders reusable FFmpeg/Givemotion/Manim shots, and produces the final 1080×1920 MP4 automatically.
+					</p>
+				</div>
+				<Button
+					variant="default"
+					size="sm"
+					disabled={busy !== null || renderRunning || !hasAudio}
+					onclick={handleVisualPipeline}
+				>
+					{#if busy === 'visual'}
+						<Spinner class="size-3.5" />
+						Generating visuals…
+					{:else}
+						<Sparkles data-icon="inline-start" aria-hidden="true" />
+						Generate Visual Production
+					{/if}
+				</Button>
+			</div>
+			{#if visualStatus?.factGate && !visualStatus.factGate.passed}
+				<Alert variant="warning" class="text-xs">
+					<strong>Visual generation blocked by factual validation.</strong>
+					<span class="ml-1">{visualStatus.factGate.summary}</span>
+				</Alert>
+			{:else if visualStatus?.finalOutput}
+				<Alert variant="success" class="text-xs">
+					Final MP4: <code class="font-mono">{visualStatus.finalOutput}</code>
+				</Alert>
+			{/if}
+			{#if visualError && !message}
+				<Alert variant="destructive" class="text-xs">{visualError}</Alert>
+			{/if}
+		</div>
+
+		<!-- Legacy Givemotion authoring controls (optional fallback) -->
 		<div class="rounded-xl border border-border bg-card p-4">
 			<div class="mb-3 flex flex-wrap items-start justify-between gap-2">
 				<div>

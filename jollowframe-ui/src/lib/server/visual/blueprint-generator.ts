@@ -128,7 +128,7 @@ function chooseShotPlanForScene(
 			visualType: 'typography',
 			templateId: 'editorial_title_hook',
 			renderer: 'givemotion',
-			preferredProviders: ['wikimedia', 'nasa', 'pexels'],
+			preferredProviders: ['wikimedia', 'nasa', 'openverse'],
 			isRealCandidate: false,
 		};
 	}
@@ -198,7 +198,7 @@ function chooseShotPlanForScene(
 			visualType: index % 2 === 0 ? 'photo' : 'footage',
 			templateId: index % 2 === 0 ? 'photo_ken_burns_editorial' : 'fullscreen_footage_captions',
 			renderer: 'ffmpeg',
-			preferredProviders: ['wikimedia', 'nasa', 'internet-archive', 'pexels'],
+			preferredProviders: ['wikimedia', 'nasa', 'internet-archive', 'openverse', 'pexels'],
 			isRealCandidate: true,
 		};
 	}
@@ -210,7 +210,7 @@ function chooseShotPlanForScene(
 			visualType: 'photo',
 			templateId: 'photo_ken_burns_editorial',
 			renderer: 'ffmpeg',
-			preferredProviders: ['wikimedia', 'nasa', 'internet-archive', 'pexels'],
+			preferredProviders: ['wikimedia', 'nasa', 'internet-archive', 'openverse', 'pexels'],
 			isRealCandidate: true,
 		};
 	}

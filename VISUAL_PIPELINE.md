@@ -37,7 +37,8 @@ The pipeline does not rewrite `production.json`, narration, timeline, or existin
 
 ## Optional keys
 
-- `PEXELS_API_KEY`: enables Pexels provider. Wikimedia Commons, NASA, and Internet Archive remain available without keys.
+- `PEXELS_API_KEY`: optional legacy Pexels provider. No key is required for normal operation.
+- Keyless replacements: Wikimedia Commons, NASA, Internet Archive, and Openverse.
 
 ## Required tools
 

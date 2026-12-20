@@ -14,12 +14,14 @@ import { WikimediaCommonsProvider, type AssetProvider } from './providers/wikime
 import { NasaLibraryProvider } from './providers/nasa';
 import { InternetArchiveProvider } from './providers/internet-archive';
 import { PexelsProvider } from './providers/pexels';
+import { OpenverseProvider } from './providers/openverse';
 
 export function createDefaultProviders(pexelsApiKey?: string): AssetProvider[] {
 	return [
 		new WikimediaCommonsProvider(),
 		new NasaLibraryProvider(),
 		new InternetArchiveProvider(),
+		new OpenverseProvider(),
 		new PexelsProvider(pexelsApiKey),
 	];
 }

@@ -169,6 +169,8 @@ export function buildAttributionText(
 				? 'NASA Image and Video Library'
 				: provider === 'internet-archive'
 					? 'Internet Archive'
+					: provider === 'openverse'
+					? 'Openverse'
 					: 'Pexels';
 	parts.push(`via ${providerLabel}`);
 	if (license) parts.push(`(${license})`);

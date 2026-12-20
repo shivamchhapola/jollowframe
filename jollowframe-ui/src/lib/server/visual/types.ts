@@ -24,7 +24,7 @@ export type ShotTemplateId =
 
 export type AssetMediaType = 'image' | 'video';
 
-export type AssetProviderId = 'wikimedia' | 'nasa' | 'internet-archive' | 'pexels';
+export type AssetProviderId = 'wikimedia' | 'nasa' | 'internet-archive' | 'openverse' | 'pexels';
 
 export type CameraMovementSpec = {
 	type: 'static' | 'zoom_in' | 'zoom_out' | 'pan_left' | 'pan_right' | 'pan_up' | 'pan_down' | 'ken_burns';

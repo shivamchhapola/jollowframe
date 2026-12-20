@@ -602,6 +602,47 @@ async function sanitizeCompositionFile(paths: ProjectPaths): Promise<boolean> {
   return true;
 }
 
+function normalizeStructureAttributes(
+  html: string,
+  exp: StructureExpectation,
+): string {
+  let out = String(html || '');
+
+  out = out.replace(/<html\b([^>]*)>/i, (_match, attrs: string) => {
+    let clean = attrs;
+    for (const [name, value] of [
+      ['data-width', String(exp.width)],
+      ['data-height', String(exp.height)],
+      ['data-fps', String(exp.fps)],
+      ['data-duration', String(exp.durationSec)],
+      ['data-words', exp.captionsEnabled ? 'assets/words.json' : null],
+    ] as Array<[string, string | null]>) {
+      if (value == null) continue;
+      if (new RegExp(`\\b${name}\\s*=\\s*["'][^"']*["']`, 'i').test(clean)) {
+        clean = clean.replace(new RegExp(`\\b${name}\\s*=\\s*["'][^"']*["']`, 'i'), `${name}="${value}"`);
+      } else {
+        clean += ` ${name}="${value}"`;
+      }
+    }
+    return `<html${clean}>`;
+  });
+
+  const cuts = exp.sceneCuts.join(' ');
+  out = out.replace(/<(main)\b([^>]*)>/i, (_match, tag: string, attrs: string) => {
+    let clean = attrs;
+    if (/\bdata-sequence\b/i.test(clean)) {
+      if (/\bdata-cuts\s*=\s*["'][^"']*["']/i.test(clean)) {
+        clean = clean.replace(/\bdata-cuts\s*=\s*["'][^"']*["']/i, `data-cuts="${cuts}"`);
+      } else {
+        clean += ` data-cuts="${cuts}"`;
+      }
+    }
+    return `<${tag}${clean}>`;
+  });
+
+  return out;
+}
+
 function sanitizeSceneVisibility(
   html: string,
   durationSec: number,
@@ -1337,7 +1378,7 @@ export async function composeVideo(
     };
   }
   html = sanitizeSceneVisibility(
-    sanitizeTransitions(extracted),
+    sanitizeTransitions(normalizeStructureAttributes(extracted, expect)),
     timeline.totalDurationSec,
     spans.map((s) => s.startSec),
   );
@@ -1369,7 +1410,7 @@ export async function composeVideo(
       "utf8",
     );
     html = sanitizeSceneVisibility(
-      sanitizeTransitions(fixed),
+      sanitizeTransitions(normalizeStructureAttributes(fixed, expect)),
       timeline.totalDurationSec,
       spans.map((s) => s.startSec),
     );
