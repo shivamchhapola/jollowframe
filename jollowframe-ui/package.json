@@ -8,6 +8,7 @@
     "preview": "vite preview --port 5173 --strictPort",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "tsx --test tests/*.test.ts",
+    "test:live": "tsx scripts/run-live-tests.ts",
     "visual": "tsx scripts/run-visual-pipeline.ts"
   },
   "dependencies": {

@@ -14,13 +14,14 @@ export interface ProcessResult {
 export function runCommand(
 	cmd: string,
 	args: string[],
-	opts: { cwd?: string; timeoutMs?: number } = {},
+	opts: { cwd?: string; timeoutMs?: number; env?: NodeJS.ProcessEnv } = {},
 ): Promise<ProcessResult> {
 	return new Promise((resolve) => {
 		let child;
 		try {
 			child = spawn(cmd, args, {
 				cwd: opts.cwd,
+				env: opts.env,
 				windowsHide: true,
 				stdio: ['ignore', 'pipe', 'pipe'],
 			});

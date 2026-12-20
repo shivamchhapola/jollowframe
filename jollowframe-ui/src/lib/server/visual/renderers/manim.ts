@@ -71,10 +71,10 @@ export async function renderShotWithManim(
 	const res = await runCommand(
 		'manim',
 		[
+			'-qk',
 			'-r', `${width},${height}`,
 			'--fps', String(fps),
 			'--media_dir', path.join(workDir, 'manim_media'),
-			'--output_file', outputPath,
 			'--disable_caching',
 			scriptPath,
 			sceneName,
@@ -82,14 +82,24 @@ export async function renderShotWithManim(
 		{
 			cwd: workDir,
 			timeoutMs: 180_000,
+			env: { ...process.env, MANIM_SHOT_PARAMS: paramsPath },
 		},
 	);
 
-	if (res.code !== 0 || res.spawnError || !(await fs.pathExists(outputPath))) {
+	if (res.code !== 0 || res.spawnError) {
 		return {
 			ok: false,
 			error: res.spawnError || res.stderr.slice(-400) || `manim exited ${res.code}`,
 		};
+	}
+
+	const mediaDir = path.join(workDir, 'manim_media', 'videos', path.basename(scriptPath, '.py'), '1080p30');
+	const generated = path.join(mediaDir, `${sceneName}.mp4`);
+	if (await fs.pathExists(generated)) {
+		await fs.copy(generated, outputPath, { overwrite: true });
+	}
+	if (!(await fs.pathExists(outputPath))) {
+		return { ok: false, error: `Manim completed but output was not found at ${generated}.` };
 	}
 
 	return { ok: true };

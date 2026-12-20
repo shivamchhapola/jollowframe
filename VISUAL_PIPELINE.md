@@ -46,6 +46,19 @@ The pipeline does not rewrite `production.json`, narration, timeline, or existin
 - Existing `givemotion` npm dependency
 - Manim optional; specialist Manim shots fall back to Givemotion/FFmpeg when unavailable
 
+Manim is installed via:
+
+```powershell
+python -m pip install manim
+```
+
+Run live provider smoke tests with:
+
+```powershell
+cd jollowframe-ui
+npm run test:live
+```
+
 ## Licensing policy
 
 Unknown licenses are rejected by default. Internet Archive items are never assumed to be public domain. Pexels is only enabled with an API key. No API keys or credentials are committed.

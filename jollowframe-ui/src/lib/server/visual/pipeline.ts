@@ -21,6 +21,7 @@ import { createDefaultProviders, resolveAssetsForShot, buildAssetAttributionMani
 import { renderShotWithFfmpeg, probeVideo as probeRenderedVideo } from './renderers/ffmpeg';
 import { renderShotWithGivemotion } from './renderers/givemotion';
 import { renderShotWithManim } from './renderers/manim';
+import { composeFinalVideo, generateSrtFromWords } from './renderers/ffmpeg';
 
 const execFileAsync = promisify(execFile);
 
@@ -263,26 +264,25 @@ export async function runVisualPipeline(channelId: string, projectId: string, op
   }
   state.completedStages = Array.from(new Set([...state.completedStages, 'render_shots', 'validate_shots']));
 
-  const concatFile = path.join(visualDir, 'shots.txt');
   const shotFiles = bp.shots.map((s) => path.join(visualDir, 'shots', `${s.shotId}.mp4`));
-  await fs.writeFile(concatFile, shotFiles.map((f) => `file '${f.replace(/'/g, "'\\''")}'`).join('\n'));
-  const silentConcat = path.join(visualDir, 'visual-only.mp4');
-  await runFfmpeg(['-f', 'concat', '-safe', '0', '-i', concatFile, '-an', '-c:v', 'copy', silentConcat]);
-
   const narration = path.join(projectDir, 'assets', 'narration.mp3');
   const music = path.join(projectDir, 'assets', 'music.mp3');
+  const words = path.join(projectDir, 'assets', 'words.json');
+  const srtPath = path.join(visualDir, 'captions.srt');
+  await generateSrtFromWords(words, srtPath, 4);
+
   const finalOutput = path.join(projectDir, 'teeny-tiny-rabbit-holes-visual.mp4');
-  const inputs: string[] = ['-i', silentConcat];
-  if (await fs.pathExists(narration)) inputs.push('-i', narration);
-  if (await fs.pathExists(music)) inputs.push('-i', music);
-  const filter = narration && await fs.pathExists(narration)
-    ? '[1:a]apad,atrim=duration=' + timeline.totalDurationSec.toFixed(3) + '[narr]' + (await fs.pathExists(music) ? ';[2:a]volume=0.25,apad,atrim=duration=' + timeline.totalDurationSec.toFixed(3) + '[music];[narr][music]amix=inputs=2:duration=longest[a]' : ';[1:a]anull[a]')
-    : null;
-  if (filter) {
-    await runFfmpeg([...inputs, '-filter_complex', filter, '-map', '0:v', '-map', '[a]', '-t', timeline.totalDurationSec.toFixed(3), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-r', String(config.fps), '-movflags', '+faststart', finalOutput]);
-  } else {
-    await runFfmpeg(['-i', silentConcat, '-t', timeline.totalDurationSec.toFixed(3), '-c:v', 'copy', '-c:a', 'aac', '-r', String(config.fps), '-movflags', '+faststart', finalOutput]);
-  }
+  const composed = await composeFinalVideo({
+    shotPaths: shotFiles,
+    outputPath: finalOutput,
+    narrationPath: (await fs.pathExists(narration)) ? narration : null,
+    musicPath: (await fs.pathExists(music)) ? music : null,
+    timeline,
+    workDir: visualDir,
+    musicVolume: 0.22,
+    fps: config.fps,
+  });
+  if (!composed.ok) throw new Error(composed.error || 'Final composition failed.');
 
   const finalProbe = await probeVideo(finalOutput);
   state.completedStages = Array.from(new Set([...state.completedStages, 'compose_final', 'validate_final']));
