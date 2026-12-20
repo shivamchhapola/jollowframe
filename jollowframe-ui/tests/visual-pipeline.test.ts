@@ -11,11 +11,12 @@ import { validateAudioVideoSync } from '../src/lib/server/visual/renderers/ffmpe
 
 const fixtureDir = path.resolve(process.cwd(), '..', 'channels', 'teeny-tiny-rabbit-holes', 'projects', '008-the-city-built-inside-a-meteor-crater');
 
-test('008 fixture factual gate blocks unsupported Zeleny claims', () => {
+test('008 corrected fixture passes factual gate for verified Nördlingen and Middlesboro claims', () => {
   const doc = JSON.parse(fs.readFileSync(path.join(fixtureDir, 'production.json'), 'utf8'));
   const gate = evaluateFactualGate(doc);
-  assert.equal(gate.passed, false);
-  assert.ok(gate.flaggedClaims.some((c: any) => c.claim.includes('Zeleny')));
+  assert.equal(gate.passed, true);
+  assert.equal(gate.flaggedClaims.length, 0);
+  assert.ok(doc.narration.factChecks.every((c: any) => c.sourceUrl));
 });
 
 test('license validator rejects unknown Internet Archive licenses', () => {

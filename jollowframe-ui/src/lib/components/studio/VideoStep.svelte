@@ -68,6 +68,7 @@
 	let extraPrompt = $state('');
 	let visualStatus = $state<any>(null);
 	let visualError = $state<string | null>(null);
+	let visualOverride = $state(false);
 
 	let pollTimer: ReturnType<typeof setTimeout> | null = null;
 	let lastKey = '';
@@ -354,7 +355,7 @@
 			const res = await fetch(`/api/studio/${encodeURIComponent(channelId)}/${encodeURIComponent(projectId)}/visual`, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ forceFactGate: false })
+				body: JSON.stringify({ overrideFactGate: visualOverride })
 			});
 			const data = await res.json().catch(() => ({}));
 			visualStatus = data;
@@ -745,6 +746,15 @@
 						renders reusable FFmpeg/Givemotion/Manim shots, and produces the final 1080×1920 MP4 automatically.
 					</p>
 				</div>
+				<label class="flex max-w-[280px] items-start gap-2 text-[11px] text-amber-700 dark:text-amber-300">
+					<input
+						type="checkbox"
+						bind:checked={visualOverride}
+						disabled={busy !== null || renderRunning}
+						class="mt-0.5"
+					/>
+					<span><strong>Visual-test override</strong> — render unverified claims as test visuals only.</span>
+				</label>
 				<Button
 					variant="default"
 					size="sm"
@@ -769,6 +779,17 @@
 				<Alert variant="success" class="text-xs">
 					Final MP4: <code class="font-mono">{visualStatus.finalOutput}</code>
 				</Alert>
+			{/if}
+			{#if visualStatus?.finalOutputUrl}
+				<!-- svelte-ignore a11y_media_has_caption (captions are burned into the final MP4) -->
+				<div class="mt-3 overflow-hidden rounded-lg border border-border bg-black">
+					<video
+						controls
+						preload="metadata"
+						src={visualStatus.finalOutputUrl}
+						class="mx-auto aspect-[9/16] max-h-[480px] w-full object-contain"
+					></video>
+				</div>
 			{/if}
 			{#if visualError && !message}
 				<Alert variant="destructive" class="text-xs">{visualError}</Alert>

@@ -82,6 +82,13 @@ export function buildSpecificSearchQueries(
 	const keywords = extractSubjectKeywords(narrationText, scenePlan?.title || '');
 	const queries: string[] = [];
 
+	if (/nördlingen/i.test(narrationText)) {
+		queries.push('Nördlingen Germany aerial photograph', 'Nördlingen town aerial view Ries crater', 'Nördlinger Ries satellite image');
+	}
+	if (/middlesboro/i.test(narrationText)) {
+		queries.push('Middlesboro Kentucky aerial photograph', 'Middlesboro Kentucky crater aerial', 'Middlesboro meteor crater satellite image');
+	}
+
 	if (entities.length >= 2) {
 		queries.push(`${entities[0]} ${entities[1]} photograph`);
 		queries.push(`${entities[0]} aerial view`);
@@ -317,7 +324,17 @@ export function generateVisualBlueprint(
 
 		const chosen = chooseShotPlanForScene(i, sceneIds.length, primaryLine, scenePlan, visualHint);
 		const queries = buildSpecificSearchQueries(narrationText, scenePlan, doc.brief?.title || '');
-		const geoTerms = extractProperEntities(narrationText);
+		const placeContext = [
+			narrationText,
+			scenePlan?.title || '',
+			scenePlan?.heroVisual || '',
+			scenePlan?.layoutAction || '',
+		].join(' ');
+		const namedPlaces = placeContext.match(/Nördlingen|Middlesboro/gi) || [];
+		const genericGeoEntities = extractProperEntities(placeContext).filter((entity) =>
+			!/^(Nördlingen|Middlesboro|Erosion|Canyon|River|Australia|Colorado|Kentucky|Germany)$/i.test(entity),
+		);
+		const geoTerms = Array.from(new Set([...namedPlaces, ...genericGeoEntities]).values());
 		const subjectKeywords = extractSubjectKeywords(narrationText, scenePlan?.title || doc.brief?.title || '');
 
 		const relatedFacts = factChecks

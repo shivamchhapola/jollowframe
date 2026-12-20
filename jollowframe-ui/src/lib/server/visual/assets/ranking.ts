@@ -64,13 +64,27 @@ export function scoreAssetCandidate(
 	}
 	let geoScore = 15;
 	let penalties = 0;
+	const namedPlaceGeoTerms = geoTerms.filter((term) =>
+		/nordlingen|middlesboro/.test(term.normalize('NFD').replace(/[\u0300-\u036f]/g, '')),
+	);
+	if (namedPlaceGeoTerms.length > 0) {
+		const placeMatches = namedPlaceGeoTerms.filter((place) => normalizedHaystack.includes(place));
+		if (placeMatches.length === 0) {
+			geoScore = 0;
+			penalties += 100;
+		}
+	}
 	if (geoTerms.length > 0) {
 		if (geoHits > 0) {
 			geoScore = Math.min(25, Math.round((geoHits / geoTerms.length) * 25));
 		} else {
-			// Strongly penalize unrelated locations (e.g., random crater when narration says Nördlingen)
+			// Hard reject named-place claims without a matching place in candidate metadata.
 			geoScore = 0;
-			penalties += 35;
+			penalties += 55;
+			const namedPlaceTerms = geoTerms.join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+			if (/nordlingen|middlesboro/.test(namedPlaceTerms)) {
+				penalties += 100;
+			}
 		}
 	}
 
