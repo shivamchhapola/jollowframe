@@ -491,6 +491,7 @@ export async function runVisualPipeline(
 		musicPath: bundle.musicPath,
 		timeline: bundle.timeline,
 		workDir: paths.workDir,
+		captionsPath: captionsSrtPath,
 		musicVolume: bundle.production.avBlueprint?.music?.baseVolume ?? 0.22,
 		fps: config.fps,
 	});
