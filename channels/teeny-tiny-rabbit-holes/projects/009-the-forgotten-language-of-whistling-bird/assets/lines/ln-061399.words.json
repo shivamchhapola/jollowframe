@@ -1,0 +1,47 @@
+[
+  {
+    "word": "It",
+    "start": 0.11,
+    "end": 0.17
+  },
+  {
+    "word": "uses",
+    "start": 0.17,
+    "end": 0.47
+  },
+  {
+    "word": "pitch",
+    "start": 0.47,
+    "end": 0.83
+  },
+  {
+    "word": "and",
+    "start": 0.83,
+    "end": 1.17
+  },
+  {
+    "word": "rhythm",
+    "start": 1.17,
+    "end": 1.47
+  },
+  {
+    "word": "to",
+    "start": 1.47,
+    "end": 1.79
+  },
+  {
+    "word": "build",
+    "start": 1.79,
+    "end": 2.07
+  },
+  {
+    "word": "complex",
+    "start": 2.07,
+    "end": 2.41
+  },
+  {
+    "word": "sentences",
+    "start": 2.41,
+    "end": 3.37
+  }
+]

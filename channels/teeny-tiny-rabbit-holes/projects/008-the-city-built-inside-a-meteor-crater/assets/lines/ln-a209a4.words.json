@@ -1,0 +1,62 @@
+[
+  {
+    "word": "Researchers",
+    "start": 0.0,
+    "end": 0.44
+  },
+  {
+    "word": "monitor",
+    "start": 0.44,
+    "end": 0.92
+  },
+  {
+    "word": "how",
+    "start": 0.92,
+    "end": 1.34
+  },
+  {
+    "word": "water",
+    "start": 1.34,
+    "end": 1.68
+  },
+  {
+    "word": "soil",
+    "start": 2.08,
+    "end": 2.34
+  },
+  {
+    "word": "and",
+    "start": 2.34,
+    "end": 2.72
+  },
+  {
+    "word": "people",
+    "start": 2.72,
+    "end": 3.18
+  },
+  {
+    "word": "coexist",
+    "start": 3.18,
+    "end": 3.82
+  },
+  {
+    "word": "in",
+    "start": 3.82,
+    "end": 4.18
+  },
+  {
+    "word": "this",
+    "start": 4.18,
+    "end": 4.28
+  },
+  {
+    "word": "natural",
+    "start": 4.28,
+    "end": 4.52
+  },
+  {
+    "word": "bowl",
+    "start": 4.52,
+    "end": 4.9
+  }
+]

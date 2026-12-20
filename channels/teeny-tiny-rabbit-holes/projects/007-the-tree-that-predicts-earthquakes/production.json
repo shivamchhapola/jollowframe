@@ -2,7 +2,7 @@
   "version": 1,
   "projectId": "007-the-tree-that-predicts-earthquakes",
   "channelId": "teeny-tiny-rabbit-holes",
-  "updatedAt": "2026-12-19T20:19:16.988Z",
+  "updatedAt": "2026-12-20T10:55:57.095Z",
   "brief": {
     "title": "The Tree That Predicts Earthquakes",
     "subject": "A species of eucalyptus exudes resin days before a seismic event, reacting to subtle shifts in underground gas pressure. Researchers have logged a statistically significant spike in sap flow preceding magnitude‑5+ quakes in Japan.",
@@ -303,17 +303,17 @@
     ],
     "visual": {
       "style": "2d-vector",
-      "paletteName": "Earthquake Eucalyptus",
+      "paletteName": "Editorial",
       "palette": {
-        "bg": "#1a2a23",
-        "surface": "#2e473c",
-        "ink": "#f0f0f0",
-        "accent": "#f59e0b",
-        "secondary": "#38bdf8",
-        "danger": "#ef4444"
+        "bg": "#f3eee4",
+        "surface": "#fffaf0",
+        "ink": "#1b1a17",
+        "accent": "#c2410c",
+        "secondary": "#1e40af",
+        "danger": "#b91c1c"
       },
       "typography": {
-        "displayFont": "Space Grotesk",
+        "displayFont": "Playfair Display",
         "bodyFont": "Inter",
         "monoFont": "JetBrains Mono"
       },
@@ -327,7 +327,7 @@
         "wordsPerLine": 4,
         "position": "bottom",
         "bottomOffsetPx": 410,
-        "accentHex": "#f59e0b"
+        "accentHex": "#c2410c"
       },
       "scenes": [
         {
@@ -398,7 +398,8 @@
         }
       ],
       "lightingNote": "Soft, diffused light with occasional flickers to mimic underground gas movement.",
-      "thumbnailConcept": "Eucalyptus tree glowing resin against dark seismic waves"
+      "thumbnailConcept": "Eucalyptus tree glowing resin against dark seismic waves",
+      "lookId": "editorial"
     },
     "modelUsed": "command-a-03-2025",
     "skillsUsed": [
@@ -407,5 +408,17 @@
       "givemotion"
     ],
     "generatedAt": "2026-12-19T20:11:24.994Z"
+  },
+  "audio": {
+    "locked": true,
+    "lockedAt": "2026-12-20T10:26:36.557Z",
+    "basedOnNarrationHash": "bfd09457",
+    "basedOnBlueprintHash": "14e26c13"
+  },
+  "video": {
+    "locked": true,
+    "lockedAt": "2026-12-20T10:55:57.088Z",
+    "basedOnNarrationHash": "bfd09457",
+    "basedOnBlueprintHash": "ded90001"
   }
 }

@@ -1,0 +1,57 @@
+[
+  {
+    "word": "This",
+    "start": 0.01,
+    "end": 0.15
+  },
+  {
+    "word": "is",
+    "start": 0.15,
+    "end": 0.29
+  },
+  {
+    "word": "the",
+    "start": 0.29,
+    "end": 0.43
+  },
+  {
+    "word": "first",
+    "start": 0.43,
+    "end": 0.73
+  },
+  {
+    "word": "non-human",
+    "start": 0.73,
+    "end": 1.43
+  },
+  {
+    "word": "species",
+    "start": 1.43,
+    "end": 1.85
+  },
+  {
+    "word": "shown",
+    "start": 1.85,
+    "end": 2.33
+  },
+  {
+    "word": "to",
+    "start": 2.33,
+    "end": 2.57
+  },
+  {
+    "word": "use",
+    "start": 2.57,
+    "end": 2.75
+  },
+  {
+    "word": "combinatorial",
+    "start": 2.75,
+    "end": 3.59
+  },
+  {
+    "word": "communication",
+    "start": 3.59,
+    "end": 3.93
+  }
+]

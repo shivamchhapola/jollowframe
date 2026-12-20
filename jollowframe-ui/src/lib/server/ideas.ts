@@ -5,6 +5,7 @@ import { checkGatewayHealth, getActiveGatewayConfig } from './gateways';
 import { CHANNELS_DIR, isValidId, resolveSafeChild } from './paths';
 import { formatSkillsPromptBlock, loadSkillsForStage } from './skills';
 import { formatResearchContext, searchWebViaGateway } from './research';
+import { pickStageAutoModel } from '$lib/gateway-models';
 
 export type ChannelFormat = 'facts_explainer' | 'serialized_interactive' | 'general_shorts';
 export type IdeaMode = 'standalone' | 'new_story' | 'next_episode';
@@ -353,12 +354,7 @@ export async function generateIdeas(
 
 	const requestedModel = options.model?.trim();
 	const availableModels = health.models || [];
-	const preferredAutoModel =
-		['narration-free', 'ideas-free', 'auto/best-free', 'auto/cheap', 'auto/fast'].find((m) =>
-			availableModels.includes(m)
-		) ||
-		availableModels[0] ||
-		'auto';
+	const preferredAutoModel = pickStageAutoModel('ideas', availableModels);
 	const modelToUse =
 		requestedModel && requestedModel !== 'auto' ? requestedModel : preferredAutoModel;
 

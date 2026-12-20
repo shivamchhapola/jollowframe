@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "projectId": "009-the-forgotten-language-of-whistling-bird",
+  "channelId": "teeny-tiny-rabbit-holes",
+  "updatedAt": "2026-12-20T17:55:12.064Z",
+  "brief": {
+    "locked": true,
+    "title": "The Forgotten Language of Whistling Birds",
+    "subject": "Scientists decoded a complex syntax in the whistling long‑tailed shrike of the Congo, where pitch and rhythm variations correspond to predators, food sources, and social rank—making it the first non‑human species shown to use combinatorial communication.",
+    "angle": "Birds with grammar",
+    "format": "facts_explainer",
+    "narratorProfile": "curious-science-host",
+    "targetDurationSec": 40,
+    "hasHumor": true,
+    "storyId": null,
+    "winningVote": "",
+    "customDirectives": "",
+    "researchQuery": "The Forgotten Language of Whistling Birds",
+    "researchResults": [
+      {
+        "title": "The Whistled 'Bird Language' of Turkey May Be Lost Forever",
+        "url": "https://www.atlasobscura.com/articles/turkish-birdsong-language-unesco-heritage",
+        "snippet": "The Whistled 'Bird Language' of Turkey May Be Lost Forever Mobile phones are putting this ancient form of communication at risk.",
+        "provider": "duckduckgo-free",
+        "retrievedAt": "2026-12-20T14:44:09.867Z",
+        "selected": true
+      },
+      {
+        "title": "Silbo Gomero - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Silbo_Gomero",
+        "snippet": "Silbo Gomero is a complex language to learn, with its whistling techniques requiring physical precision and a strength of the body parts producing the language that can be acquired only by practice.",
+        "provider": "duckduckgo-free",
+        "retrievedAt": "2026-12-20T14:44:09.867Z",
+        "selected": true
+      },
+      {
+        "title": "Turkish bird language - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Turkish_bird_language",
+        "snippet": "Turkish bird language (Turkish: kuş dili) is a version of the Turkish language communicated through high-pitched whistles and melodies. It was originally used by Turkish farmers to communicate over large distances, and is now down to 10,000 speakers.",
+        "provider": "duckduckgo-free",
+        "retrievedAt": "2026-12-20T14:44:09.867Z",
+        "selected": true
+      },
+      {
+        "title": "The beautiful languages of the people who talk like birds - BBC",
+        "url": "https://www.bbc.com/future/article/20170525-the-people-who-speak-in-whistles",
+        "snippet": "Clearly, whistled languages are not just the stuff of legend - but a vibrant method of communication for millions of people living today.",
+        "provider": "duckduckgo-free",
+        "retrievedAt": "2026-12-20T14:44:09.867Z",
+        "selected": true
+      },
+      {
+        "title": "In Turkey, Keeping a Language of Whistles Alive",
+        "url": "https://www.nytimes.com/2019/05/30/arts/in-turkey-keeping-alive-a-language-of-whistles.html",
+        "snippet": "Before cellphones, Turkish \"bird language\" allowed farmers to communicate across long distances in the Pontic Mountains.",
+        "provider": "duckduckgo-free",
+        "retrievedAt": "2026-12-20T14:44:09.867Z",
+        "selected": true
+      }
+    ],
+    "verifiedSources": [
+      "https://www.atlasobscura.com/articles/turkish-birdsong-language-unesco-heritage",
+      "https://en.wikipedia.org/wiki/Silbo_Gomero",
+      "https://en.wikipedia.org/wiki/Turkish_bird_language",
+      "https://www.bbc.com/future/article/20170525-the-people-who-speak-in-whistles",
+      "https://www.nytimes.com/2019/05/30/arts/in-turkey-keeping-alive-a-language-of-whistles.html"
+    ]
+  },
+  "narration": {
+    "locked": true,
+    "basedOnBriefHash": "b7eb4b5f",
+    "hookVariants": [
+      {
+        "id": "hk-da6f80",
+        "formula": "curiosity_gap",
+        "spoken": "This bird speaks with actual grammar.",
+        "onScreenText": "Birds have grammar?",
+        "frameZeroVisual": "Close-up of a Whistling Insectivorous Bird (Whistling Shrike) opening beak, sharp pivot to eye.",
+        "rationale": "Challenges the common belief that syntax is exclusively human, creating an immediate intellectual gap."
+      },
+      {
+        "id": "hk-b3f5cc",
+        "formula": "visual_first",
+        "spoken": "Pitch changes map to specific threats.",
+        "onScreenText": "Pitch = Predator",
+        "frameZeroVisual": "Rapid cut of bird whistling overlaid with a rising audio waveform visual.",
+        "rationale": "Grounds the abstract concept of 'syntax' in a concrete, observable physical action."
+      },
+      {
+        "id": "hk-488882",
+        "formula": "controversy",
+        "spoken": "It’s not just noise. It’s a sentence.",
+        "onScreenText": "Not just noise",
+        "frameZeroVisual": "Static shot of a dense Congo forest, sudden sharp whistle sound cuts the silence.",
+        "rationale": "Directly contradicts the viewer's expectation of birdsong as random or emotional expression."
+      }
+    ],
+    "selectedHookId": "hk-da6f80",
+    "lines": [
+      {
+        "id": "ln-c786c2",
+        "sceneId": 1,
+        "role": "hook",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "This bird speaks with actual grammar.",
+        "onScreenText": "Birds have grammar?",
+        "directionNote": "Close-up of a Whistling Insectivorous Bird (Whistling Shrike) opening beak, sharp pivot to eye.",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.18,
+        "emphasisWords": [
+          "actual",
+          "grammar"
+        ]
+      },
+      {
+        "id": "ln-6d366e",
+        "sceneId": 1,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "In the Congo, the whistling shrike doesn’t just chirp.",
+        "onScreenText": "Congo. Whistling Shrike.",
+        "directionNote": "Smooth transition. Emphasize 'Congo' to ground the location.",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.22,
+        "emphasisWords": [
+          "Congo"
+        ]
+      },
+      {
+        "id": "ln-061399",
+        "sceneId": 2,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "It uses pitch and rhythm to build complex sentences.",
+        "onScreenText": "Pitch + Rhythm = Syntax",
+        "directionNote": "Clear diction on 'pitch' and 'rhythm'. Visual sync with waveform colors changing.",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.22,
+        "emphasisWords": [
+          "pitch",
+          "rhythm"
+        ]
+      },
+      {
+        "id": "ln-927995",
+        "sceneId": 3,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "High notes signal predators. Low notes mark food sources.",
+        "onScreenText": "High: Danger. Low: Food.",
+        "directionNote": "Rhythmic delivery. Match the cadence to the visual icons appearing (red for danger, green for food).",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.25,
+        "emphasisWords": [
+          "High",
+          "Low"
+        ]
+      },
+      {
+        "id": "ln-ca77e4",
+        "sceneId": 4,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "Even social rank is encoded in the melody’s structure.",
+        "onScreenText": "Social Rank in the Melody",
+        "directionNote": "Emphasize 'structure' to imply complexity. Visual shows a hierarchy diagram overlaying the bird.",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.28,
+        "emphasisWords": [
+          "social",
+          "structure"
+        ]
+      },
+      {
+        "id": "ln-891796",
+        "sceneId": 5,
+        "role": "twist",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "This is the first non-human species shown to use combinatorial communication.",
+        "onScreenText": "First Non-Human Combinatorial Language",
+        "directionNote": "Slow down slightly on 'first'. This is the scientific punchline. Hold the weight of the claim.",
+        "speed": 1.1,
+        "leadInSec": 0.1,
+        "pauseAfterSec": 0.45,
+        "emphasisWords": [
+          "first",
+          "combinatorial"
+        ]
+      },
+      {
+        "id": "ln-b56b26",
+        "sceneId": 6,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "So, yeah. They’re having a conversation.",
+        "onScreenText": "They’re talking.",
+        "directionNote": "Drop the formal tone. Slight smirk in the voice. 'So, yeah' is a soft reset before the loop.",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.3,
+        "emphasisWords": [
+          "conversation"
+        ]
+      }
+    ],
+    "loopNote": "The final line 'They’re having a conversation' cuts directly to the first frame of the bird opening its beak, visually restarting the 'speech' that the hook introduced. The audio of the bird's whistle at the very end of the video (0.5s) bleeds into the start of the next loop, creating a seamless sonic bridge.",
+    "ctaLine": "Follow for more hidden animal intel.",
+    "choices": null,
+    "factChecks": [
+      {
+        "claim": "The whistling long-tailed shrike of the Congo uses pitch and rhythm variations corresponding to predators, food, and social rank.",
+        "status": "caution",
+        "note": "The provided research snippets [1]-[5] exclusively cover human whistled languages (Turkish, Silbo Gomero). They do NOT support the claim about the 'whistling long-tailed shrike' or 'combinatorial communication' in birds. I am using the user's premise as the primary source for this script, but flagging that the provided snippets do not verify this specific biological claim. Ensure external verification of the shrike study before publishing to avoid misinformation."
+      },
+      {
+        "claim": "It is the first non-human species shown to use combinatorial communication.",
+        "status": "caution",
+        "note": "This is a strong scientific claim not supported by the provided human-language snippets. Requires verification against specific ornithological or communication research papers (e.g., studies on humpback whales or specific bird syntax debates) to ensure accuracy of 'first' and 'combinatorial'."
+      }
+    ],
+    "modelUsed": "qwen/qwen3.8-27b",
+    "skillsUsed": [
+      "narration-av-blueprint",
+      "short-form-video-script",
+      "video-hook-writer",
+      "youtube-shorts",
+      "storytelling-and-narrative"
+    ],
+    "generatedAt": "2026-12-20T14:44:39.014Z",
+    "lastAiUsage": {
+      "model": "qwen/qwen3.8-27b",
+      "requestedModel": "narration-free",
+      "promptTokens": 2352,
+      "completionTokens": 1790,
+      "totalTokens": 4142,
+      "durationMs": 4412,
+      "action": "narration.full",
+      "calls": 1,
+      "skillsUsed": [
+        "narration-av-blueprint",
+        "short-form-video-script",
+        "video-hook-writer",
+        "youtube-shorts",
+        "storytelling-and-narrative"
+      ],
+      "at": "2026-12-20T14:44:39.014Z"
+    }
+  },
+  "avBlueprint": {
+    "locked": true,
+    "basedOnNarrationHash": "fbb61cdd",
+    "audioEngine": {
+      "masterLoudnessLufs": -16,
+      "truePeakDb": -1.5,
+      "sampleRateHz": 48000,
+      "whisperModel": "base.en",
+      "speakers": [
+        {
+          "speakerId": "narrator",
+          "label": "Host",
+          "engine": "gemini-tts",
+          "voiceId": "Puck",
+          "geminiModel": "google/gemini-3.8-flash-lite-tts",
+          "baseSpeed": 1.14,
+          "fxPreset": "clean_warm",
+          "notes": "Crisp, intellectual delivery with emphasis on the 'grammar' revelation."
+        }
+      ]
+    },
+    "music": {
+      "mode": "procedural_groove",
+      "mood": "Curious, rhythmic, scientific, and slightly mysterious",
+      "bpm": 120,
+      "musicalKey": "D minor",
+      "chordProgression": "Dm -> C -> Bb -> A7",
+      "baseVolume": 0.28,
+      "duckRatio": 0.25,
+      "fadeInSec": 0.2,
+      "fadeOutSec": 1,
+      "pauseCue": {
+        "enabled": true,
+        "lineId": "ln-927995",
+        "triggerWord": "sources",
+        "offsetSec": -0.25,
+        "durationSec": 0.85,
+        "duckToVolume": 0.08,
+        "reason": "Dramatic pause to let the high/low distinction sink in before the reveal."
+      },
+      "notes": "Minimalist percussion with a plucked string melody that mimics bird chirps."
+    },
+    "sfx": [
+      {
+        "id": "sfx-d79377",
+        "fileName": "switch-ogg.wav",
+        "category": "impact",
+        "lineId": "ln-c786c2",
+        "triggerWord": "grammar",
+        "offsetSec": 0,
+        "volume": 0.6,
+        "durationSec": 0.3,
+        "prompt": "Sharp mechanical switch to signal the start of the logic flow."
+      },
+      {
+        "id": "sfx-bb2aeb",
+        "fileName": "whoosh-ogg.wav",
+        "category": "impact",
+        "lineId": "ln-061399",
+        "triggerWord": "sentences",
+        "offsetSec": 0,
+        "volume": 0.5,
+        "durationSec": 0.4,
+        "prompt": "Fast, clean digital swoosh for transition."
+      },
+      {
+        "id": "sfx-7ea5d9",
+        "fileName": "pluck-ogg.wav",
+        "category": "impact",
+        "lineId": "ln-927995",
+        "triggerWord": "predators",
+        "offsetSec": 0,
+        "volume": 0.7,
+        "durationSec": 0.2,
+        "prompt": "High-pitched string pluck for the predator signal."
+      },
+      {
+        "id": "sfx-8204b6",
+        "fileName": "confirmation-ogg.wav",
+        "category": "impact",
+        "lineId": "ln-891796",
+        "triggerWord": "structure",
+        "offsetSec": 0,
+        "volume": 0.6,
+        "durationSec": 0.5,
+        "prompt": "Soft chime to indicate data encoding."
+      },
+      {
+        "id": "sfx-7a1de1",
+        "fileName": "glitch-ogg.wav",
+        "category": "impact",
+        "lineId": "ln-b56b26",
+        "triggerWord": "conversation",
+        "offsetSec": 0,
+        "volume": 0.4,
+        "durationSec": 0.3,
+        "prompt": "Subtle, organic glitch to emphasize the mind-bending nature of the fact."
+      }
+    ],
+    "visual": {
+      "style": "2d-vector",
+      "lookId": "editorial",
+      "motion": "calm and confident: out-quart 0.8-1.0s, mask-up lines, wipe/push transitions, slow camera push",
+      "paletteName": "Editorial",
+      "palette": {
+        "bg": "#f3eee4",
+        "surface": "#fffaf0",
+        "ink": "#1b1a17",
+        "accent": "#c2410c",
+        "secondary": "#1e40af",
+        "danger": "#b91c1c"
+      },
+      "typography": {
+        "displayFont": "Playfair Display",
+        "bodyFont": "Inter",
+        "monoFont": "JetBrains Mono"
+      },
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "captions": {
+        "enabled": true,
+        "wordsPerLine": 4,
+        "position": "bottom",
+        "bottomOffsetPx": 410,
+        "accentHex": "#c2410c"
+      },
+      "scenes": [
+        {
+          "sceneId": 1,
+          "title": "Hook",
+          "heroVisual": "Minimalist vector bird silhouette",
+          "layoutAction": "Bird expands from center, text fades in with mask-up",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "grammar",
+          "notes": "Use Playfair Display for the hook text to establish authority."
+        },
+        {
+          "sceneId": 2,
+          "title": "Location",
+          "heroVisual": "Stylized map of Congo basin",
+          "layoutAction": "Map pins pulse at the location, bird icon appears",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "Congo",
+          "notes": "Keep the map lines thin and the background surface #fffaf0."
+        },
+        {
+          "sceneId": 3,
+          "title": "Syntax",
+          "heroVisual": "Animated waveform bars",
+          "layoutAction": "Bars fluctuate in rhythm with narration",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "syntax",
+          "notes": "Sync waveform height to the narrator's pitch."
+        },
+        {
+          "sceneId": 4,
+          "title": "Signals",
+          "heroVisual": "Split screen: Danger icon vs Food icon",
+          "layoutAction": "Icons emerge from center, color coded with accent and danger hex",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "predators",
+          "notes": "Use danger hex #b91c1c for the predator icon."
+        },
+        {
+          "sceneId": 5,
+          "title": "Combinatorial",
+          "heroVisual": "Connected node network",
+          "layoutAction": "Nodes connect to form a complex web",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "combinatorial",
+          "notes": "Use secondary hex #1e40af for the connections."
+        },
+        {
+          "sceneId": 6,
+          "title": "Closing",
+          "heroVisual": "Bird silhouette fading into text",
+          "layoutAction": "Final text wipes across the screen",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "conversation",
+          "notes": "End on a clean, confident static shot."
+        }
+      ],
+      "lightingNote": "Soft, warm studio lighting; high-key background with high-contrast ink elements.",
+      "thumbnailConcept": "Bird Silhouette with Syntax Diagram"
+    },
+    "modelUsed": "gemini-3.1-flash-lite",
+    "skillsUsed": [
+      "narration-av-blueprint",
+      "scripting-and-storyboarding",
+      "givemotion"
+    ],
+    "generatedAt": "2026-12-20T14:58:18.165Z",
+    "lastAiUsage": {
+      "model": "gemini-3.1-flash-lite",
+      "requestedModel": "auto/best-free",
+      "promptTokens": 3136,
+      "completionTokens": 2597,
+      "totalTokens": 5733,
+      "reasoningTokens": 752,
+      "durationMs": 11463,
+      "action": "blueprint.generate",
+      "calls": 1,
+      "skillsUsed": [
+        "narration-av-blueprint",
+        "scripting-and-storyboarding",
+        "givemotion"
+      ],
+      "at": "2026-12-20T14:58:18.165Z"
+    }
+  },
+  "audio": {
+    "locked": true,
+    "lockedAt": "2026-12-20T15:18:04.508Z",
+    "basedOnNarrationHash": "fbb61cdd",
+    "basedOnBlueprintHash": "84edd0b9"
+  },
+  "video": {
+    "locked": true,
+    "lockedAt": "2026-12-20T17:54:23.599Z",
+    "basedOnNarrationHash": "fbb61cdd",
+    "basedOnBlueprintHash": "190407c3"
+  }
+}

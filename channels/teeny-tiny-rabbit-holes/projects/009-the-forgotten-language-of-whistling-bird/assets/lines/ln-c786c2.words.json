@@ -1,0 +1,32 @@
+[
+  {
+    "word": "This",
+    "start": 0.0,
+    "end": 0.14
+  },
+  {
+    "word": "bird",
+    "start": 0.14,
+    "end": 0.44
+  },
+  {
+    "word": "speaks",
+    "start": 0.44,
+    "end": 1.02
+  },
+  {
+    "word": "with",
+    "start": 1.02,
+    "end": 1.44
+  },
+  {
+    "word": "actual",
+    "start": 1.44,
+    "end": 1.82
+  },
+  {
+    "word": "grammar",
+    "start": 1.82,
+    "end": 2.44
+  }
+]

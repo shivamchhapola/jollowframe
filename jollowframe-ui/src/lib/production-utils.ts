@@ -351,6 +351,52 @@ export function computeNarrationHash(narration: ProductionDocument['narration'])
 	);
 }
 
+export function computeAudioPlanHash(avBlueprint: ProductionDocument['avBlueprint']): string {
+	const audio = avBlueprint.audioEngine || ({} as ProductionDocument['avBlueprint']['audioEngine']);
+	return shortStableHash(
+		JSON.stringify({
+			masterLoudnessLufs: Number(audio.masterLoudnessLufs ?? -16),
+			sampleRateHz: Number(audio.sampleRateHz ?? 48000),
+			whisperModel: audio.whisperModel || 'base.en',
+			speakers: (audio.speakers || []).map((s) => ({
+				speakerId: s.speakerId,
+				engine: s.engine,
+				voiceId: s.voiceId,
+				baseSpeed: Number(s.baseSpeed || 1.14).toFixed(2),
+				fxPreset: s.fxPreset,
+				customFfmpegAf: s.customFfmpegAf || '',
+				geminiModel: s.geminiModel || '',
+				qwenModel: s.qwenModel || ''
+			})),
+			music: avBlueprint.music || null,
+			sfx: (avBlueprint.sfx || []).map((c) => ({
+				id: c.id,
+				fileName: c.fileName,
+				category: c.category,
+				lineId: c.lineId || null,
+				triggerWord: c.triggerWord || '',
+				offsetSec: Number(c.offsetSec || 0),
+				volume: Number(c.volume || 0),
+				durationSec: Number(c.durationSec || 0),
+				prompt: c.prompt || ''
+			}))
+		})
+	);
+}
+
+export function computeBlueprintHash(avBlueprint: ProductionDocument['avBlueprint']): string {
+	const {
+		modelUsed: _modelUsed,
+		skillsUsed: _skillsUsed,
+		generatedAt: _generatedAt,
+		locked: _locked,
+		basedOnNarrationHash: _basedOnNarrationHash,
+		lastAiUsage: _lastAiUsage,
+		...rest
+	} = avBlueprint as ProductionDocument['avBlueprint'] & Record<string, unknown>;
+	return shortStableHash(JSON.stringify(rest));
+}
+
 export function isNarrationStale(doc: ProductionDocument): boolean {
 	if (!doc.narration.lines.length) return false;
 	if (!doc.narration.basedOnBriefHash) return false;
@@ -649,26 +695,30 @@ export function createDefaultAvBlueprint(
 		sfx: [],
 		visual: {
 			style: isSerialized ? 'ps1-ps2-low-poly' : '2d-vector',
-			paletteName: isSerialized ? '3 AM Fluorescent Slate' : 'Editorial Amber Slate',
+			lookId: isSerialized ? 'bold-pop' : 'editorial',
+			motion: isSerialized
+				? 'punchy: back.out(1.8), fast cover/push transitions on beats, pop and elastic landings'
+				: 'calm and confident: out-quart 0.8-1.0s, mask-up lines, wipe/push transitions, slow camera push',
+			paletteName: isSerialized ? 'Bold Pop' : 'Editorial',
 			palette: isSerialized
 				? {
-						bg: '#0b1014',
-						surface: '#1b262c',
-						ink: '#edf2f4',
-						accent: '#d9f99d',
-						secondary: '#f59e0b',
-						danger: '#ef4444'
+						bg: '#fff7e8',
+						surface: '#ffe8c2',
+						ink: '#1a1a2e',
+						accent: '#e11d74',
+						secondary: '#2a6df4',
+						danger: '#d62828'
 					}
 				: {
-						bg: '#161412',
-						surface: '#24201c',
-						ink: '#f7f2ea',
-						accent: '#f59e0b',
-						secondary: '#38bdf8',
-						danger: '#ef4444'
+						bg: '#f3eee4',
+						surface: '#fffaf0',
+						ink: '#1b1a17',
+						accent: '#c2410c',
+						secondary: '#1e40af',
+						danger: '#b91c1c'
 					},
 			typography: {
-				displayFont: isSerialized ? 'JetBrains Mono' : 'Space Grotesk',
+				displayFont: isSerialized ? 'Bebas Neue' : 'Playfair Display',
 				bodyFont: 'Inter',
 				monoFont: 'JetBrains Mono'
 			},
@@ -679,7 +729,7 @@ export function createDefaultAvBlueprint(
 				wordsPerLine: 4,
 				position: 'bottom',
 				bottomOffsetPx: 410,
-				accentHex: isSerialized ? '#d9f99d' : '#f59e0b'
+				accentHex: isSerialized ? '#e11d74' : '#c2410c'
 			},
 			scenes: [],
 			lightingNote: '',

@@ -25,6 +25,26 @@ export function findThumbnailFile(assetFiles: string[]): string | undefined {
 	return assetFiles.find((f) => /-thumb\.(png|jpe?g|webp)$/i.test(f));
 }
 
+/** `007-the-tree-that-predicts-earthquakes` -> `the-tree-that-predicts-earthquakes`. */
+export function slugFromProjectId(projectId: string): string {
+	const slug = String(projectId || '')
+		.replace(/^\d+[-_]?/, '')
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-+|-+$/g, '');
+	return slug || 'project';
+}
+
+/**
+ * Prefer the generated canonical `<slug>-thumb.*` when present so a freshly
+ * generated thumbnail is the one previewed/uploaded even if older variants exist.
+ */
+export function findProjectThumbnailFile(assetFiles: string[], projectId: string): string | undefined {
+	const slug = slugFromProjectId(projectId);
+	const canonical = assetFiles.find((f) => new RegExp(`^${slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-thumb\\.(png|jpe?g|webp)$`, 'i').test(f));
+	return canonical || findThumbnailFile(assetFiles);
+}
+
 export function mimeForImage(fileName: string): string {
 	const ext = path.extname(fileName).toLowerCase();
 	if (ext === '.png') return 'image/png';
@@ -47,7 +67,7 @@ export function resolveProjectMedia(
 			? `/static/channels/${channelId}/projects/${projectId}/assets/${assetVideo}`
 			: null;
 
-	const localThumb = findThumbnailFile(assetFiles);
+	const localThumb = findProjectThumbnailFile(assetFiles, projectId);
 	const thumbnailUrl = localThumb
 		? `/static/channels/${channelId}/projects/${projectId}/assets/${localThumb}`
 		: manifest.upload?.youtube_thumbnail_url ||

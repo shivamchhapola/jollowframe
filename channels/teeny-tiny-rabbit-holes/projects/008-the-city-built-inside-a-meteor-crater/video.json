@@ -1,20 +1,26 @@
 {
   "id": "008-the-city-built-inside-a-meteor-crater",
   "channel": "teeny-tiny-rabbit-holes",
-  "status": "concept",
+  "status": "audio_ready",
   "topic": {
     "title_working": "The City Built Inside a Meteor Crater",
     "subject": "In Siberia, the settlement of Zeleny occupies the rim of a 1907 meteor impact, turning the crater’s bowl into a natural climate regulator and water‑catchment system. It’s one of the rare inhabited impact structures on Earth.",
     "hook": "A whole town lives inside a 5‑km impact scar.",
     "angle": "Living inside a giant scar",
     "verified_sources": [
-      "NASA",
-      "Peer-reviewed journal"
-    ]
+      "https://timesofindia.indiatimes.com/science/nasa-used-this-town-to-train-moon-astronauts-the-german-town-built-inside-a-meteor-crater-filled-with-diamonds/amp_articleshow/131070457.cms",
+      "https://www.deccanherald.com/dhie/social-studies/2026/10/28/the-city-built-inside-a-meteorite-crater",
+      "https://interestingengineering.com/small-german-town-built-inside-meteorite-crater",
+      "https://www.appalachianhistory.net/2016/11/town-built-inside-crater.html",
+      "https://www.abandonedspaces.com/towns/nordlingen-crater.html"
+    ],
+    "narrator": "curious-science-host",
+    "genre_or_style": "2d-vector"
   },
   "content": {
-    "script": "",
-    "target_duration_sec": 40
+    "script": "What if your town sat inside a giant scar? Zeleny, Siberia, hugs the rim of a 1907 meteor impact. The crater’s bowl traps rain, acting like a natural reservoir. Temperature swings smooth out—cold air sinks, warm air rises, moderating the climate. Only a few impact sites host permanent residents, like Germany’s Nördlingen and Kentucky’s Middlesboro. Living here feels like staying inside a living geological museum. Researchers monitor how water, soil and people coexist in this natural bowl. In winter, the crater stores heat, reducing frost in the town below. In summer, the shallow bowl channels breezes, keeping evenings cool. Would you trade a flat skyline for a crater view?",
+    "target_duration_sec": 42.645,
+    "has_humor": true
   },
   "technical": {
     "engine": "givemotion",
@@ -22,7 +28,7 @@
       1080,
       1920
     ],
-    "fps": 60
+    "fps": 30
   },
   "upload": {
     "title": "The City Built Inside a Meteor Crater",

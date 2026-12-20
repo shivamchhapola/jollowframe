@@ -4,11 +4,12 @@ import path from 'path';
 import {
 	BASE_DIR,
 	CHANNELS_DIR,
-	findThumbnailFile,
+	findProjectThumbnailFile,
 	isValidId,
 	mimeForImage,
 	resolveSafeChild
 } from './paths';
+import { getVideoStatus } from './video';
 
 const OAUTH_CLIENT_PATH = path.join(BASE_DIR, 'global', 'auth', 'youtube-oauth-client.json');
 
@@ -163,7 +164,7 @@ export async function uploadProjectVideo(
 
 	const rootMp4 = rootFiles.find((f) => f.endsWith('.mp4'));
 	const assetMp4 = assetFiles.find((f) => f.endsWith('.mp4'));
-	const videoFilePath = rootMp4
+	let videoFilePath = rootMp4
 		? path.join(projectDir, rootMp4)
 		: assetMp4
 			? path.join(assetsDir, assetMp4)
@@ -171,6 +172,56 @@ export async function uploadProjectVideo(
 
 	if (!videoFilePath) {
 		throw new Error('No rendered .mp4 file found for this project.');
+	}
+
+	// Studio-managed projects must pass the full Video gate before anything is uploaded to YouTube.
+	const production = await fs.readJson(path.join(projectDir, 'production.json')).catch(() => null);
+	if (production) {
+		const status = await getVideoStatus(channelId, projectId);
+		if (!status.ok) {
+			throw new Error(status.error || 'Could not verify video readiness.');
+		}
+		if (!status.hasComposition) {
+			throw new Error('Publish is locked: no givemotion composition found. Author it in the Video tab first.');
+		}
+		if (status.stale.compositionVsTimeline) {
+			throw new Error(
+				'Publish is locked: the audio timeline changed after the composition was authored. Re-author or re-check it in the Video tab.'
+			);
+		}
+		if (!status.check || !status.check.ok) {
+			throw new Error('Publish is locked: givemotion check must pass in the Video tab first.');
+		}
+		if (status.stale.checkVsComposition) {
+			throw new Error(
+				'Publish is locked: the composition changed after the last givemotion check. Re-run Check in the Video tab.'
+			);
+		}
+		if (!status.allApproved) {
+			throw new Error('Publish is locked: approve every scene still in the Video tab first.');
+		}
+		if (!status.output?.exists) {
+			throw new Error('Publish is locked: render the final MP4 in the Video tab first.');
+		}
+		if (status.stale.renderVsComposition) {
+			throw new Error(
+				'Publish is locked: the rendered MP4 is stale because the composition changed after render. Re-render it in the Video tab.'
+			);
+		}
+		if (!production.audio?.locked) {
+			throw new Error(
+				'Publish is locked: click "Mark Audio Ready" in the Audio tab to confirm the assembled master.'
+			);
+		}
+		if (!status.videoLocked) {
+			throw new Error(
+				'Publish is locked: click "Mark Video Ready" in the Video tab to confirm the final render.'
+			);
+		}
+		const renderedPath = path.join(projectDir, status.output.fileName);
+		if (await fs.pathExists(renderedPath)) {
+			videoFilePath = renderedPath;
+		}
 	}
 
 	const youtube = await getYouTubeClient(channelId);
@@ -219,7 +270,7 @@ export async function uploadProjectVideo(
 
 	let thumbnailSet = false;
 	let thumbnailError: string | null = null;
-	const thumbFile = findThumbnailFile(assetFiles);
+	const thumbFile = findProjectThumbnailFile(assetFiles, projectId);
 	if (thumbFile) {
 		const mimeType = mimeForImage(thumbFile);
 		const thumbPath = path.join(assetsDir, thumbFile);
@@ -522,7 +573,7 @@ export async function setProjectThumbnail(channelId: string, projectId: string) 
 
 	const assetsDir = path.join(projectDir, 'assets');
 	const assetFiles = await fs.readdir(assetsDir).catch(() => []);
-	const thumbFile = findThumbnailFile(assetFiles);
+	const thumbFile = findProjectThumbnailFile(assetFiles, projectId);
 	if (!thumbFile) {
 		throw new Error('No *-thumb.(png|jpg|webp) file found in assets/.');
 	}

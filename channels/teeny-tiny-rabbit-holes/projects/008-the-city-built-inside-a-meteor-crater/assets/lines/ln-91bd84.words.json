@@ -1,0 +1,52 @@
+[
+  {
+    "word": "Zeleny",
+    "start": 0.08,
+    "end": 0.46
+  },
+  {
+    "word": "Siberia",
+    "start": 0.46,
+    "end": 0.76
+  },
+  {
+    "word": "hugs",
+    "start": 0.76,
+    "end": 1.44
+  },
+  {
+    "word": "the",
+    "start": 1.44,
+    "end": 1.68
+  },
+  {
+    "word": "rim",
+    "start": 1.68,
+    "end": 1.84
+  },
+  {
+    "word": "of",
+    "start": 1.84,
+    "end": 2.0
+  },
+  {
+    "word": "a",
+    "start": 2.0,
+    "end": 2.08
+  },
+  {
+    "word": "1907",
+    "start": 2.08,
+    "end": 2.76
+  },
+  {
+    "word": "meteor",
+    "start": 2.76,
+    "end": 3.4
+  },
+  {
+    "word": "impact",
+    "start": 3.4,
+    "end": 4.02
+  }
+]

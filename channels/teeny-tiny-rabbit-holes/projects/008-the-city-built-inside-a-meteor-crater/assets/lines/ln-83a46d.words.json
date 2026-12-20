@@ -1,0 +1,52 @@
+[
+  {
+    "word": "In",
+    "start": 0.03,
+    "end": 0.15
+  },
+  {
+    "word": "summer",
+    "start": 0.15,
+    "end": 0.45
+  },
+  {
+    "word": "the",
+    "start": 0.69,
+    "end": 0.77
+  },
+  {
+    "word": "shallow",
+    "start": 0.77,
+    "end": 1.03
+  },
+  {
+    "word": "bowl",
+    "start": 1.03,
+    "end": 1.29
+  },
+  {
+    "word": "channels",
+    "start": 1.29,
+    "end": 1.59
+  },
+  {
+    "word": "breezes",
+    "start": 1.59,
+    "end": 2.09
+  },
+  {
+    "word": "keeping",
+    "start": 2.49,
+    "end": 2.65
+  },
+  {
+    "word": "evenings",
+    "start": 2.65,
+    "end": 2.95
+  },
+  {
+    "word": "cool",
+    "start": 2.95,
+    "end": 3.31
+  }
+]

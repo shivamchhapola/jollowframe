@@ -6,7 +6,12 @@ import path from 'path';
 import { getActiveGatewayConfig } from './gateways';
 import { BASE_DIR, CHANNELS_DIR, isValidId, resolveSafeChild } from './paths';
 import { loadOrCreateProductionDoc, saveProductionDoc } from './production';
-import { defaultVoiceForEngine, VOICE_FX_PRESETS } from '$lib/production-utils';
+import {
+	computeAudioPlanHash,
+	computeNarrationHash,
+	defaultVoiceForEngine,
+	VOICE_FX_PRESETS
+} from '$lib/production-utils';
 import type {
 	AudioLineMeta,
 	AudioStatusPayload,
@@ -320,6 +325,22 @@ async function clearAssembledOutputs(dirs: NonNullable<ReturnType<typeof getProj
 		}
 	}
 	await Promise.all(filesToRemove.map((p) => fs.remove(p).catch(() => {})));
+
+	// Re-assembling is required: drop Audio/Video ready locks so Publish stays gated until redone.
+	const prodPath = path.join(dirs.projectDir, 'production.json');
+	const prod = await fs.readJson(prodPath).catch(() => null);
+	if (prod && (prod.audio?.locked || prod.video?.locked)) {
+		await fs.writeJson(
+			prodPath,
+			{
+				...prod,
+				updatedAt: new Date().toISOString(),
+				audio: { ...(prod.audio || {}), locked: false, lockedAt: null },
+				video: { ...(prod.video || {}), locked: false, lockedAt: null }
+			},
+			{ spaces: 2 }
+		);
+	}
 
 	const videoJson = await fs.readJson(dirs.videoJsonPath).catch(() => null);
 	if (videoJson) {
@@ -655,6 +676,20 @@ export async function assembleProjectAudio(
 		},
 		jobFile
 	);
+
+	// Mark Audio Ready with content hashes so later script/blueprint edits flag it stale and unlock it.
+	const assembledAt = new Date().toISOString();
+	const markReady = options.markAudioReady !== false;
+	doc.audio = {
+		locked: markReady,
+		lockedAt: markReady ? assembledAt : null,
+		basedOnNarrationHash: computeNarrationHash(doc.narration),
+		basedOnBlueprintHash: computeAudioPlanHash(doc.avBlueprint)
+	};
+	if (doc.video?.locked) {
+		doc.video = { ...doc.video, locked: false, lockedAt: null };
+	}
+	await saveProductionDoc(channelId, projectId, doc);
 
 	// Sync exact measured duration + optionally advance video.json status -> audio_ready
 	const videoJson = await fs.readJson(dirs.videoJsonPath).catch(() => null);

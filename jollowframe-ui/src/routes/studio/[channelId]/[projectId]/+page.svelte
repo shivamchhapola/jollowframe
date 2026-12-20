@@ -23,6 +23,8 @@
 	import PublishStep from '$lib/components/studio/PublishStep.svelte';
 	import JsonPreviewModal from '$lib/components/studio/JsonPreviewModal.svelte';
 	import {
+		computeAudioPlanHash,
+		computeBlueprintHash,
 		computeBriefHash,
 		computeNarrationHash,
 		computeScriptMetrics,
@@ -31,7 +33,14 @@
 		isPlaceholderSource,
 		lintNarration
 	} from '$lib/production-utils';
-	import type { AudioStatusPayload, ProductionDocument, TtsEngineId } from '$lib/types/production';
+	import { describeStageAutoModel, type GatewayModelStage } from '$lib/gateway-models';
+	import type { CustomLookPayload } from '$lib/video-looks';
+	import type {
+		AudioStatusPayload,
+		ProductionDocument,
+		TtsEngineId,
+		VideoStatusPayload
+	} from '$lib/types/production';
 
 	const studio = useStudio();
 
@@ -87,18 +96,15 @@
 	let researchProvider = $state<string | null>(null);
 	let jsonOpen = $state(false);
 	let audioStatus = $state.raw<AudioStatusPayload | null>(null);
+	let videoStatus = $state.raw<VideoStatusPayload | null>(null);
 	let synthBusyLineId = $state<string | null>(null);
 	let synthBusyAll = $state(false);
 	let assembling = $state(false);
 	let audioMessage = $state<{ ok: boolean; text: string } | null>(null);
-	let rendering = $state(false);
-	let renderMessage = $state<{ ok: boolean; text: string } | null>(null);
-	let previewUrl = $state<string | null>(null);
 
 	let saveTimer: ReturnType<typeof setTimeout> | null = null;
 	let genTimer: ReturnType<typeof setTimeout> | null = null;
 	let audioTimer: ReturnType<typeof setTimeout> | null = null;
-	let renderTimer: ReturnType<typeof setTimeout> | null = null;
 
 	function setAudioMessage(next: { ok: boolean; text: string } | null) {
 		if (audioTimer) clearTimeout(audioTimer);
@@ -130,21 +136,10 @@
 		}
 	}
 
-	function setRenderMessage(next: { ok: boolean; text: string } | null) {
-		if (renderTimer) clearTimeout(renderTimer);
-		renderMessage = next;
-		if (next?.ok) {
-			renderTimer = setTimeout(() => {
-				renderMessage = null;
-			}, 5000);
-		}
-	}
-
 	onDestroy(() => {
 		if (saveTimer) clearTimeout(saveTimer);
 		if (genTimer) clearTimeout(genTimer);
 		if (audioTimer) clearTimeout(audioTimer);
-		if (renderTimer) clearTimeout(renderTimer);
 	});
 
 	let metrics = $derived(
@@ -152,25 +147,30 @@
 	);
 	let lintIssues = $derived(doc ? lintNarration(doc, metrics) : []);
 
+	let modelStage = $derived<GatewayModelStage>(
+		activeStep === 'video'
+			? 'video'
+			: activeStep === 'blueprint'
+				? 'av_blueprint'
+				: activeStep === 'narration'
+					? 'narration'
+					: 'ideas'
+	);
 	let modelOptions = $derived.by<SelectOption[]>(() => {
 		const models = gateway?.models || [];
-		const preferred =
-			['narration-free', 'ideas-free', 'auto/best-free', 'auto/cheap', 'auto/fast'].find((m) =>
-				models.includes(m)
-			) || models[0];
+		const autoLabel = describeStageAutoModel(modelStage, models);
 		return [
 			{
 				value: 'auto',
-				label:
-					preferred === 'narration-free'
-						? 'Auto (narration-free combo)'
-						: preferred
-							? `Auto (${preferred})`
-							: 'Auto',
+				label: autoLabel,
 				description:
-					preferred === 'narration-free'
-						? 'Verified 8-model free fallback chain across 6 providers'
-						: 'Uses best available free gateway model'
+					modelStage === 'video'
+						? 'Stage-specific default: video-free combo (Gemini-first, large-context fallbacks)'
+						: modelStage === 'av_blueprint'
+							? 'Stage-specific default: av-blueprint-free combo (qwen3.8-27b → gemini-lite; long blueprint JSON)'
+							: modelStage === 'narration'
+								? 'Stage-specific default: narration-free combo first'
+								: 'Stage-specific default: ideas-free combo first'
 			},
 			...models.map((m) => ({ value: m, label: m }))
 		];
@@ -183,10 +183,28 @@
 		if (json?.ok) audioStatus = json;
 	}
 
+	async function loadVideoStatus(cId: string, pId: string): Promise<VideoStatusPayload | null> {
+		try {
+			const res = await fetch(
+				`/api/studio/${encodeURIComponent(cId)}/${encodeURIComponent(pId)}/video`
+			);
+			if (!res.ok) return null;
+			const json = await res.json();
+			if (json?.ok) {
+				videoStatus = json;
+				return json as VideoStatusPayload;
+			}
+		} catch {
+			// Non-fatal: Publish and Video tab show their own diagnostics.
+		}
+		return null;
+	}
+
 	async function loadProject(cId: string, pId: string) {
-		const [res] = await Promise.all([
+		const [res, , vStatus] = await Promise.all([
 			fetch(`/api/studio/${encodeURIComponent(cId)}/${encodeURIComponent(pId)}`),
-			loadAudioStatus(cId, pId)
+			loadAudioStatus(cId, pId),
+			loadVideoStatus(cId, pId)
 		]);
 		const data = await res.json();
 		if (!res.ok) throw new Error(data?.error || `Failed to load project (HTTP ${res.status}).`);
@@ -199,21 +217,30 @@
 		setSaveStatus(null);
 		setGenMessage(null);
 		setAudioMessage(null);
-		setRenderMessage(null);
-		previewUrl = null;
 		researchError = null;
 		const realSources = (data.doc?.brief?.verifiedSources || []).filter(
 			(s: string) => s.trim() && !isPlaceholderSource(s)
 		);
 		const status = String(data.project?.status || 'concept');
-		if (status === 'published' || status === 'scheduled' || status === 'rendered' || status === 'qc_passed') {
+		const hasAudio = Boolean(data.project?.hasAudio);
+		const hasVideo = Boolean(data.project?.hasVideo);
+		const videoReady = Boolean(
+			vStatus?.ok &&
+				vStatus.hasComposition &&
+				vStatus.check?.ok &&
+				vStatus.allApproved &&
+				vStatus.output?.exists &&
+				!vStatus.stale?.compositionVsTimeline &&
+				!vStatus.stale?.renderVsComposition &&
+				vStatus.videoLocked
+		);
+		if (status === 'published' || status === 'scheduled') {
 			activeStep = 'publish';
-		} else if (data.doc?.avBlueprint?.locked && !data.project?.hasAudio) {
-			activeStep = 'audio';
-		} else if (data.doc?.avBlueprint?.locked && data.project?.hasAudio && !data.project?.hasVideo) {
-			activeStep = 'video';
 		} else if (data.doc?.avBlueprint?.locked) {
-			activeStep = 'publish';
+			if (!hasAudio) activeStep = 'audio';
+			else if (!hasVideo) activeStep = 'video';
+			else if (!videoReady) activeStep = 'video';
+			else activeStep = 'publish';
 		} else if (data.doc?.narration?.locked) {
 			activeStep = 'blueprint';
 		} else if (
@@ -367,7 +394,13 @@
 				setGenMessage({ ok: false, text: data?.error || 'Narration generation failed.' });
 				return false;
 			}
-			doc = { ...doc, narration: data.narration };
+			doc = {
+				...doc,
+				narration: data.narration,
+				// Regenerating the script invalidates downstream Audio/Video ready locks (server clears them too).
+				audio: { ...(doc.audio || { locked: false }), locked: false, lockedAt: null },
+				video: { ...(doc.video || { locked: false }), locked: false, lockedAt: null }
+			};
 			// If script changed after AV Blueprint existed, auto-unlock AV without wiping it
 			if (doc.avBlueprint.visual.scenes.length > 0 && isAvBlueprintStale(doc)) {
 				doc = { ...doc, avBlueprint: { ...doc.avBlueprint, locked: false } };
@@ -391,7 +424,11 @@
 		}
 	}
 
-	async function handleGenerateBlueprint(): Promise<boolean> {
+	async function handleGenerateBlueprint(
+		extraPrompt?: string,
+		lookId?: string,
+		customLook?: CustomLookPayload | null
+	): Promise<boolean> {
 		if (!doc || !channelId || !projectId) return false;
 		generatingScope = 'blueprint';
 		setGenMessage(null);
@@ -401,7 +438,13 @@
 				{
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ doc, model: selectedModel })
+					body: JSON.stringify({
+						doc,
+						model: selectedModel,
+						...(extraPrompt ? { extraPrompt } : {}),
+						...(lookId && lookId !== 'auto' ? { lookId } : {}),
+						...(customLook ? { customLook } : {})
+					})
 				}
 			);
 			const data = await res.json();
@@ -409,7 +452,12 @@
 				setGenMessage({ ok: false, text: data?.error || 'AV Blueprint generation failed.' });
 				return false;
 			}
-			doc = { ...doc, avBlueprint: data.avBlueprint };
+			doc = {
+				...doc,
+				avBlueprint: data.avBlueprint,
+				audio: { ...(doc.audio || { locked: false }), locked: false, lockedAt: null },
+				video: { ...(doc.video || { locked: false }), locked: false, lockedAt: null }
+			};
 			dirty = false;
 			setGenMessage({
 				ok: true,
@@ -462,6 +510,40 @@
 		await saveDoc(false);
 	}
 
+	async function toggleAudioLock() {
+		if (!doc) return;
+		const nextLocked = !doc.audio?.locked;
+		doc.audio = {
+			locked: nextLocked,
+			lockedAt: nextLocked ? new Date().toISOString() : null,
+			basedOnNarrationHash: nextLocked
+				? computeNarrationHash(doc.narration)
+				: doc.audio?.basedOnNarrationHash,
+			basedOnBlueprintHash: nextLocked
+				? computeAudioPlanHash(doc.avBlueprint)
+				: doc.audio?.basedOnBlueprintHash
+		};
+		await saveDoc(false);
+		await loadAudioStatus(channelId, projectId);
+	}
+
+	async function toggleVideoLock() {
+		if (!doc) return;
+		const nextLocked = !doc.video?.locked;
+		doc.video = {
+			locked: nextLocked,
+			lockedAt: nextLocked ? new Date().toISOString() : null,
+			basedOnNarrationHash: nextLocked
+				? computeNarrationHash(doc.narration)
+				: doc.video?.basedOnNarrationHash,
+			basedOnBlueprintHash: nextLocked
+				? computeBlueprintHash(doc.avBlueprint)
+				: doc.video?.basedOnBlueprintHash
+		};
+		await saveDoc(false);
+		await loadVideoStatus(channelId, projectId);
+	}
+
 	async function markNarrationSynced() {
 		if (!doc) return;
 		doc.narration.basedOnBriefHash = computeBriefHash(doc.brief);
@@ -493,6 +575,13 @@
 			);
 			const data = await res.json();
 			if (data?.status) audioStatus = data.status;
+			if (doc && data?.clearedAssembled) {
+				doc = {
+					...doc,
+					audio: { ...(doc.audio || { locked: false }), locked: false, lockedAt: null },
+					video: { ...(doc.video || { locked: false }), locked: false, lockedAt: null }
+				};
+			}
 			if (projectMeta && (data.projectStatus || data.clearedAssembled)) {
 				projectMeta = {
 					...projectMeta,
@@ -540,6 +629,13 @@
 			);
 			const data = await res.json();
 			if (data?.status) audioStatus = data.status;
+			if (doc && data?.clearedAssembled) {
+				doc = {
+					...doc,
+					audio: { ...(doc.audio || { locked: false }), locked: false, lockedAt: null },
+					video: { ...(doc.video || { locked: false }), locked: false, lockedAt: null }
+				};
+			}
 			if (projectMeta && (data.projectStatus || data.clearedAssembled)) {
 				projectMeta = {
 					...projectMeta,
@@ -590,83 +686,32 @@
 				return;
 			}
 			if (data.status) audioStatus = data.status;
+			if (doc) {
+				const assembledAt = new Date().toISOString();
+				doc = {
+					...doc,
+					audio: {
+						locked: true,
+						lockedAt: assembledAt,
+						basedOnNarrationHash: computeNarrationHash(doc.narration),
+						basedOnBlueprintHash: computeAudioPlanHash(doc.avBlueprint)
+					},
+					video: { ...(doc.video || { locked: false }), locked: false, lockedAt: null }
+				};
+			}
 			if (projectMeta && data.projectStatus) {
 				projectMeta = { ...projectMeta, status: data.projectStatus, hasAudio: true };
 			}
 			dirty = false;
 			setAudioMessage({
 				ok: true,
-				text: `Assembled narration.mp3, words.json & timeline.json (${data.status?.timeline?.totalDurationSec?.toFixed(2) || '?'}s).`
+				text: `Assembled narration.mp3, words.json & timeline.json (${data.status?.timeline?.totalDurationSec?.toFixed(2) || '?'}s). Audio marked ready.`
 			});
 			studio.load(true);
 		} catch (err) {
 			setAudioMessage({ ok: false, text: err instanceof Error ? err.message : 'Assembly failed.' });
 		} finally {
 			assembling = false;
-		}
-	}
-
-	async function handleRenderPreview() {
-		if (!doc || !channelId || !projectId) return;
-		rendering = true;
-		setRenderMessage(null);
-		try {
-			const res = await fetch(
-				`/api/studio/${encodeURIComponent(channelId)}/${encodeURIComponent(projectId)}/video/generate-preview`,
-				{
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ doc })
-				}
-			);
-			const data = await res.json();
-			if (!res.ok || !data?.ok) {
-				setRenderMessage({ ok: false, text: data?.error || 'Preview generation failed.' });
-				return;
-			}
-			previewUrl = data.previewUrl || null;
-			setRenderMessage({
-				ok: true,
-				text: data.message || 'Preview HTML generated successfully.'
-			});
-		} catch (err) {
-			setRenderMessage({
-				ok: false,
-				text: err instanceof Error ? err.message : 'Render preview failed.'
-			});
-		} finally {
-			rendering = false;
-		}
-	}
-
-	async function handleLoadExistingPreview() {
-		if (!channelId || !projectId) return;
-		rendering = true;
-		setRenderMessage(null);
-		try {
-			const res = await fetch(
-				`/api/studio/${encodeURIComponent(channelId)}/${encodeURIComponent(projectId)}/video/generate-preview`
-			);
-			const data = await res.json();
-			if (!res.ok || !data?.ok || !data.previewUrl) {
-				setRenderMessage({
-					ok: false,
-					text: data?.error || 'No existing preview found. Generate one first.'
-				});
-				return;
-			}
-			previewUrl = data.previewUrl;
-			setRenderMessage({
-				ok: true,
-				text: 'Loaded existing preview from disk.'
-			});
-		} catch (err) {
-			setRenderMessage({
-				ok: false,
-				text: err instanceof Error ? err.message : 'Failed to load preview.'
-			});
-		} finally {
-			rendering = false;
 		}
 	}
 
@@ -696,7 +741,14 @@
 					}))
 		)
 	);
-	let videoStale = $derived(Boolean(projectMeta?.hasVideo && audioStale));
+	let videoStale = $derived(
+		Boolean(
+			projectMeta?.hasVideo &&
+				(audioStale ||
+					videoStatus?.stale?.compositionVsTimeline ||
+					videoStatus?.stale?.renderVsComposition)
+		)
+	);
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
@@ -822,14 +874,15 @@
 			blueprintLocked={doc.avBlueprint.locked}
 			blueprintStale={blueprintStale}
 			hasAudio={Boolean(projectMeta?.hasAudio)}
+			audioLocked={Boolean(doc.audio?.locked)}
 			{audioStale}
 			hasVideo={Boolean(projectMeta?.hasVideo)}
+			videoLocked={Boolean(doc.video?.locked)}
 			{videoStale}
 			{isShipped}
 			onSelectStep={(step) => {
 				activeStep = step;
 				setGenMessage(null);
-				setRenderMessage(null);
 			}}
 		/>
 
@@ -877,12 +930,13 @@
 				{genMessage}
 				isStale={blueprintStale}
 				onDismissMessage={() => setGenMessage(null)}
-				onGenerateBlueprint={async () => {
-					await handleGenerateBlueprint();
+				onGenerateBlueprint={async (extraPrompt, lookId, customLook) => {
+					await handleGenerateBlueprint(extraPrompt, lookId, customLook);
 				}}
 				onKeepAsIs={markBlueprintSynced}
 				onLockScript={toggleNarrationLock}
 				onToggleLock={toggleBlueprintLock}
+				onNextStep={() => (activeStep = 'audio')}
 				onOpenJson={() => (jsonOpen = true)}
 				onDirty={markDirty}
 			/>
@@ -894,28 +948,44 @@
 				{synthBusyAll}
 				{assembling}
 				{audioMessage}
+				isStale={audioStale}
 				onDismissMessage={() => setAudioMessage(null)}
 				onSynthAll={handleSynthAll}
 				onSynthLine={handleSynthLine}
 				onAssemble={handleAssemble}
+				onToggleLock={toggleAudioLock}
+				onNextStep={() => (activeStep = 'video')}
 				onDirty={markDirty}
 			/>
 		{:else if activeStep === 'video'}
 			<VideoStep
 				bind:doc
 				{audioStatus}
-				generateMessage={renderMessage}
-				{rendering}
-				{previewUrl}
-				onDismissMessage={() => setRenderMessage(null)}
-				onGeneratePreview={handleLoadExistingPreview}
-				onRenderVideo={handleRenderPreview}
+				{modelOptions}
+				bind:selectedModel
+				onVideoChanged={(info) => {
+					if (projectMeta) {
+						projectMeta = {
+							...projectMeta,
+							hasVideo: info.hasVideo,
+							...(info.status ? { status: info.status } : {})
+						};
+					}
+					void loadVideoStatus(channelId, projectId);
+					studio.load(true);
+				}}
+				onToggleLock={toggleVideoLock}
+				onNextStep={() => (activeStep = 'publish')}
 				onDirty={markDirty}
 			/>
 		{:else}
 			<PublishStep
 				{channelId}
 				{projectId}
+				{doc}
+				gatewayReady={Boolean(gateway?.ready)}
+				availableModels={gateway?.models || []}
+				onSelectStep={(step) => (activeStep = step)}
 				onStatusChanged={(status) => {
 					if (projectMeta) projectMeta = { ...projectMeta, status };
 				}}

@@ -11,9 +11,17 @@ export const POST: RequestHandler = async ({ params, request }) => {
 			return json({ ok: false, error: 'Missing production document.' }, { status: 400 });
 		}
 		const model = typeof body?.model === 'string' ? body.model : undefined;
+		const extraPrompt =
+			typeof body?.extraPrompt === 'string' ? body.extraPrompt.trim().slice(0, 800) : undefined;
+		const lookId =
+			typeof body?.lookId === 'string' && body.lookId !== 'auto' ? body.lookId.trim() : undefined;
+		const customLook = body?.customLook ?? undefined;
 		const res = await generateAvBlueprintStage(params.channelId, params.projectId, {
 			doc,
-			model
+			model,
+			extraPrompt,
+			lookId,
+			customLook
 		});
 		return json(res, { status: res.ok ? 200 : 400 });
 	} catch (err) {

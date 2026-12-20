@@ -22,6 +22,9 @@
 	import { Select, type SelectOption } from '$lib/components/ui/select';
 	import { Spinner } from '$lib/components/ui/spinner';
 	import { Alert } from '$lib/components/ui/alert';
+	import ExtraPromptField from './ExtraPromptField.svelte';
+	import AiUsageLine from './AiUsageLine.svelte';
+	import RunKindBadge from './RunKindBadge.svelte';
 	import { cn } from '$lib/utils';
 	import {
 		countWords,
@@ -107,6 +110,10 @@
 	let isBusy = $derived(generatingScope !== null);
 	let target = $derived(doc.brief.targetDurationSec || 40);
 	let runtimeDelta = $derived(Number((metrics.estimatedDurationSec - target).toFixed(1)));
+
+	function isSeededHook(variant: HookVariant): boolean {
+		return variant.source === 'concept' || (!doc.narration.generatedAt && !variant.source);
+	}
 
 	function isHookMatchingLine1(variant: HookVariant): boolean {
 		const first = doc.narration.lines[0];
@@ -200,81 +207,73 @@
 </script>
 
 <div class="flex flex-col gap-6">
-	<!-- AI Toolbar (shown once script exists so empty state has ONE clear primary CTA) -->
-	{#if doc.narration.lines.length > 0}
-		<Card.Root>
-			<Card.Content class="flex flex-col gap-3 p-4">
-				<div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-					<div class="flex flex-1 flex-wrap items-end gap-3">
-						<div class="w-full min-w-[230px] sm:w-[270px]">
-							<Label for="narr-model" class="mb-1.5 block text-xs">AI Model / Combo</Label>
-							<Select
-								id="narr-model"
-								bind:value={selectedModel}
-								options={modelOptions}
-								disabled={!gatewayReady || isBusy}
-								ariaLabel="Model for narration generation"
-							/>
-						</div>
-
-						<Button
-							variant="default"
-							size="sm"
+	<!-- AI Toolbar: always at the top so Generate Script is the first action (matches other steps) -->
+	<Card.Root>
+		<Card.Content class="flex flex-col gap-3 p-4">
+			<div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+				<div class="flex flex-1 flex-wrap items-end gap-3">
+					<div class="w-full min-w-[230px] sm:w-[270px]">
+						<Label for="narr-model" class="mb-1.5 flex items-center gap-2 text-xs">
+							AI Model / Combo
+							<RunKindBadge kind="ai" label="AI · LLM" />
+						</Label>
+						<Select
+							id="narr-model"
+							bind:value={selectedModel}
+							options={modelOptions}
 							disabled={!gatewayReady || isBusy}
-							onclick={() => onGenerate('full', extraPrompt.trim() || undefined)}
-						>
-							{#if generatingScope === 'full'}
-								<Spinner class="size-3.5" />
-								Writing script…
-							{:else}
-								<Sparkles data-icon="inline-start" aria-hidden="true" />
-								Regenerate Script
-							{/if}
-						</Button>
+							ariaLabel="Model for narration generation"
+						/>
 					</div>
 
-					<div class="flex flex-wrap items-center gap-2">
-						<Button
-							variant={doc.narration.locked ? 'secondary' : 'outline'}
-							size="sm"
-							onclick={onToggleLock}
-						>
-							{#if doc.narration.locked}
-								<Lock data-icon="inline-start" aria-hidden="true" class="text-success" />
-								Script Ready (Unlock)
-							{:else}
-								<LockOpen data-icon="inline-start" aria-hidden="true" />
-								Mark Script Ready
-							{/if}
-						</Button>
-						<Button variant="secondary" size="sm" onclick={onNextStep}>
-							AV Blueprint
-							<ArrowRight data-icon="inline-end" aria-hidden="true" />
-						</Button>
-					</div>
-				</div>
-
-				<div class="flex flex-col gap-1.5 border-t border-border/60 pt-3 sm:flex-row sm:items-center">
-					<Label for="narr-extra-prompt" class="shrink-0 text-xs text-muted-foreground">
-						Extra prompt
-					</Label>
-					<Input
-						id="narr-extra-prompt"
-						bind:value={extraPrompt}
+					<Button
+						variant="default"
+						size="sm"
 						disabled={!gatewayReady || isBusy}
-						placeholder='Optional: "make it longer", "more serious", "faster hook", "less sarcastic"…'
-						class="h-8 flex-1 text-xs"
-						onkeydown={(e) => {
-							if (e.key === 'Enter' && gatewayReady && !isBusy) {
-								e.preventDefault();
-								onGenerate('full', extraPrompt.trim() || undefined);
-							}
-						}}
-					/>
+						onclick={() => onGenerate('full', extraPrompt.trim() || undefined)}
+					>
+						{#if generatingScope === 'full'}
+							<Spinner class="size-3.5" />
+							Writing script…
+						{:else}
+							<Sparkles data-icon="inline-start" aria-hidden="true" />
+							{doc.narration.lines.length > 0 ? 'Regenerate Script' : 'Generate Script'}
+						{/if}
+					</Button>
 				</div>
-			</Card.Content>
-		</Card.Root>
-	{/if}
+
+				<div class="flex flex-wrap items-center gap-2">
+					<Button
+						variant={doc.narration.locked ? 'secondary' : 'outline'}
+						size="sm"
+						disabled={isBusy || doc.narration.lines.length === 0}
+						onclick={onToggleLock}
+					>
+						{#if doc.narration.locked}
+							<Lock data-icon="inline-start" aria-hidden="true" class="text-success" />
+							Script Ready (Unlock)
+						{:else}
+							<LockOpen data-icon="inline-start" aria-hidden="true" />
+							Mark Script Ready
+						{/if}
+					</Button>
+					<Button variant="secondary" size="sm" onclick={onNextStep}>
+						AV Blueprint
+						<ArrowRight data-icon="inline-end" aria-hidden="true" />
+					</Button>
+				</div>
+			</div>
+
+			<ExtraPromptField
+				id="narr-extra-prompt"
+				class="border-t border-border/60 pt-3"
+				bind:value={extraPrompt}
+				disabled={!gatewayReady || isBusy}
+				placeholder='Optional: "make it longer", "more serious", "faster hook", "less sarcastic"…'
+				onSubmit={() => onGenerate('full', extraPrompt.trim() || undefined)}
+			/>
+		</Card.Content>
+	</Card.Root>
 
 	{#if isStale}
 		<Alert variant="warning" class="text-xs">
@@ -411,6 +410,10 @@
 					</h2>
 					<p class="text-xs text-muted-foreground">
 						Full script generation creates 3 distinct hooks and applies the first one verbatim to Line 1.
+						{#if doc.narration.hookVariants.some((h) => isSeededHook(h))}
+							The hook below was seeded from your Concept so you have a starting point until you generate the
+							script.
+						{/if}
 					</p>
 				</div>
 				<Button
@@ -443,6 +446,9 @@
 								<div class="flex items-center justify-between gap-2">
 									<div class="flex items-center gap-1.5">
 										<Badge variant="outline">{HOOK_FORMULA_LABELS[variant.formula] || variant.formula}</Badge>
+										{#if isSeededHook(variant)}
+											<Badge variant="info">Seeded from Concept</Badge>
+										{/if}
 										<Badge variant={wc > 12 ? 'warning' : 'muted'} class="tabular-nums">{wc}w</Badge>
 									</div>
 									<div class="flex items-center gap-1">
@@ -513,27 +519,9 @@
 					<div>
 						<p class="text-sm font-medium text-foreground">No narration lines yet</p>
 						<p class="mt-1 max-w-md text-xs text-muted-foreground">
-							Generates 3 hook options (with the first applied to Line 1), timed narration lines, muted-first captions, and fact-check notes using <span class="font-mono">narration-free</span>.
+							Click <strong>Generate Script</strong> above to create 3 hook options (with the first applied
+							to Line 1), timed narration lines, muted-first captions, and fact-check notes.
 						</p>
-					</div>
-					<div class="flex w-full max-w-md flex-wrap items-center justify-center gap-2">
-						<div class="min-w-[230px] flex-1 text-left">
-							<Select
-								bind:value={selectedModel}
-								options={modelOptions}
-								disabled={!gatewayReady || isBusy}
-								ariaLabel="Model for narration generation"
-							/>
-						</div>
-						<Button variant="default" size="sm" disabled={!gatewayReady || isBusy} onclick={() => onGenerate('full', extraPrompt.trim() || undefined)}>
-							{#if generatingScope === 'full'}
-								<Spinner class="size-3.5" />
-								Writing script…
-							{:else}
-								<Sparkles data-icon="inline-start" aria-hidden="true" />
-								Generate Script
-							{/if}
-						</Button>
 					</div>
 					<Button variant="ghost" size="sm" onclick={() => addLine()}>
 						Or write lines manually
@@ -796,17 +784,11 @@
 		</Card.Root>
 	</div>
 
-	{#if doc.narration.skillsUsed.length > 0 || doc.narration.modelUsed}
-		<div class="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
-			{#if doc.narration.modelUsed}
-				<span class="font-mono">Model: {doc.narration.modelUsed}</span>
-			{/if}
-			{#if doc.narration.skillsUsed.length > 0}
-				<span>· Skills:</span>
-				{#each doc.narration.skillsUsed as sk (sk)}
-					<Badge variant="muted" class="font-mono text-[10px] font-normal">{sk}</Badge>
-				{/each}
-			{/if}
-		</div>
-	{/if}
+	<AiUsageLine
+		usage={doc.narration.lastAiUsage}
+		modelUsed={doc.narration.modelUsed}
+		skillsUsed={doc.narration.skillsUsed}
+		at={doc.narration.generatedAt}
+		class="border-t border-border/60 pt-3"
+	/>
 </div>

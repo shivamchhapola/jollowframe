@@ -1,0 +1,520 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="26.94" data-safe-zone="shorts" data-words="assets/words.json">
+<head>
+<meta charset="utf-8">
+<title>The Forgotten Language of Whistling Birds</title>
+<style>
+  :root {
+    --bg: #f3eee4;
+    --surface: #fffaf0;
+    --ink: #1b1a17;
+    --accent: #c2410c;
+    --secondary: #1e40af;
+    --danger: #b91c1c;
+    --caption-accent: #c2410c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: Inter, system-ui, sans-serif;
+    overflow: hidden;
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 190px;
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+  .headline {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 40px;
+    z-index: 10;
+  }
+  .eyebrow {
+    font-family: Inter, sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--ink);
+    opacity: 0.7;
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  .title {
+    font-family: Playfair Display, serif;
+    font-size: 112px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .sub {
+    font-family: Inter, sans-serif;
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--ink);
+    opacity: 0.8;
+    line-height: 1.1;
+  }
+  .hero-zone {
+    position: relative;
+    width: 952px;
+    height: 500px;
+    margin-top: 0px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+  .annotation-row {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 0px;
+    z-index: 15;
+  }
+  .annotation {
+    font-family: Inter, sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    padding: 20px 36px;
+    background-color: var(--surface);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(27, 26, 23, 0.08);
+    color: var(--ink);
+    text-align: center;
+    min-width: 180px;
+  }
+  .annotation.accent {
+    background-color: var(--accent);
+    color: var(--surface);
+  }
+  .annotation.danger {
+    background-color: var(--danger);
+    color: var(--surface);
+  }
+  .annotation.secondary {
+    background-color: var(--secondary);
+    color: var(--surface);
+  }
+  .callout {
+    position: absolute;
+    font-family: Inter, sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    background-color: var(--surface);
+    padding: 14px 28px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(27, 26, 23, 0.1);
+    color: var(--ink);
+    z-index: 20;
+  }
+  .callout .unit {
+    font-size: 24px;
+    opacity: 0.7;
+    margin-left: 4px;
+  }
+  .bird-silhouette {
+    fill: var(--ink);
+  }
+  .map-line {
+    stroke: var(--ink);
+    stroke-width: 3;
+    fill: none;
+  }
+  .map-pin {
+    fill: var(--accent);
+    stroke: var(--surface);
+    stroke-width: 4;
+  }
+  .wave-bar {
+    fill: var(--secondary);
+  }
+  .wave-bar.danger {
+    fill: var(--danger);
+  }
+  .node {
+    fill: var(--surface);
+    stroke: var(--secondary);
+    stroke-width: 4;
+  }
+  .node-connect {
+    stroke: var(--secondary);
+    stroke-width: 3;
+    fill: none;
+  }
+  .icon-danger {
+    fill: var(--danger);
+  }
+  .icon-food {
+    fill: var(--accent);
+  }
+  .icon-rank {
+    fill: var(--secondary);
+  }
+  .scan-line {
+    stroke: var(--accent);
+    stroke-width: 4;
+    stroke-linecap: round;
+    opacity: 0.4;
+  }
+  .ring {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    opacity: 0.3;
+  }
+  .particle {
+    fill: var(--accent);
+    opacity: 0.6;
+  }
+  #captions {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 410px;
+    text-align: center;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 78px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #f0f0f0;
+    z-index: 50;
+    pointer-events: none;
+  }
+  #captions .cw {
+    display: inline-block;
+    margin: 0 0.12em;
+    opacity: 0.55;
+    transition: none;
+  }
+  #captions .cw.on {
+    opacity: 1;
+    color: var(--caption-accent);
+    scale: 1.08;
+  }
+</style>
+</head>
+<body>
+<main id="scenes" data-sequence data-cuts="0 6.98 10.825 14.62 18.105 23.16" data-transition="push-left 0.35">
+  <section class="scene" id="s1" data-transition="push-left 0.35">
+    <div class="headline">
+      <div class="eyebrow">The Forgotten Language</div>
+      <div class="title">Birds have grammar?</div>
+      <div class="sub">Whistling shrike of the Congo</div>
+    </div>
+    <div class="hero-zone">
+      <svg width="952" height="500" viewBox="0 0 952 500" aria-hidden="true">
+        <g class="bird-illustration">
+          <circle cx="476" cy="250" r="180" fill="var(--surface)" stroke="var(--ink)" stroke-width="6"/>
+          <path class="bird-silhouette" d="M476 180 Q500 220 520 250 Q500 280 476 320 Q450 280 432 250 Q450 220 476 180Z"/>
+          <path d="M476 250 L556 250" stroke="var(--ink)" stroke-width="4" stroke-dasharray="8 4"/>
+          <path d="M396 250 L476 250" stroke="var(--ink)" stroke-width="4" stroke-dasharray="8 4"/>
+          <circle id="s1-center" cx="476" cy="250" r="12" fill="var(--accent)"/>
+          <g class="ring-animation">
+            <circle class="ring" cx="476" cy="250" r="60"/>
+            <circle class="ring" cx="476" cy="250" r="100"/>
+            <circle class="ring" cx="476" cy="250" r="140"/>
+          </g>
+          <g class="particles">
+            <circle class="particle" cx="380" cy="180" r="6"/>
+            <circle class="particle" cx="420" cy="320" r="5"/>
+            <circle class="particle" cx="540" cy="200" r="7"/>
+            <circle class="particle" cx="520" cy="300" r="6"/>
+          </g>
+        </g>
+        <rect x="340" y="150" width="280" height="60" fill="var(--surface)" rx="12" opacity="0.95"/>
+        <text x="476" y="190" text-anchor="middle" font-family="JetBrains Mono" font-size="32" fill="var(--ink)" font-weight="600">Subject + Verb + Object</text>
+      </svg>
+      <div class="callout" style="top: 120px; left: 200px;">Syntax Tree</div>
+      <div class="callout" style="bottom: 80px; right: 200px;">Pitch Variation</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation accent">Grammar</div>
+      <div class="annotation">Whistling</div>
+      <div class="annotation">Complex</div>
+    </div>
+  </section>
+  <section class="scene" id="s2" data-transition="push-left 0.35">
+    <div class="headline">
+      <div class="eyebrow">Location</div>
+      <div class="title">Congo Basin</div>
+      <div class="sub">Home of the whistling shrike</div>
+    </div>
+    <div class="hero-zone">
+      <svg width="952" height="500" viewBox="0 0 952 500" aria-hidden="true">
+        <rect width="952" height="500" fill="var(--surface)" rx="24"/>
+        <path class="map-line" d="M200 150 Q350 100 500 180 T800 250"/>
+        <path class="map-line" d="M300 350 Q450 300 600 350 T850 400"/>
+        <circle class="map-pin" cx="420" cy="220" r="18"/>
+        <circle class="map-pin" cx="600" cy="300" r="18"/>
+        <circle class="map-pin" cx="750" cy="180" r="18"/>
+        <circle cx="420" cy="220" r="8" fill="var(--surface)"/>
+        <circle cx="600" cy="300" r="8" fill="var(--surface)"/>
+        <circle cx="750" cy="180" r="8" fill="var(--surface)"/>
+        <g class="bird-icon">
+          <circle cx="600" cy="300" r="40" fill="var(--surface)" stroke="var(--ink)" stroke-width="4"/>
+          <path d="M600 270 Q620 290 610 310 Q590 320 580 300 Q590 280 600 270Z" fill="var(--ink)"/>
+        </g>
+        <rect x="380" y="380" width="200" height="50" fill="var(--surface)" rx="10" opacity="0.95"/>
+        <text x="480" y="415" text-anchor="middle" font-family="Inter" font-size="28" fill="var(--ink)" font-weight="600">Rainforest Canopy</text>
+      </svg>
+      <div class="callout" style="top: 100px; left: 100px;">Research Zone</div>
+      <div class="callout" style="bottom: 100px; right: 100px;">Elevation: 500m</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation accent">Congo</div>
+      <div class="annotation">Shrike</div>
+      <div class="annotation">Habitat</div>
+    </div>
+  </section>
+  <section class="scene" id="s3" data-transition="push-left 0.35">
+    <div class="headline">
+      <div class="eyebrow">Syntax</div>
+      <div class="title">Pitch + Rhythm</div>
+      <div class="sub">High notes vs Low notes</div>
+    </div>
+    <div class="hero-zone">
+      <svg width="952" height="500" viewBox="0 0 952 500" aria-hidden="true">
+        <rect width="952" height="500" fill="var(--surface)" rx="24"/>
+        <g class="waveform">
+          <rect class="wave-bar" x="150" y="200" width="60" height="180"/>
+          <rect class="wave-bar danger" x="230" y="150" width="60" height="230"/>
+          <rect class="wave-bar" x="310" y="250" width="60" height="130"/>
+          <rect class="wave-bar danger" x="390" y="120" width="60" height="260"/>
+          <rect class="wave-bar" x="470" y="280" width="60" height="100"/>
+          <rect class="wave-bar danger" x="550" y="100" width="60" height="280"/>
+          <rect class="wave-bar" x="630" y="300" width="60" height="80"/>
+          <rect class="wave-bar danger" x="710" y="80" width="60" height="300"/>
+        </g>
+        <line class="scan-line" x1="100" y1="250" x2="852" y2="250"/>
+        <rect x="300" y="380" width="360" height="60" fill="var(--surface)" rx="12" opacity="0.95"/>
+        <text x="480" y="420" text-anchor="middle" font-family="JetBrains Mono" font-size="32" fill="var(--ink)" font-weight="600">Frequency Spectrum</text>
+      </svg>
+      <div class="callout" style="top: 120px; left: 180px;">High: Danger</div>
+      <div class="callout" style="bottom: 100px; right: 180px;">Low: Food</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation danger">Predators</div>
+      <div class="annotation accent">Food Sources</div>
+      <div class="annotation">Rhythm</div>
+    </div>
+  </section>
+  <section class="scene" id="s4" data-transition="push-left 0.35">
+    <div class="headline">
+      <div class="eyebrow">Signals</div>
+      <div class="title">Social Rank</div>
+      <div class="sub">Encoded in melody structure</div>
+    </div>
+    <div class="hero-zone">
+      <svg width="952" height="500" viewBox="0 0 952 500" aria-hidden="true">
+        <rect width="952" height="500" fill="var(--surface)" rx="24"/>
+        <g class="icons">
+          <circle class="icon-danger" cx="300" cy="250" r="80"/>
+          <path d="M300 190 L300 310 M270 250 L330 250" stroke="var(--surface)" stroke-width="12"/>
+          <circle class="icon-food" cx="650" cy="250" r="80"/>
+          <path d="M650 190 L650 310 M620 250 L680 250" stroke="var(--surface)" stroke-width="12"/>
+          <polygon class="icon-rank" points="476,180 556,320 396,320" transform="translate(0, 0)"/>
+        </g>
+        <rect x="376" y="380" width="240" height="60" fill="var(--surface)" rx="12" opacity="0.95"/>
+        <text x="496" y="420" text-anchor="middle" font-family="Inter" font-size="32" fill="var(--ink)" font-weight="600">Hierarchy Modulation</text>
+      </svg>
+      <div class="callout" style="top: 100px; left: 120px;">Alpha</div>
+      <div class="callout" style="top: 100px; right: 120px;">Beta</div>
+      <div class="callout" style="bottom: 100px; left: 476px;">Omega</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation danger">Predator Alert</div>
+      <div class="annotation accent">Food Call</div>
+      <div class="annotation secondary">Rank</div>
+    </div>
+  </section>
+  <section class="scene" id="s5" data-transition="push-left 0.35">
+    <div class="headline">
+      <div class="eyebrow">Combinatorial</div>
+      <div class="title">Node Network</div>
+      <div class="sub">First non‑human combinatorial language</div>
+    </div>
+    <div class="hero-zone">
+      <svg width="952" height="500" viewBox="0 0 952 500" aria-hidden="true">
+        <rect width="952" height="500" fill="var(--surface)" rx="24"/>
+        <g class="network">
+          <line class="node-connect" x1="376" y1="200" x2="476" y2="250"/>
+          <line class="node-connect" x1="476" y1="250" x2="576" y2="200"/>
+          <line class="node-connect" x1="476" y1="250" x2="576" y2="300"/>
+          <line class="node-connect" x1="476" y1="250" x2="376" y2="300"/>
+          <line class="node-connect" x1="376" y1="200" x2="576" y2="300"/>
+          <line class="node-connect" x1="576" y1="200" x2="376" y2="300"/>
+          <circle class="node" cx="376" cy="200" r="40"/>
+          <circle class="node" cx="476" cy="250" r="50"/>
+          <circle class="node" cx="576" cy="200" r="40"/>
+          <circle class="node" cx="576" cy="300" r="40"/>
+          <circle class="node" cx="376" cy="300" r="40"/>
+        </g>
+        <rect x="326" y="380" width="300" height="60" fill="var(--surface)" rx="12" opacity="0.95"/>
+        <text x="476" y="420" text-anchor="middle" font-family="JetBrains Mono" font-size="28" fill="var(--ink)" font-weight="600">Syntax + Semantics + Context</text>
+      </svg>
+      <div class="callout" style="top: 120px; left: 200px;">Grammar</div>
+      <div class="callout" style="bottom: 100px; right: 200px;">Vocabulary</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation secondary">Combinatorial</div>
+      <div class="annotation">Communication</div>
+      <div class="annotation accent">Breakthrough</div>
+    </div>
+  </section>
+  <section class="scene" id="s6" data-transition="push-left 0.35">
+    <div class="headline">
+      <div class="eyebrow">Closing</div>
+      <div class="title">They’re talking.</div>
+      <div class="sub">A real conversation</div>
+    </div>
+    <div class="hero-zone">
+      <svg width="952" height="500" viewBox="0 0 952 500" aria-hidden="true">
+        <circle cx="476" cy="250" r="180" fill="var(--surface)" stroke="var(--ink)" stroke-width="6"/>
+        <path class="bird-silhouette" d="M476 180 Q500 220 520 250 Q500 280 476 320 Q450 280 432 250 Q450 220 476 180Z" opacity="0.7"/>
+        <path d="M376 250 L476 250" stroke="var(--accent)" stroke-width="8" stroke-linecap="round"/>
+        <path d="M476 250 L576 250" stroke="var(--secondary)" stroke-width="8" stroke-linecap="round"/>
+        <circle id="s6-left" cx="376" cy="250" r="24" fill="var(--accent)"/>
+        <circle id="s6-right" cx="576" cy="250" r="24" fill="var(--secondary)"/>
+        <rect x="376" y="150" width="200" height="60" fill="var(--surface)" rx="12" opacity="0.95"/>
+        <text x="476" y="190" text-anchor="middle" font-family="Inter" font-size="32" fill="var(--ink)" font-weight="600">Dialogue Exchange</text>
+        <g class="ambient-rings">
+          <circle class="ring" cx="376" cy="250" r="40" opacity="0.2"/>
+          <circle class="ring" cx="576" cy="250" r="40" opacity="0.2"/>
+        </g>
+      </svg>
+      <div class="callout" style="top: 120px; left: 150px;">Call</div>
+      <div class="callout" style="top: 120px; right: 150px;">Response</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation accent">Conversation</div>
+      <div class="annotation">Language</div>
+      <div class="annotation secondary">Discovery</div>
+    </div>
+  </section>
+</main>
+
+<div id="captions" data-check="pace-ignore"></div>
+
+<audio src="assets/narration.mp3" data-start="0"></audio>
+<audio id="music" src="assets/music.mp3" data-volume="0.28" data-fade-in="0.2" data-fade-out="1" data-duck="0.25" loop></audio>
+<audio src="assets/switch-ogg.wav" data-start="2" data-duration="0.3" data-volume="0.6"></audio>
+<audio src="assets/whoosh-ogg.wav" data-start="9.39" data-duration="0.4" data-volume="0.5"></audio>
+<audio src="assets/pluck-ogg.wav" data-start="11.485" data-duration="0.2" data-volume="0.7"></audio>
+<audio src="assets/confirmation-ogg.wav" data-start="18.205" data-duration="0.5" data-volume="0.6"></audio>
+<audio src="assets/glitch-ogg.wav" data-start="25.3" data-duration="0.3" data-volume="0.4"></audio>
+
+<script>
+  // Captions system
+  const CAP_MAX = 4;
+  let capWords = [];
+  let capChunks = [];
+  gm.wait(fetch('assets/words.json').then((r) => r.json()).then((words) => {
+    capWords = Array.isArray(words) ? words : [];
+    let cur = [];
+    for (const w of capWords) {
+      const prev = cur[cur.length - 1];
+      if (cur.length && (cur.length >= CAP_MAX || (prev && prev.lineId !== w.lineId))) { capChunks.push(cur); cur = []; }
+      cur.push(w);
+    }
+    if (cur.length) capChunks.push(cur);
+  }));
+  gm.onFrame((t) => {
+    const el = document.getElementById('captions');
+    let active = null;
+    for (const chunk of capChunks) {
+      const s = chunk[0].start, e = chunk[chunk.length - 1].end;
+      if (t >= s - 0.06 && t < e + 0.15) { active = chunk; break; }
+    }
+    if (!active) { el.innerHTML = ''; return; }
+    el.innerHTML = active.map((w) => {
+      const on = t >= w.start - 0.06 && t < w.end + 0.04;
+      return '<span class="cw' + (on ? ' on' : '') + '">' + String(w.word).replace(/[&<>]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;' }[c])) + '</span>';
+    }).join(' ');
+  });
+
+  // Music duck for silence drop
+  gm.onFrame((t) => {
+    const music = document.getElementById('music');
+    if (t >= 13.395 && t < 14.245) {
+      music.dataset.volume = '0.08';
+    } else {
+      music.dataset.volume = '0.28';
+    }
+  });
+
+  // Scene 1 timeline
+  gm.timeline('#s1')
+    .from('#s1 .headline', { opacity: 0, y: 80, duration: 1.0, ease: 'expo.out' }, 0.1)
+    .from('#s1 .bird-illustration', { scale: 0.7, opacity: 0, duration: 1.2, ease: 'back.out(1.4)' }, 0.3)
+    .from('#s1 .ring', { scale: 0, opacity: 0, duration: 1.8, ease: 'sine.inOut', stagger: 0.2 }, 0.5)
+    .from('#s1 .particle', { y: 20, opacity: 0, duration: 1.0, ease: 'expo.out', stagger: 0.1 }, 0.7)
+    .to('#s1 .ring-animation', { rotate: 360, duration: 12, ease: 'linear', repeat: -1 }, 1.0)
+    .to('#s1 .particles', { y: -10, duration: 2.5, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 1.5)
+    .from('#s1 .annotation-row', { opacity: 0, y: 40, duration: 0.9, ease: 'expo.out', stagger: 0.15 }, 1.8);
+
+  // Scene 2 timeline
+  gm.timeline('#s2')
+    .from('#s2 .headline', { opacity: 0, y: 80, duration: 1.0, ease: 'expo.out' }, 0.1)
+    .from('#s2 .map-line', { strokeDashoffset: 200, duration: 1.5, ease: 'expo.out' }, 0.3)
+    .from('#s2 .map-pin', { scale: 0, opacity: 0, duration: 0.8, ease: 'back.out(1.6)', stagger: 0.2 }, 0.5)
+    .to('#s2 .bird-icon', { y: -10, duration: 2.0, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 1.0)
+    .from('#s2 .annotation-row', { opacity: 0, y: 40, duration: 0.9, ease: 'expo.out', stagger: 0.15 }, 1.5);
+
+  // Scene 3 timeline
+  gm.timeline('#s3')
+    .from('#s3 .headline', { opacity: 0, y: 80, duration: 1.0, ease: 'expo.out' }, 0.1)
+    .from('#s3 .wave-bar', { height: 0, y: 380, duration: 1.2, ease: 'expo.out', stagger: 0.1 }, 0.3)
+    .to('#s3 .scan-line', { x1: 852, x2: 100, duration: 3.0, ease: 'sine.inOut', repeat: -1 }, 0.8)
+    .to('#s3 .wave-bar', { scaleY: 1.2, duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.2 }, 1.2)
+    .from('#s3 .annotation-row', { opacity: 0, y: 40, duration: 0.9, ease: 'expo.out', stagger: 0.15 }, 1.8);
+
+  // Scene 4 timeline
+  gm.timeline('#s4')
+    .from('#s4 .headline', { opacity: 0, y: 80, duration: 1.0, ease: 'expo.out' }, 0.1)
+    .from('#s4 .icons > *', { scale: 0, opacity: 0, duration: 1.0, ease: 'back.out(1.6)', stagger: 0.25 }, 0.3)
+    .to('#s4 .icon-danger', { scale: 1.05, duration: 2.0, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 1.0)
+    .to('#s4 .icon-food', { scale: 1.05, duration: 2.0, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.5 }, 1.0)
+    .to('#s4 .icon-rank', { rotate: 360, duration: 8, ease: 'linear', repeat: -1 }, 1.5)
+    .from('#s4 .annotation-row', { opacity: 0, y: 40, duration: 0.9, ease: 'expo.out', stagger: 0.15 }, 1.8);
+
+  // Scene 5 timeline
+  gm.timeline('#s5')
+    .from('#s5 .headline', { opacity: 0, y: 80, duration: 1.0, ease: 'expo.out' }, 0.1)
+    .from('#s5 .node-connect', { strokeDashoffset: 100, duration: 1.5, ease: 'expo.out', stagger: 0.1 }, 0.3)
+    .from('#s5 .node', { scale: 0, opacity: 0, duration: 0.9, ease: 'back.out(1.6)', stagger: 0.15 }, 0.5)
+    .to('#s5 .node', { scale: 1.1, duration: 2.0, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.2 }, 1.2)
+    .to('#s5 .node-connect', { strokeWidth: 5, duration: 1.5, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 1.5)
+    .from('#s5 .annotation-row', { opacity: 0, y: 40, duration: 0.9, ease: 'expo.out', stagger: 0.15 }, 2.0);
+
+  // Scene 6 timeline
+  gm.timeline('#s6')
+    .from('#s6 .headline', { opacity: 0, y: 80, duration: 1.0, ease: 'expo.out' }, 0.1)
+    .from('#s6 .bird-silhouette', { scale: 0.8, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0.3)
+    .from('#s6 #s6-left', { scale: 0, opacity: 0, duration: 0.8, ease: 'back.out(1.6)' }, 0.5)
+    .from('#s6 #s6-right', { scale: 0, opacity: 0, duration: 0.8, ease: 'back.out(1.6)', delay: 0.2 }, 0.5)
+    .to('#s6 #s6-left', { x: -20, duration: 2.5, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 1.0)
+    .to('#s6 #s6-right', { x: 20, duration: 2.5, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.3 }, 1.0)
+    .from('#s6 .ambient-rings circle', { scale: 0.5, opacity: 0, duration: 1.5, ease: 'sine.inOut' }, 0.7)
+    .to('#s6 .ambient-rings circle', { scale: 1.2, opacity: 0.3, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.2 }, 1.5)
+    .from('#s6 .annotation-row', { opacity: 0, y: 40, duration: 0.9, ease: 'expo.out', stagger: 0.15 }, 1.8)
+    .to('#s6 .hero-zone', { scale: 1.02, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 2.0);
+</script>
+</body>
+</html>

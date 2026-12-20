@@ -13,6 +13,7 @@
     "clsx": "^2.1.1",
     "echarts": "^6.1.0",
     "fs-extra": "^11.4.1",
+    "givemotion": "^0.1.9",
     "googleapis": "^191.0.0",
     "tailwind-merge": "^3.7.3",
     "tailwind-variants": "^4.1.0"

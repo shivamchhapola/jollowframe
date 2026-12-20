@@ -11,6 +11,7 @@
 	import Sparkle from '@lucide/svelte/icons/sparkle';
 	import Palette from '@lucide/svelte/icons/palette';
 	import Film from '@lucide/svelte/icons/film';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import * as Card from '$lib/components/ui/card';
 	import { Button } from '$lib/components/ui/button';
 	import { Badge } from '$lib/components/ui/badge';
@@ -21,6 +22,20 @@
 	import { Checkbox } from '$lib/components/ui/checkbox';
 	import { Spinner } from '$lib/components/ui/spinner';
 	import { Alert } from '$lib/components/ui/alert';
+	import ExtraPromptField from './ExtraPromptField.svelte';
+	import AiUsageLine from './AiUsageLine.svelte';
+	import RunKindBadge from './RunKindBadge.svelte';
+	import {
+		VIDEO_LOOKS,
+		getVideoLook,
+		generateVideoLook,
+		LOOK_SCHEMES,
+		LOOK_TONES,
+		LOOK_ENERGIES,
+		DEFAULT_LOOK_RECIPE,
+		type CustomLookPayload,
+		type LookRecipe
+	} from '$lib/video-looks';
 	import {
 		defaultVoiceForEngine,
 		formatSec,
@@ -56,6 +71,7 @@
 		onKeepAsIs,
 		onLockScript,
 		onToggleLock,
+		onNextStep,
 		onOpenJson,
 		onDirty
 	}: {
@@ -69,10 +85,15 @@
 		genMessage: { ok: boolean; text: string } | null;
 		isStale?: boolean;
 		onDismissMessage?: () => void;
-		onGenerateBlueprint: () => void | Promise<void>;
+		onGenerateBlueprint: (
+			extraPrompt?: string,
+			lookId?: string,
+			customLook?: CustomLookPayload | null
+		) => void | Promise<void>;
 		onKeepAsIs?: () => void | Promise<void>;
 		onLockScript?: () => void | Promise<void>;
 		onToggleLock: () => void | Promise<void>;
+		onNextStep?: () => void;
 		onOpenJson: () => void;
 		onDirty: () => void;
 	} = $props();
@@ -183,7 +204,103 @@
 		{ key: 'danger', label: 'Alert / Danger' }
 	];
 
+	function initialLookSelection(lookId: string | undefined): string {
+		if (!lookId) return 'auto';
+		if (lookId.startsWith('custom')) return 'custom';
+		return getVideoLook(lookId) ? lookId : 'auto';
+	}
+
+	let extraPrompt = $state('');
+	let selectedLook = $state(initialLookSelection(doc.avBlueprint.visual.lookId));
+	let lookRecipe = $state<LookRecipe>({ ...DEFAULT_LOOK_RECIPE });
+	let generatedLook = $derived.by(() => generateVideoLook(lookRecipe));
 	let isBusy = $derived(generatingScope !== null);
+
+	const schemeOptions: SelectOption[] = LOOK_SCHEMES.map((s) => ({
+		value: s.id,
+		label: s.label,
+		description: s.description
+	}));
+	const toneOptions: SelectOption[] = LOOK_TONES.map((t) => ({ value: t.id, label: t.label }));
+	const lookEnergyOptions: SelectOption[] = LOOK_ENERGIES.map((e) => ({
+		value: e.id,
+		label: e.label,
+		description: e.description
+	}));
+
+	const lookOptions: SelectOption[] = [
+		{
+			value: 'auto',
+			label: 'Auto (curated subject-fit look)',
+			description: 'Editorial for facts, Midnight Tech for tech, Bold Pop for serialized, Terminal for code'
+		},
+		...VIDEO_LOOKS.map((look) => ({
+			value: look.id,
+			label: look.name,
+			description: look.bestFor
+		})),
+		{
+			value: 'custom',
+			label: 'Custom (generated look)',
+			description: 'Generate a fresh contrast-checked palette from color-wheel rules + motion energy'
+		}
+	];
+
+	function generatedLookPayload(): CustomLookPayload {
+		const look = generatedLook;
+		return {
+			id: look.id,
+			name: look.name,
+			paletteName: look.paletteName,
+			palette: { ...look.palette },
+			typography: { ...look.typography },
+			motion: look.motion,
+			bestFor: look.bestFor
+		};
+	}
+
+	function applyGeneratedLook() {
+		const look = generatedLook;
+		selectedLook = 'custom';
+		doc.avBlueprint.visual.lookId = look.id;
+		doc.avBlueprint.visual.motion = look.motion;
+		doc.avBlueprint.visual.paletteName = look.paletteName;
+		doc.avBlueprint.visual.palette = { ...look.palette };
+		doc.avBlueprint.visual.typography = { ...look.typography };
+		doc.avBlueprint.visual.captions.accentHex = look.palette.accent;
+		onDirty();
+	}
+
+	function updateRecipe(patch: Partial<LookRecipe>) {
+		lookRecipe = { ...lookRecipe, ...patch };
+		if (selectedLook === 'custom') applyGeneratedLook();
+	}
+
+	function applyLook(lookId: string) {
+		selectedLook = lookId;
+		if (lookId === 'auto') return;
+		if (lookId === 'custom') {
+			applyGeneratedLook();
+			return;
+		}
+		const look = getVideoLook(lookId);
+		if (!look) return;
+		doc.avBlueprint.visual.lookId = look.id;
+		doc.avBlueprint.visual.motion = look.motion;
+		doc.avBlueprint.visual.paletteName = look.name;
+		doc.avBlueprint.visual.palette = { ...look.palette };
+		doc.avBlueprint.visual.typography = { ...look.typography };
+		doc.avBlueprint.visual.captions.accentHex = look.palette.accent;
+		onDirty();
+	}
+
+	function generateBlueprintFromToolbar() {
+		return onGenerateBlueprint(
+			extraPrompt.trim() || undefined,
+			selectedLook === 'auto' ? undefined : selectedLook,
+			selectedLook === 'custom' ? generatedLookPayload() : undefined
+		);
+	}
 
 	function addSpeaker() {
 		doc.avBlueprint.audioEngine.speakers = [
@@ -260,57 +377,285 @@
 <div class="flex flex-col gap-6">
 	<!-- AI Toolbar -->
 	<Card.Root>
-		<Card.Content class="flex flex-col gap-4 p-4 lg:flex-row lg:items-end lg:justify-between">
-			<div class="flex flex-1 flex-wrap items-end gap-3">
-				<div class="w-full min-w-[230px] sm:w-[270px]">
-					<Label for="bp-model" class="mb-1.5 block text-xs">AI Model / Combo</Label>
-					<Select
-						id="bp-model"
-						bind:value={selectedModel}
-						options={modelOptions}
-						disabled={!gatewayReady || isBusy}
-						ariaLabel="Model for AV blueprint generation"
-					/>
+		<Card.Content class="flex flex-col gap-3 p-4">
+			<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+				<div class="flex flex-1 flex-wrap items-end gap-3">
+					<div class="w-full min-w-[230px] sm:w-[270px]">
+						<Label for="bp-model" class="mb-1.5 flex items-center gap-2 text-xs">
+							AI Model / Combo
+							<RunKindBadge kind="ai" label="AI · LLM" />
+						</Label>
+						<Select
+							id="bp-model"
+							bind:value={selectedModel}
+							options={modelOptions}
+							disabled={!gatewayReady || isBusy}
+							ariaLabel="Model for AV blueprint generation"
+						/>
+					</div>
+
+					<div class="w-full min-w-[230px] sm:w-[270px]">
+						<Label for="bp-look" class="mb-1.5 block text-xs">Visual Look (palette + fonts)</Label>
+						<Select
+							id="bp-look"
+							value={selectedLook}
+							options={lookOptions}
+							disabled={isBusy}
+							ariaLabel="Curated visual look"
+							onchange={(v) => applyLook(v)}
+						/>
+					</div>
+
+					<Button
+						variant="default"
+						size="sm"
+						disabled={!gatewayReady || isBusy || doc.narration.lines.length === 0}
+						onclick={generateBlueprintFromToolbar}
+					>
+						{#if generatingScope === 'blueprint'}
+							<Spinner class="size-3.5" />
+							Directing AV…
+						{:else}
+							<Sparkles data-icon="inline-start" aria-hidden="true" />
+							{doc.avBlueprint.visual.scenes.length > 0 ? 'Regenerate AV Blueprint' : 'Auto-Generate AV Blueprint'}
+						{/if}
+					</Button>
+
+					<Button variant="outline" size="sm" onclick={onOpenJson}>
+						<Code data-icon="inline-start" aria-hidden="true" />
+						View JSON
+					</Button>
 				</div>
 
-				<Button
-					variant="default"
-					size="sm"
-					disabled={!gatewayReady || isBusy || doc.narration.lines.length === 0}
-					onclick={onGenerateBlueprint}
-				>
-					{#if generatingScope === 'blueprint'}
-						<Spinner class="size-3.5" />
-						Directing AV…
-					{:else}
-						<Sparkles data-icon="inline-start" aria-hidden="true" />
-						{doc.avBlueprint.visual.scenes.length > 0 ? 'Regenerate AV Blueprint' : 'Auto-Generate AV Blueprint'}
+				<div class="flex flex-wrap items-center gap-2">
+					<Button
+						variant={doc.avBlueprint.locked ? 'secondary' : 'outline'}
+						size="sm"
+						onclick={onToggleLock}
+					>
+						{#if doc.avBlueprint.locked}
+							<Lock data-icon="inline-start" aria-hidden="true" class="text-success" />
+							Blueprint Ready (Unlock)
+						{:else}
+							<LockOpen data-icon="inline-start" aria-hidden="true" />
+							Mark Blueprint Ready
+						{/if}
+					</Button>
+					{#if onNextStep}
+						<Button
+							variant={doc.avBlueprint.locked ? 'default' : 'secondary'}
+							size="sm"
+							onclick={onNextStep}
+						>
+							Audio
+							<ArrowRight data-icon="inline-end" aria-hidden="true" />
+						</Button>
 					{/if}
-				</Button>
-
-				<Button variant="outline" size="sm" onclick={onOpenJson}>
-					<Code data-icon="inline-start" aria-hidden="true" />
-					View JSON
-				</Button>
+				</div>
 			</div>
 
-			<div class="flex flex-wrap items-center gap-2">
-				<Button
-					variant={doc.avBlueprint.locked ? 'secondary' : 'outline'}
-					size="sm"
-					onclick={onToggleLock}
-				>
-					{#if doc.avBlueprint.locked}
-						<Lock data-icon="inline-start" aria-hidden="true" class="text-success" />
-						Blueprint Ready (Unlock)
-					{:else}
-						<LockOpen data-icon="inline-start" aria-hidden="true" />
-						Mark Blueprint Ready
-					{/if}
-				</Button>
-			</div>
+			<ExtraPromptField
+				id="bp-extra-prompt"
+				class="border-t border-border/60 pt-3"
+				bind:value={extraPrompt}
+				disabled={!gatewayReady || isBusy}
+				placeholder='Optional: "faster pacing", "more camera shake in scene 2", "use one narrator voice", "darker palette".'
+				onSubmit={generateBlueprintFromToolbar}
+			/>
 		</Card.Content>
 	</Card.Root>
+
+	{#if selectedLook === 'custom'}
+		<Card.Root>
+			<Card.Header class="pb-3">
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					<div class="flex items-center gap-2">
+						<Palette aria-hidden="true" class="size-4 text-primary" />
+						<div>
+							<Card.Title class="flex flex-wrap items-center gap-2 text-base">
+								Look Generator
+								<RunKindBadge kind="local" label="Local · free · 0 tokens" />
+							</Card.Title>
+							<Card.Description class="text-xs">
+								Color-wheel relationship + tone + energy → roles are derived by formula, then ink/accent
+								contrast is enforced against bg and surface (ink ≥ 4.5:1, accents ≥ 3:1).
+							</Card.Description>
+						</div>
+					</div>
+					<Button variant="outline" size="sm" onclick={applyGeneratedLook}>
+						<Sparkle data-icon="inline-start" aria-hidden="true" />
+						Apply Look
+					</Button>
+				</div>
+			</Card.Header>
+			<Card.Content class="flex flex-col gap-4">
+				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+					<div>
+						<Label class="mb-1 block text-[11px] text-muted-foreground">Color-wheel scheme</Label>
+						<Select
+							value={lookRecipe.scheme}
+							options={schemeOptions}
+							ariaLabel="Look color scheme"
+							onchange={(v) => updateRecipe({ scheme: v as LookRecipe['scheme'] })}
+						/>
+					</div>
+					<div>
+						<Label class="mb-1 block text-[11px] text-muted-foreground">Stage tone</Label>
+						<Select
+							value={lookRecipe.tone}
+							options={toneOptions}
+							ariaLabel="Look tone"
+							onchange={(v) => updateRecipe({ tone: v as LookRecipe['tone'] })}
+						/>
+					</div>
+					<div>
+						<Label class="mb-1 block text-[11px] text-muted-foreground">Typography + motion energy</Label>
+						<Select
+							value={lookRecipe.energy}
+							options={lookEnergyOptions}
+							ariaLabel="Look motion energy"
+							onchange={(v) => updateRecipe({ energy: v as LookRecipe['energy'] })}
+						/>
+					</div>
+					<div>
+						<Label class="mb-1 block text-[11px] text-muted-foreground">Seed</Label>
+						<div class="flex gap-1.5">
+							<Input
+								type="number"
+								value={String(lookRecipe.seed)}
+								oninput={(e) =>
+									updateRecipe({ seed: Math.round(Number((e.currentTarget as HTMLInputElement).value) || 0) })}
+								class="h-9 font-mono text-xs tabular-nums"
+							/>
+							<Button
+								variant="outline"
+								size="sm"
+								class="h-9 shrink-0"
+								title="Shuffle seed"
+								onclick={() => updateRecipe({ seed: Math.floor(Math.random() * 9000) + 1 })}
+							>
+								Shuffle
+							</Button>
+						</div>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-1 gap-3 lg:grid-cols-12">
+					<div class="flex flex-col gap-2 rounded-lg border border-border bg-background/50 p-3 lg:col-span-5">
+						<div class="flex items-center justify-between gap-2">
+							<Label for="look-hue" class="text-[11px] text-muted-foreground">Base accent hue</Label>
+							<span class="font-mono text-xs tabular-nums text-muted-foreground">{Math.round(lookRecipe.hue)}°</span>
+						</div>
+						<div class="flex items-center gap-2">
+							<input
+								id="look-hue"
+								type="range"
+								min="0"
+								max="359"
+								value={lookRecipe.hue}
+								oninput={(e) => updateRecipe({ hue: Number((e.currentTarget as HTMLInputElement).value) })}
+								class="h-2 flex-1 cursor-pointer accent-primary"
+							/>
+							<input
+								type="color"
+								aria-label="Base accent hue picker"
+								value={generatedLook.palette.accent}
+								oninput={(e) => {
+									const hex = (e.currentTarget as HTMLInputElement).value;
+									// Convert picked accent back to an approximate hue for the recipe.
+									const r = parseInt(hex.slice(1, 3), 16) / 255;
+									const g = parseInt(hex.slice(3, 5), 16) / 255;
+									const b = parseInt(hex.slice(5, 7), 16) / 255;
+									const max = Math.max(r, g, b);
+									const min = Math.min(r, g, b);
+									const d = max - min;
+									let h = 0;
+									if (d > 0) {
+										if (max === r) h = ((g - b) / d) % 6;
+										else if (max === g) h = (b - r) / d + 2;
+										else h = (r - g) / d + 4;
+										h = Math.round(h * 60);
+										if (h < 0) h += 360;
+									}
+									updateRecipe({ hue: h });
+								}}
+								class="size-7 cursor-pointer rounded border-0 bg-transparent p-0"
+							/>
+						</div>
+						<p class="text-[11px] text-muted-foreground">
+							{LOOK_SCHEMES.find((s) => s.id === lookRecipe.scheme)?.description}
+						</p>
+						<p class="text-[11px] text-muted-foreground">
+							{LOOK_ENERGIES.find((e) => e.id === lookRecipe.energy)?.description}
+						</p>
+					</div>
+
+					<div
+						class="flex flex-col gap-2 rounded-lg border border-border p-3 lg:col-span-7"
+						style="background:{generatedLook.palette.bg};color:{generatedLook.palette.ink}"
+					>
+						<div class="flex flex-wrap items-center justify-between gap-2">
+							<span
+								class="rounded px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase"
+								style="background:{generatedLook.palette.accent};color:{generatedLook.palette.bg}"
+							>
+								{generatedLook.name}
+							</span>
+							<div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+								<span
+									class="rounded border px-1.5 py-0.5 font-mono"
+									style="border-color:{generatedLook.contrast.inkBg >= 4.5 && generatedLook.contrast.inkSurface >= 4.5 ? generatedLook.palette.secondary : generatedLook.palette.danger}"
+								>
+									ink {generatedLook.contrast.inkBg.toFixed(1)}:1
+								</span>
+								<span
+									class="rounded border px-1.5 py-0.5 font-mono"
+									style="border-color:{generatedLook.contrast.accentBg >= 3 && generatedLook.contrast.accentSurface >= 3 ? generatedLook.palette.secondary : generatedLook.palette.danger}"
+								>
+									accent {generatedLook.contrast.accentBg.toFixed(1)}:1
+								</span>
+								<span
+									class="rounded border px-1.5 py-0.5 font-mono"
+									style="border-color:{generatedLook.contrast.secondaryBg >= 3 && generatedLook.contrast.secondarySurface >= 3 ? generatedLook.palette.secondary : generatedLook.palette.danger}"
+								>
+									secondary {generatedLook.contrast.secondaryBg.toFixed(1)}:1
+								</span>
+							</div>
+						</div>
+						<div
+							class="rounded-md px-3 py-4"
+							style="background:{generatedLook.palette.surface};font-family:'{generatedLook.typography.displayFont}',sans-serif"
+						>
+							<div
+								class="text-[10px] font-semibold tracking-[0.18em] uppercase"
+								style="font-family:'{generatedLook.typography.bodyFont}',sans-serif;color:{generatedLook.palette.accent}"
+							>
+								Preview headline
+							</div>
+							<div class="text-2xl leading-tight font-bold">Signals in the noise</div>
+							<div
+								class="mt-1 text-xs"
+								style="font-family:'{generatedLook.typography.bodyFont}',sans-serif"
+							>
+								Body copy stays readable on both background and surface.
+							</div>
+						</div>
+						<div class="flex flex-wrap gap-1.5">
+							{#each paletteKeys as p (p.key)}
+								<div class="flex items-center gap-1.5 rounded border border-border/60 bg-background/60 px-1.5 py-1 text-[10px] text-foreground">
+									<span
+										class="size-3 rounded-sm border border-border"
+										style="background:{generatedLook.palette[p.key]}"
+									></span>
+									<span class="font-mono">{generatedLook.palette[p.key]}</span>
+								</div>
+							{/each}
+						</div>
+					</div>
+				</div>
+			</Card.Content>
+		</Card.Root>
+	{/if}
 
 	{#if isStale}
 		<Alert variant="warning" class="text-xs">
@@ -330,7 +675,7 @@
 						size="sm"
 						class="h-7 text-xs"
 						disabled={!gatewayReady || isBusy || doc.narration.lines.length === 0}
-						onclick={onGenerateBlueprint}
+						onclick={generateBlueprintFromToolbar}
 					>
 						<Sparkles data-icon="inline-start" aria-hidden="true" />
 						Regenerate
@@ -822,9 +1167,17 @@
 			<div class="flex items-center gap-2">
 				<Palette aria-hidden="true" class="size-4 text-primary" />
 				<div>
-					<Card.Title class="text-base">Visual Direction & Palette (GiveMotion Ready)</Card.Title>
+					<Card.Title class="flex flex-wrap items-center gap-2 text-base">
+						Visual Direction & Palette (GiveMotion Ready)
+						{#if doc.avBlueprint.visual.lookId}
+							<Badge variant="outline" class="font-mono text-[10px] font-normal">
+								look: {doc.avBlueprint.visual.lookId}
+							</Badge>
+						{/if}
+					</Card.Title>
 					<Card.Description class="text-xs">
-						Subject-matched hex palette + built-in fonts so Stage 5 renders identically with zero network font drift.
+						Curated contrast-checked look + built-in fonts so Stage 5 renders identically with zero network
+						font drift. Pick a look in the toolbar or fine-tune tokens below.
 					</Card.Description>
 				</div>
 			</div>
@@ -1077,17 +1430,11 @@
 		</Card.Content>
 	</Card.Root>
 
-	{#if doc.avBlueprint.skillsUsed.length > 0 || doc.avBlueprint.modelUsed}
-		<div class="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
-			{#if doc.avBlueprint.modelUsed}
-				<span class="font-mono">Model: {doc.avBlueprint.modelUsed}</span>
-			{/if}
-			{#if doc.avBlueprint.skillsUsed.length > 0}
-				<span>· Skills:</span>
-				{#each doc.avBlueprint.skillsUsed as sk (sk)}
-					<Badge variant="muted" class="font-mono text-[10px] font-normal">{sk}</Badge>
-				{/each}
-			{/if}
-		</div>
-	{/if}
+	<AiUsageLine
+		usage={doc.avBlueprint.lastAiUsage}
+		modelUsed={doc.avBlueprint.modelUsed}
+		skillsUsed={doc.avBlueprint.skillsUsed}
+		at={doc.avBlueprint.generatedAt}
+		class="border-t border-border/60 pt-3"
+	/>
 </div>

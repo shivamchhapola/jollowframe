@@ -1,0 +1,47 @@
+[
+  {
+    "word": "High",
+    "start": 0.04,
+    "end": 0.24
+  },
+  {
+    "word": "notes",
+    "start": 0.24,
+    "end": 0.42
+  },
+  {
+    "word": "signal",
+    "start": 0.42,
+    "end": 0.66
+  },
+  {
+    "word": "predators",
+    "start": 0.66,
+    "end": 1.1
+  },
+  {
+    "word": "Low",
+    "start": 1.82,
+    "end": 2.0
+  },
+  {
+    "word": "notes",
+    "start": 2.0,
+    "end": 2.24
+  },
+  {
+    "word": "mark",
+    "start": 2.24,
+    "end": 2.48
+  },
+  {
+    "word": "food",
+    "start": 2.48,
+    "end": 2.82
+  },
+  {
+    "word": "sources",
+    "start": 2.82,
+    "end": 3.04
+  }
+]

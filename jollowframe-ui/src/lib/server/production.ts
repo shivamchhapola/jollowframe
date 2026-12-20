@@ -2,11 +2,21 @@ import fs from 'fs-extra';
 import path from 'path';
 import crypto from 'node:crypto';
 import { checkGatewayHealth, getActiveGatewayConfig } from './gateways';
-import { CHANNELS_DIR, findThumbnailFile, isValidId, resolveSafeChild } from './paths';
+import { CHANNELS_DIR, findProjectThumbnailFile, isValidId, resolveSafeChild } from './paths';
 import { formatSkillsPromptBlock, loadSkillsForStage } from './skills';
 import { formatResearchContext } from './research';
 import { getChannelAvatar } from '$lib/utils';
+import { pickStageAutoModel, type GatewayModelStage } from '$lib/gateway-models';
 import {
+	VIDEO_LOOKS,
+	getVideoLook,
+	pickDefaultLookId,
+	sanitizeCustomLook,
+	type CustomLookPayload
+} from '$lib/video-looks';
+import {
+	computeAudioPlanHash,
+	computeBlueprintHash,
 	computeBriefHash,
 	computeNarrationHash,
 	computeScriptMetrics,
@@ -23,6 +33,8 @@ import {
 	voicesForEngine
 } from '$lib/production-utils';
 import type {
+	AiCallRecord,
+	AiUsage,
 	AvBlueprintSection,
 	BeatRole,
 	CameraMove,
@@ -298,7 +310,7 @@ export async function getStudioQueue(): Promise<StudioQueueItem[]> {
 			const hasAudio = assetFiles.some((f) => /^narration\.(mp3|wav|m4a)$/i.test(f));
 			const hasVideo =
 				rootFiles.some((f) => f.endsWith('.mp4')) || assetFiles.some((f) => f.endsWith('.mp4'));
-			const hasThumbnail = Boolean(findThumbnailFile(assetFiles) || manifest.upload?.youtube_thumbnail_url);
+			const hasThumbnail = Boolean(findProjectThumbnailFile(assetFiles, p.name) || manifest.upload?.youtube_thumbnail_url);
 
 			const lines = Array.isArray(prod?.narration?.lines) ? prod!.narration.lines : [];
 			const metrics = lines.length > 0 ? computeScriptMetrics(lines) : null;
@@ -370,7 +382,11 @@ export async function loadOrCreateProductionDoc(channelId: string, projectId: st
 
 	let doc: ProductionDocument;
 	if (existingProd && existingProd.version === 1) {
-		doc = existingProd;
+		doc = {
+			...existingProd,
+			audio: existingProd.audio ?? { locked: false, lockedAt: null },
+			video: existingProd.video ?? { locked: false, lockedAt: null }
+		};
 	} else {
 		const seededLines = splitLegacyScriptIntoLines(String(manifest.content?.script || ''), format);
 		const av = createDefaultAvBlueprint(
@@ -420,7 +436,8 @@ export async function loadOrCreateProductionDoc(channelId: string, projectId: st
 								formula: 'curiosity_gap',
 								spoken: String(manifest.topic.hook),
 								onScreenText: '',
-								frameZeroVisual: 'Open mid-motion on the core visual subject.'
+								frameZeroVisual: 'Open mid-motion on the core visual subject.',
+								source: 'concept'
 							}
 						]
 					: [],
@@ -433,14 +450,16 @@ export async function loadOrCreateProductionDoc(channelId: string, projectId: st
 				skillsUsed: [],
 				generatedAt: null
 			},
-			avBlueprint: av
+			avBlueprint: av,
+			audio: { locked: false, lockedAt: null },
+			video: { locked: false, lockedAt: null }
 		};
 	}
 
 	const hasAudio = assetFiles.some((f) => /^narration\.(mp3|wav|m4a)$/i.test(f));
 	const hasVideo =
 		rootFiles.some((f) => f.endsWith('.mp4')) || assetFiles.some((f) => f.endsWith('.mp4'));
-	const thumbFile = findThumbnailFile(assetFiles);
+	const thumbFile = findProjectThumbnailFile(assetFiles, projectId);
 
 	return {
 		doc,
@@ -509,6 +528,22 @@ export async function saveProductionDoc(
 		incoming.avBlueprint.visual.scenes.length > 0 &&
 		Boolean(incoming.avBlueprint.basedOnNarrationHash) &&
 		incoming.avBlueprint.basedOnNarrationHash !== curNarrHash;
+	const curAudioPlanHash = computeAudioPlanHash(incoming.avBlueprint);
+	const curBlueprintHash = computeBlueprintHash(incoming.avBlueprint);
+	const audioHashStale = Boolean(
+		incoming.audio?.locked &&
+			((incoming.audio.basedOnNarrationHash &&
+				incoming.audio.basedOnNarrationHash !== curNarrHash) ||
+				(incoming.audio.basedOnBlueprintHash &&
+					incoming.audio.basedOnBlueprintHash !== curAudioPlanHash))
+	);
+	const videoHashStale = Boolean(
+		incoming.video?.locked &&
+			((incoming.video.basedOnNarrationHash &&
+				incoming.video.basedOnNarrationHash !== curNarrHash) ||
+				(incoming.video.basedOnBlueprintHash &&
+					incoming.video.basedOnBlueprintHash !== curBlueprintHash))
+	);
 
 	const nextDoc: ProductionDocument = {
 		...incoming,
@@ -521,7 +556,13 @@ export async function saveProductionDoc(
 			: incoming.narration,
 		avBlueprint: blueprintStale
 			? { ...incoming.avBlueprint, locked: false }
-			: incoming.avBlueprint
+			: incoming.avBlueprint,
+		audio: audioHashStale
+			? { ...(incoming.audio || { locked: false }), locked: false }
+			: (incoming.audio ?? { locked: false, lockedAt: null }),
+		video: videoHashStale
+			? { ...(incoming.video || { locked: false }), locked: false }
+			: (incoming.video ?? { locked: false, lockedAt: null })
 	};
 
 	await fs.writeJson(paths.productionJson, nextDoc, { spaces: 2 });
@@ -667,11 +708,26 @@ function extractJsonObject(rawText: string): Record<string, any> {
 	throw new Error('The model did not return a valid JSON object. Retry or choose another model.');
 }
 
-async function callGatewayJson(
+export async function callGatewayContent(
 	system: string,
 	user: string,
-	options: { model?: string; temperature?: number; maxTokens?: number; timeoutMs?: number } = {}
-): Promise<{ ok: boolean; data?: Record<string, any>; modelUsed?: string; error?: string }> {
+	options: {
+		model?: string;
+		stage?: GatewayModelStage;
+		temperature?: number;
+		maxTokens?: number;
+		timeoutMs?: number;
+		/** When set, sent as the assistant turn so the model can continue its previous output. */
+		assistantPrefix?: string;
+	} = {}
+): Promise<{
+	ok: boolean;
+	content?: string;
+	modelUsed?: string;
+	finishReason?: string;
+	usage?: AiUsage;
+	error?: string;
+}> {
 	const config = await getActiveGatewayConfig();
 	const health = await checkGatewayHealth(config.baseUrl, config.apiKey, true, config.label);
 	if (!health.reachable) {
@@ -682,18 +738,18 @@ async function callGatewayJson(
 	}
 
 	const available = health.models || [];
-	const preferredAuto =
-		['narration-free', 'ideas-free', 'auto/best-free', 'auto/cheap', 'auto/fast'].find((m) =>
-			available.includes(m)
-		) ||
-		available[0] ||
-		'auto';
+	const preferredAuto = pickStageAutoModel(options.stage || 'narration', available);
 	const requested = options.model?.trim();
 	const modelToUse = requested && requested !== 'auto' ? requested : preferredAuto;
 
 	const endpoint = `${config.baseUrl.replace(/\/+$/, '')}/chat/completions`;
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), options.timeoutMs ?? 95000);
+	const startedMs = Date.now();
+	const toTokenCount = (value: unknown): number | undefined => {
+		const n = Number(value);
+		return Number.isFinite(n) && n >= 0 ? Math.round(n) : undefined;
+	};
 
 	try {
 		const res = await fetch(endpoint, {
@@ -708,7 +764,10 @@ async function callGatewayJson(
 				max_tokens: options.maxTokens ?? 4096,
 				messages: [
 					{ role: 'system', content: system },
-					{ role: 'user', content: user }
+					{ role: 'user', content: user },
+					...(options.assistantPrefix
+						? [{ role: 'assistant', content: options.assistantPrefix }]
+						: [])
 				]
 			}),
 			signal: controller.signal
@@ -723,13 +782,63 @@ async function callGatewayJson(
 		}
 
 		const payload = await res.json();
-		const content = payload?.choices?.[0]?.message?.content;
+		const rawContent = payload?.choices?.[0]?.message?.content;
+		const content =
+			typeof rawContent === 'string'
+				? rawContent
+				: Array.isArray(rawContent)
+					? rawContent
+							.map((part: any) => (typeof part === 'string' ? part : String(part?.text || '')))
+							.join('')
+					: '';
 		const modelUsed = String(payload?.model || modelToUse);
-		if (typeof content !== 'string' || !content.trim()) {
-			return { ok: false, error: 'Model returned an empty response.' };
+		const finishReason = payload?.choices?.[0]?.finish_reason
+			? String(payload.choices[0].finish_reason)
+			: undefined;
+		const rawUsage = payload?.usage || {};
+		const promptTokens = toTokenCount(rawUsage.prompt_tokens ?? rawUsage.input_tokens);
+		const completionTokens = toTokenCount(rawUsage.completion_tokens ?? rawUsage.output_tokens);
+		const totalTokens =
+			toTokenCount(rawUsage.total_tokens) ??
+			(promptTokens != null || completionTokens != null
+				? (promptTokens || 0) + (completionTokens || 0)
+				: undefined);
+		const reasoningTokens = toTokenCount(
+			rawUsage.completion_tokens_details?.reasoning_tokens ??
+				rawUsage.output_tokens_details?.reasoning_tokens ??
+				rawUsage.reasoning_tokens
+		);
+		const usage: AiUsage = {
+			model: modelUsed,
+			requestedModel: modelToUse,
+			promptTokens,
+			completionTokens,
+			totalTokens,
+			reasoningTokens,
+			durationMs: Date.now() - startedMs
+		};
+		if (!content.trim()) {
+			const upstreamErr = payload?.error?.message || payload?.error || payload?.message;
+			const errText = upstreamErr
+				? typeof upstreamErr === 'string'
+					? upstreamErr
+					: JSON.stringify(upstreamErr)
+				: '';
+			const detail = [
+				finishReason ? `finish_reason: ${finishReason}` : '',
+				errText ? errText.slice(0, 260) : ''
+			]
+				.filter(Boolean)
+				.join(' - ');
+			return {
+				ok: false,
+				modelUsed,
+				finishReason,
+				usage,
+				error: `Model returned an empty response${detail ? ` (${detail})` : ''}.`
+			};
 		}
-		const parsed = extractJsonObject(content);
-		return { ok: true, data: parsed, modelUsed };
+		return { ok: true, content, modelUsed, finishReason, usage };
 	} catch (err) {
 		return {
 			ok: false,
@@ -742,6 +851,37 @@ async function callGatewayJson(
 		};
 	} finally {
 		clearTimeout(timer);
+	}
+}
+
+export async function callGatewayJson(
+	system: string,
+	user: string,
+	options: {
+		model?: string;
+		stage?: GatewayModelStage;
+		temperature?: number;
+		maxTokens?: number;
+		timeoutMs?: number;
+	} = {}
+): Promise<{
+	ok: boolean;
+	data?: Record<string, any>;
+	modelUsed?: string;
+	usage?: AiUsage;
+	error?: string;
+}> {
+	const res = await callGatewayContent(system, user, options);
+	if (!res.ok || !res.content) return { ok: false, error: res.error, usage: res.usage };
+	try {
+		const parsed = extractJsonObject(res.content);
+		return { ok: true, data: parsed, modelUsed: res.modelUsed, usage: res.usage };
+	} catch (err) {
+		return {
+			ok: false,
+			error: err instanceof Error ? err.message : 'AI returned invalid JSON.',
+			usage: res.usage
+		};
 	}
 }
 
@@ -759,6 +899,7 @@ export async function generateNarrationStage(
 	narration?: NarrationSection;
 	modelUsed?: string;
 	skillsUsed?: string[];
+	usage?: AiUsage;
 	error?: string;
 }> {
 	const loaded = await loadOrCreateProductionDoc(channelId, projectId);
@@ -908,6 +1049,7 @@ export async function generateNarrationStage(
 
 	const res = await callGatewayJson(system, user, {
 		model: options.model,
+		stage: 'narration',
 		temperature: 0.72,
 		maxTokens: 4096
 	});
@@ -927,7 +1069,8 @@ export async function generateNarrationStage(
 					spoken,
 					onScreenText: String(h?.onScreenText || '').trim(),
 					frameZeroVisual: String(h?.frameZeroVisual || '').trim(),
-					rationale: String(h?.rationale || '').trim() || undefined
+					rationale: String(h?.rationale || '').trim() || undefined,
+					source: 'ai'
 				};
 			})
 			.filter((x): x is HookVariant => x !== null)
@@ -1069,13 +1212,29 @@ export async function generateNarrationStage(
 		};
 	}
 
+	const lastAiUsage: AiCallRecord = {
+		...(res.usage || {}),
+		model: res.modelUsed || res.usage?.model,
+		action: `narration.${scope}`,
+		calls: 1,
+		skillsUsed: skillIds,
+		at: now
+	};
+	nextNarration = { ...nextNarration, lastAiUsage };
+
 	const nextDoc: ProductionDocument = {
 		...doc,
 		narration: nextNarration
 	};
 	await saveProductionDoc(channelId, projectId, nextDoc);
 
-	return { ok: true, narration: nextNarration, modelUsed: res.modelUsed, skillsUsed: skillIds };
+	return {
+		ok: true,
+		narration: nextNarration,
+		modelUsed: res.modelUsed,
+		skillsUsed: skillIds,
+		usage: res.usage
+	};
 }
 
 export async function generateAvBlueprintStage(
@@ -1084,12 +1243,18 @@ export async function generateAvBlueprintStage(
 	options: {
 		doc: ProductionDocument;
 		model?: string;
+		extraPrompt?: string;
+		/** Curated look id; 'auto' or omitted picks a deterministic subject-fit look. */
+		lookId?: string;
+		/** Generated custom look applied from the Look Generator (lookId = 'custom' or custom-...). */
+		customLook?: unknown;
 	}
 ): Promise<{
 	ok: boolean;
 	avBlueprint?: AvBlueprintSection;
 	modelUsed?: string;
 	skillsUsed?: string[];
+	usage?: AiUsage;
 	error?: string;
 }> {
 	const loaded = await loadOrCreateProductionDoc(channelId, projectId);
@@ -1099,6 +1264,32 @@ export async function generateAvBlueprintStage(
 	if (!doc.narration.lines.length) {
 		return { ok: false, error: 'Write or generate the Narration script first before building the AV Blueprint.' };
 	}
+	const extraPrompt = options.extraPrompt?.trim().slice(0, 800) || '';
+	const extraPromptBlock = extraPrompt
+		? `USER EXTRA INSTRUCTION FOR THIS RUN (HIGH PRIORITY - follow this closely): "${extraPrompt}"`
+		: '';
+	const customLook = sanitizeCustomLook(options.customLook);
+	const chosenLook =
+		customLook ||
+		getVideoLook(options.lookId) ||
+		getVideoLook(
+			pickDefaultLookId(
+				doc.brief.format,
+				doc.brief.title,
+				doc.brief.subject,
+				doc.avBlueprint.visual.style
+			)
+		) ||
+		VIDEO_LOOKS[0];
+	const lookBlock = [
+		`VISUAL LOOK LOCK (${chosenLook.id} - ${chosenLook.name}): use these exact palette and typography tokens; do not invent colors or fonts.`,
+		`Palette: bg ${chosenLook.palette.bg}, surface ${chosenLook.palette.surface}, ink ${chosenLook.palette.ink}, accent ${chosenLook.palette.accent}, secondary ${chosenLook.palette.secondary}, danger ${chosenLook.palette.danger}.`,
+		`Typography: display ${chosenLook.typography.displayFont}, body ${chosenLook.typography.bodyFont}, mono ${chosenLook.typography.monoFont}.`,
+		`Motion personality: ${chosenLook.motion}.`,
+		chosenLook.bestFor ? `Look is best for: ${chosenLook.bestFor}.` : ''
+	]
+		.filter(Boolean)
+		.join('\n');
 
 	const skills = await loadSkillsForStage('av_blueprint', channelId, doc.brief.format);
 	const skillsBlock = formatSkillsPromptBlock(skills);
@@ -1118,7 +1309,8 @@ export async function generateAvBlueprintStage(
 	const system = [
 		`You are the Audio Director & GiveMotion Visual Director for Jollowframe Studio channel "${loaded.channel.name}".`,
 		`Turn the locked narration script into a concrete, machine-readable AV production blueprint ready for our multi-engine TTS stack + FFmpeg + GiveMotion.`,
-		`Palette rule: NEVER default to generic dark navy/blue unless the subject is literally ocean or deep space. Pick a bold, subject-authentic hex palette (high contrast ink on bg).`,
+		`Palette rule: NEVER default to generic dark navy/blue or muddy low-contrast themes. Use the VISUAL LOOK LOCK tokens below exactly; the palette has been chosen from a curated, contrast-checked library.`,
+		lookBlock,
 		`TTS engines in priority order (pick the best fit; prefer "gemini-tts" as #1 default because lines sharing engine+voice are batched into 1 call/video, or "qwen3-tts" as #2 local RTX 3050 GPU expressive engine):`,
 		`- "gemini-tts" (#1 Cloud Expressive, supports emotion instructions): ${GEMINI_TTS_VOICES.map((v) => v.id).join(', ')}.`,
 		`- "qwen3-tts" (#2 Local GPU qwen3-tts-1.7b:q5_k, supports emotion instructions): ${QWEN_TTS_VOICES.map((v) => v.id).join(', ')}.`,
@@ -1142,6 +1334,7 @@ export async function generateAvBlueprintStage(
 		`Format: ${doc.brief.format} | Est duration: ${metrics.estimatedDurationSec}s | Scenes: ${uniqueScenes.join(', ')}`,
 		`Speakers appearing in script: ${uniqueSpeakers.join(', ')}`,
 		doc.brief.customDirectives ? `Custom directives: ${doc.brief.customDirectives}` : '',
+		extraPromptBlock,
 		`Timed Script Lines:\n${scriptSummary}`,
 		`Return ONLY JSON matching this exact structure (include one speakers entry per speaker ID above, 4–6 lean SFX cues referencing valid lineId values, and one scenes entry per sceneId [${uniqueScenes.join(', ')}]):`,
 		JSON.stringify({
@@ -1195,27 +1388,17 @@ export async function generateAvBlueprintStage(
 			],
 			visual: {
 				style: loaded.channel.allowedStyles[0] || '2d-vector',
-				paletteName: 'Subject-Specific Name',
-				palette: {
-					bg: '#1c1917',
-					surface: '#292524',
-					ink: '#fafaf9',
-					accent: '#f59e0b',
-					secondary: '#38bdf8',
-					danger: '#ef4444'
-				},
-				typography: {
-					displayFont: 'Space Grotesk',
-					bodyFont: 'Inter',
-					monoFont: 'JetBrains Mono'
-				},
+				lookId: chosenLook.id,
+				paletteName: chosenLook.name,
+				palette: chosenLook.palette,
+				typography: chosenLook.typography,
 				fps: 30,
 				captions: {
 					enabled: true,
 					wordsPerLine: 4,
 					position: 'bottom',
 					bottomOffsetPx: 410,
-					accentHex: '#f59e0b'
+					accentHex: chosenLook.palette.accent
 				},
 				lightingNote: 'Lighting / mood cue',
 				thumbnailConcept: 'Bold 2-4 word frame idea for thumbnail',
@@ -1238,6 +1421,7 @@ export async function generateAvBlueprintStage(
 
 	const res = await callGatewayJson(system, user, {
 		model: options.model,
+		stage: 'av_blueprint',
 		temperature: 0.55,
 		maxTokens: 4096
 	});
@@ -1393,20 +1577,11 @@ export async function generateAvBlueprintStage(
 		sfx,
 		visual: {
 			style: String(raw?.visual?.style || doc.avBlueprint.visual.style || fallback.visual.style).trim(),
-			paletteName: String(raw?.visual?.paletteName || fallback.visual.paletteName).trim(),
-			palette: {
-				bg: safeHex(raw?.visual?.palette?.bg, fallback.visual.palette.bg),
-				surface: safeHex(raw?.visual?.palette?.surface, fallback.visual.palette.surface),
-				ink: safeHex(raw?.visual?.palette?.ink, fallback.visual.palette.ink),
-				accent: safeHex(raw?.visual?.palette?.accent, fallback.visual.palette.accent),
-				secondary: safeHex(raw?.visual?.palette?.secondary, fallback.visual.palette.secondary),
-				danger: safeHex(raw?.visual?.palette?.danger, fallback.visual.palette.danger)
-			},
-			typography: {
-				displayFont: safeFont(raw?.visual?.typography?.displayFont, fallback.visual.typography.displayFont),
-				bodyFont: safeFont(raw?.visual?.typography?.bodyFont, fallback.visual.typography.bodyFont),
-				monoFont: safeFont(raw?.visual?.typography?.monoFont, fallback.visual.typography.monoFont)
-			},
+			lookId: chosenLook.id,
+			motion: chosenLook.motion,
+			paletteName: chosenLook.paletteName || chosenLook.name,
+			palette: { ...chosenLook.palette },
+			typography: { ...chosenLook.typography },
 			resolution: doc.avBlueprint.visual.resolution || [1080, 1920],
 			fps: Number(raw?.visual?.fps) === 60 ? 60 : 30,
 			captions: {
@@ -1417,7 +1592,7 @@ export async function generateAvBlueprintStage(
 						? raw.visual.captions.position
 						: 'bottom',
 				bottomOffsetPx: Math.round(safeNum(raw?.visual?.captions?.bottomOffsetPx, 410, 120, 900)),
-				accentHex: safeHex(raw?.visual?.captions?.accentHex, safeHex(raw?.visual?.palette?.accent, fallback.visual.palette.accent))
+				accentHex: chosenLook.palette.accent
 			},
 			scenes: rawScenes,
 			lightingNote: String(raw?.visual?.lightingNote || '').trim(),
@@ -1425,7 +1600,15 @@ export async function generateAvBlueprintStage(
 		},
 		modelUsed: res.modelUsed,
 		skillsUsed: skillIds,
-		generatedAt: new Date().toISOString()
+		generatedAt: new Date().toISOString(),
+		lastAiUsage: {
+			...(res.usage || {}),
+			model: res.modelUsed || res.usage?.model,
+			action: 'blueprint.generate',
+			calls: 1,
+			skillsUsed: skillIds,
+			at: new Date().toISOString()
+		}
 	};
 
 	const nextDoc: ProductionDocument = {
@@ -1434,5 +1617,11 @@ export async function generateAvBlueprintStage(
 	};
 	await saveProductionDoc(channelId, projectId, nextDoc);
 
-	return { ok: true, avBlueprint, modelUsed: res.modelUsed, skillsUsed: skillIds };
+	return {
+		ok: true,
+		avBlueprint,
+		modelUsed: res.modelUsed,
+		skillsUsed: skillIds,
+		usage: res.usage
+	};
 }

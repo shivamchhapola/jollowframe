@@ -1,0 +1,47 @@
+[
+  {
+    "word": "Even",
+    "start": 0.0,
+    "end": 0.42
+  },
+  {
+    "word": "social",
+    "start": 0.42,
+    "end": 0.68
+  },
+  {
+    "word": "rank",
+    "start": 0.68,
+    "end": 1.08
+  },
+  {
+    "word": "is",
+    "start": 1.08,
+    "end": 1.36
+  },
+  {
+    "word": "encoded",
+    "start": 1.36,
+    "end": 1.56
+  },
+  {
+    "word": "in",
+    "start": 1.56,
+    "end": 2.06
+  },
+  {
+    "word": "the",
+    "start": 2.06,
+    "end": 2.14
+  },
+  {
+    "word": "melody\u2019s",
+    "start": 2.14,
+    "end": 2.4
+  },
+  {
+    "word": "structure",
+    "start": 2.4,
+    "end": 2.76
+  }
+]

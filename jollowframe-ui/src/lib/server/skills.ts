@@ -71,12 +71,17 @@ export async function loadGlobalSkill(skillId: string, maxChars = 1400): Promise
 }
 
 export async function loadSkillsForStage(
-	stage: 'ideas' | 'narration' | 'av_blueprint',
+	stage: 'ideas' | 'narration' | 'av_blueprint' | 'video',
 	channelId: string,
 	format: 'facts_explainer' | 'serialized_interactive' | 'general_shorts'
 ): Promise<LoadedSkillBrief[]> {
 	const budget: Array<[string, number]> =
-		stage === 'ideas'
+		stage === 'video'
+			? [
+					['givemotion', 9000],
+					['narration-av-blueprint', 600]
+				]
+			: stage === 'ideas'
 			? format === 'serialized_interactive'
 				? [
 						['video-hook-writer', 900],

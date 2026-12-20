@@ -22,8 +22,10 @@
 		blueprintLocked = false,
 		blueprintStale = false,
 		hasAudio = false,
+		audioLocked = false,
 		audioStale = false,
 		hasVideo = false,
+		videoLocked = false,
 		videoStale = false,
 		isShipped = false,
 		onSelectStep
@@ -38,8 +40,10 @@
 		blueprintLocked?: boolean;
 		blueprintStale?: boolean;
 		hasAudio?: boolean;
+		audioLocked?: boolean;
 		audioStale?: boolean;
 		hasVideo?: boolean;
+		videoLocked?: boolean;
 		videoStale?: boolean;
 		isShipped?: boolean;
 		onSelectStep: (step: StudioStepId) => void;
@@ -82,7 +86,7 @@
 			label: 'Audio',
 			kind: 'tab' as const,
 			done: hasAudio,
-			locked: hasAudio && !audioStale,
+			locked: audioLocked && hasAudio && !audioStale,
 			stale: audioStale,
 			icon: AudioWaveform
 		},
@@ -92,7 +96,7 @@
 			label: 'Video',
 			kind: 'tab' as const,
 			done: hasVideo,
-			locked: hasVideo && !videoStale,
+			locked: videoLocked && hasVideo && !videoStale,
 			stale: videoStale,
 			icon: Clapperboard
 		},

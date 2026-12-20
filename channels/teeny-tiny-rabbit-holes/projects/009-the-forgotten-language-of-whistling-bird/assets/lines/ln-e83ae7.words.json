@@ -1,0 +1,157 @@
+[
+  {
+    "word": "This",
+    "start": 0.14,
+    "end": 0.2
+  },
+  {
+    "word": "is",
+    "start": 0.2,
+    "end": 0.3
+  },
+  {
+    "word": "a",
+    "start": 0.3,
+    "end": 0.46
+  },
+  {
+    "word": "first",
+    "start": 0.46,
+    "end": 0.82
+  },
+  {
+    "word": "in",
+    "start": 0.82,
+    "end": 1.18
+  },
+  {
+    "word": "documented",
+    "start": 1.18,
+    "end": 1.66
+  },
+  {
+    "word": "non-human",
+    "start": 1.66,
+    "end": 2.32
+  },
+  {
+    "word": "communication",
+    "start": 2.32,
+    "end": 2.9
+  },
+  {
+    "word": "combinatorial",
+    "start": 3.66,
+    "end": 4.52
+  },
+  {
+    "word": "grammar",
+    "start": 4.52,
+    "end": 4.74
+  },
+  {
+    "word": "Not",
+    "start": 5.56,
+    "end": 5.86
+  },
+  {
+    "word": "just",
+    "start": 5.86,
+    "end": 6.06
+  },
+  {
+    "word": "a",
+    "start": 6.06,
+    "end": 6.18
+  },
+  {
+    "word": "fixed",
+    "start": 6.18,
+    "end": 6.52
+  },
+  {
+    "word": "alarm",
+    "start": 6.52,
+    "end": 6.84
+  },
+  {
+    "word": "call",
+    "start": 6.84,
+    "end": 7.14
+  },
+  {
+    "word": "but",
+    "start": 7.42,
+    "end": 7.5
+  },
+  {
+    "word": "a",
+    "start": 7.5,
+    "end": 7.7
+  },
+  {
+    "word": "flexible",
+    "start": 7.7,
+    "end": 8.04
+  },
+  {
+    "word": "system",
+    "start": 8.04,
+    "end": 8.7
+  },
+  {
+    "word": "where",
+    "start": 9.1,
+    "end": 9.18
+  },
+  {
+    "word": "the",
+    "start": 9.18,
+    "end": 9.3
+  },
+  {
+    "word": "same",
+    "start": 9.3,
+    "end": 9.52
+  },
+  {
+    "word": "sound",
+    "start": 9.52,
+    "end": 10.02
+  },
+  {
+    "word": "changes",
+    "start": 10.02,
+    "end": 10.42
+  },
+  {
+    "word": "meaning",
+    "start": 10.42,
+    "end": 10.92
+  },
+  {
+    "word": "depending",
+    "start": 10.92,
+    "end": 11.32
+  },
+  {
+    "word": "on",
+    "start": 11.32,
+    "end": 11.7
+  },
+  {
+    "word": "how",
+    "start": 11.7,
+    "end": 11.94
+  },
+  {
+    "word": "it's",
+    "start": 11.94,
+    "end": 12.08
+  },
+  {
+    "word": "assembled",
+    "start": 12.08,
+    "end": 12.48
+  }
+]

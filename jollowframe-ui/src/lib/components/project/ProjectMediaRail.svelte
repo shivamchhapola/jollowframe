@@ -6,13 +6,20 @@
 	import File from '@lucide/svelte/icons/file';
 	import Film from '@lucide/svelte/icons/film';
 	import Play from '@lucide/svelte/icons/play';
+	import Sparkles from '@lucide/svelte/icons/sparkles';
 	import * as Card from '$lib/components/ui/card';
 	import { Button } from '$lib/components/ui/button';
 	import { Badge } from '$lib/components/ui/badge';
 	import { Alert } from '$lib/components/ui/alert';
 	import { Spinner } from '$lib/components/ui/spinner';
+	import { Label } from '$lib/components/ui/label';
+	import { Select, type SelectOption } from '$lib/components/ui/select';
+	import ExtraPromptField from '$lib/components/studio/ExtraPromptField.svelte';
+	import AiUsageLine from '$lib/components/studio/AiUsageLine.svelte';
+	import RunKindBadge from '$lib/components/studio/RunKindBadge.svelte';
 	import { cn, formatDuration } from '$lib/utils';
 	import type { ProjectDetail, YouTubeStatus } from '$lib/types';
+	import type { AiCallRecord } from '$lib/types/production';
 
 	let {
 		project,
@@ -22,6 +29,16 @@
 		settingThumb = false,
 		thumbMessage = null,
 		playingPreview = $bindable(false),
+		thumbModel = $bindable('auto'),
+		thumbModelOptions = [],
+		gatewayReady = false,
+		thumbExtraPrompt = $bindable(''),
+		generatingThumbnail = false,
+		thumbnailMessage = null,
+		thumbnailUsage = null,
+		thumbConcept = null,
+		thumbVersion = 0,
+		onGenerateThumbnail,
 		onSetThumbnail
 	}: {
 		project: ProjectDetail;
@@ -31,13 +48,45 @@
 		settingThumb?: boolean;
 		thumbMessage?: { ok: boolean; text: string } | null;
 		playingPreview?: boolean;
+		thumbModel?: string;
+		thumbModelOptions?: SelectOption[];
+		gatewayReady?: boolean;
+		thumbExtraPrompt?: string;
+		generatingThumbnail?: boolean;
+		thumbnailMessage?: { ok: boolean; text: string } | null;
+		thumbnailUsage?: AiCallRecord | null;
+		thumbConcept?: {
+			headline?: string;
+			kicker?: string;
+			subline?: string;
+			motif?: string;
+			highlight?: string;
+		} | null;
+		thumbVersion?: number;
+		onGenerateThumbnail?: (mode: 'ai' | 'local') => void | Promise<void>;
 		onSetThumbnail: () => void | Promise<void>;
 	} = $props();
 
 	let fileTab = $state<'source' | 'assets'>('source');
 
-	let localThumbFile = $derived(
-		(project.assetFiles || []).find((f) => /-thumb\.(png|jpe?g|webp)$/i.test(f)) || null
+	const projectSlug = $derived(
+		projectId
+			.replace(/^\d+[-_]?/, '')
+			.toLowerCase()
+			.replace(/[^a-z0-9]+/g, '-')
+			.replace(/^-+|-+$/g, '') || 'project'
+	);
+	let localThumbFile = $derived.by(() => {
+		const files = project.assetFiles || [];
+		const canonical = files.find((f) =>
+			new RegExp(`^${projectSlug}-thumb\\.(png|jpe?g|webp)$`, 'i').test(f)
+		);
+		return canonical || files.find((f) => /-thumb\.(png|jpe?g|webp)$/i.test(f)) || null;
+	});
+	let localThumbUrl = $derived(
+		localThumbFile
+			? `/static/channels/${channelId}/projects/${projectId}/assets/${localThumbFile}${thumbVersion ? `?v=${thumbVersion}` : ''}`
+			: null
 	);
 	let ytThumbUrl = $derived(
 		project.upload?.youtube_thumbnail_url ||
@@ -124,76 +173,151 @@
 		</Card.Content>
 	</Card.Root>
 
-	<!-- Thumbnail Comparison -->
-	{#if localThumbFile || ytThumbUrl}
-		<Card.Root>
-			<Card.Header class="pb-3">
-				<div class="flex items-center justify-between gap-2">
+	<!-- Thumbnail Generator + Comparison -->
+	<Card.Root>
+		<Card.Header class="pb-3">
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<div class="flex items-center gap-2">
 					<Card.Title>Thumbnail</Card.Title>
-					{#if project.upload?.youtube_id && ytStatus?.connected && localThumbFile}
-						<Button
-							variant="outline"
-							size="sm"
-							onclick={onSetThumbnail}
-							disabled={settingThumb}
-						>
-							{#if settingThumb}
-								<Spinner class="size-3.5" />
-								Uploading…
-							{:else}
-								<Image data-icon="inline-start" aria-hidden="true" />
-								Push to YouTube
-							{/if}
-						</Button>
-					{/if}
+					<RunKindBadge kind="local" label="Local render · free" />
 				</div>
-			</Card.Header>
-			<Card.Content class="flex flex-col gap-3">
-				<div class="grid grid-cols-2 gap-3">
-					<div class="flex flex-col gap-1.5">
-						<span class="text-xs font-medium text-muted-foreground">Local file</span>
-						{#if localThumbFile}
-							<img
-								src="/static/channels/{channelId}/projects/{projectId}/assets/{localThumbFile}"
-								alt="Local thumbnail"
-								width="160"
-								height="284"
-								loading="lazy"
-								class="aspect-[9/16] w-full rounded-md border border-border object-cover"
-							/>
+				{#if project.upload?.youtube_id && ytStatus?.connected && localThumbFile}
+					<Button
+						variant="outline"
+						size="sm"
+						onclick={onSetThumbnail}
+						disabled={settingThumb}
+					>
+						{#if settingThumb}
+							<Spinner class="size-3.5" />
+							Uploading…
 						{:else}
-							<div class="flex aspect-[9/16] items-center justify-center rounded-md border border-dashed border-border bg-muted/40 p-2 text-center text-xs text-muted-foreground">
-								No *-thumb file
-							</div>
+							<Image data-icon="inline-start" aria-hidden="true" />
+							Push to YouTube
 						{/if}
+					</Button>
+				{/if}
+			</div>
+		</Card.Header>
+		<Card.Content class="flex flex-col gap-3">
+			<div class="flex flex-col gap-2.5 rounded-lg border border-border/70 bg-muted/25 p-3">
+				<div class="flex flex-wrap items-end gap-2">
+					<div class="min-w-[200px] flex-1">
+						<Label for="thumb-model" class="mb-1.5 flex items-center gap-2 text-xs">
+							Thumbnail Model / Combo
+							<RunKindBadge kind="ai" label="AI · LLM · tiny JSON" />
+						</Label>
+						<Select
+							id="thumb-model"
+							bind:value={thumbModel}
+							options={thumbModelOptions}
+							disabled={!gatewayReady || generatingThumbnail}
+							ariaLabel="Model for thumbnail concept generation"
+						/>
 					</div>
-					<div class="flex flex-col gap-1.5">
-						<span class="text-xs font-medium text-muted-foreground">Live on YouTube</span>
-						{#if ytThumbUrl}
-							<img
-								src={ytThumbUrl}
-								alt="YouTube thumbnail"
-								width="160"
-								height="284"
-								loading="lazy"
-								class="aspect-[9/16] w-full rounded-md border border-border bg-black object-cover"
-							/>
+					<Button
+						size="sm"
+						disabled={!gatewayReady || generatingThumbnail}
+						onclick={() => onGenerateThumbnail?.('ai')}
+					>
+						{#if generatingThumbnail}
+							<Spinner class="size-3.5" />
+							Rendering…
 						{:else}
-							<div class="flex aspect-[9/16] items-center justify-center rounded-md border border-dashed border-border bg-muted/40 p-2 text-center text-xs text-muted-foreground">
-								Not synced yet
-							</div>
+							<Sparkles data-icon="inline-start" aria-hidden="true" />
+							Generate Thumbnail
 						{/if}
-					</div>
+					</Button>
+					<Button
+						variant="outline"
+						size="sm"
+						disabled={generatingThumbnail}
+						title="Skip the LLM: derive headline locally and render the same graphic with 0 tokens"
+						onclick={() => onGenerateThumbnail?.('local')}
+					>
+						Local graphic (0 tok)
+					</Button>
 				</div>
-
-				{#if thumbMessage}
-					<Alert variant={thumbMessage.ok ? 'success' : 'warning'} class="text-xs">
-						{thumbMessage.text}
+				<ExtraPromptField
+					id="thumb-extra-prompt"
+					bind:value={thumbExtraPrompt}
+					label="Extra prompt"
+					placeholder='Optional: "bigger headline", "focus on roots", "darker mood"'
+					disabled={generatingThumbnail}
+					onSubmit={() => onGenerateThumbnail?.('ai')}
+				/>
+				<p class="text-[11px] text-muted-foreground">
+					The LLM only writes a tiny 2–4 word headline/kicker JSON (no image model, no HTML). The 1080×1920
+					PNG is rendered locally with the blueprint look palette + fonts. Local graphic skips the LLM
+					entirely (0 tokens).
+				</p>
+				{#if thumbnailMessage}
+					<Alert variant={thumbnailMessage.ok ? 'success' : 'destructive'} class="text-xs">
+						{thumbnailMessage.text}
 					</Alert>
 				{/if}
-			</Card.Content>
-		</Card.Root>
-	{/if}
+				<AiUsageLine usage={thumbnailUsage} />
+				{#if thumbConcept?.headline}
+					<div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+						<Badge variant="outline" class="font-mono text-[10px] font-normal">
+							{thumbConcept.headline}
+						</Badge>
+						{#if thumbConcept.kicker}
+							<Badge variant="muted" class="font-normal">{thumbConcept.kicker}</Badge>
+						{/if}
+						{#if thumbConcept.motif}
+							<Badge variant="muted" class="font-mono text-[10px] font-normal">
+								motif: {thumbConcept.motif}
+							</Badge>
+						{/if}
+					</div>
+				{/if}
+			</div>
+
+			<div class="grid grid-cols-2 gap-3">
+				<div class="flex flex-col gap-1.5">
+					<span class="text-xs font-medium text-muted-foreground">Local file</span>
+					{#if localThumbFile}
+						<img
+							src={localThumbUrl}
+							alt="Local thumbnail"
+							width="160"
+							height="284"
+							loading="lazy"
+							class="aspect-[9/16] w-full rounded-md border border-border object-cover"
+						/>
+					{:else}
+						<div class="flex aspect-[9/16] items-center justify-center rounded-md border border-dashed border-border bg-muted/40 p-2 text-center text-xs text-muted-foreground">
+							Generate a thumbnail to see it here
+						</div>
+					{/if}
+				</div>
+				<div class="flex flex-col gap-1.5">
+					<span class="text-xs font-medium text-muted-foreground">Live on YouTube</span>
+					{#if ytThumbUrl}
+						<img
+							src={ytThumbUrl}
+							alt="YouTube thumbnail"
+							width="160"
+							height="284"
+							loading="lazy"
+							class="aspect-[9/16] w-full rounded-md border border-border bg-black object-cover"
+						/>
+					{:else}
+						<div class="flex aspect-[9/16] items-center justify-center rounded-md border border-dashed border-border bg-muted/40 p-2 text-center text-xs text-muted-foreground">
+							Not synced yet
+						</div>
+					{/if}
+				</div>
+			</div>
+
+			{#if thumbMessage}
+				<Alert variant={thumbMessage.ok ? 'success' : 'warning'} class="text-xs">
+					{thumbMessage.text}
+				</Alert>
+			{/if}
+		</Card.Content>
+	</Card.Root>
 
 	<!-- Files -->
 	<Card.Root>

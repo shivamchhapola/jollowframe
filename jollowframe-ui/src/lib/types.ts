@@ -62,6 +62,17 @@ export interface ProjectSummary {
 	content?: VideoContent;
 	technical?: VideoTechnical;
 	upload?: VideoUpload;
+	thumbnail?: {
+		file?: string;
+		headline?: string;
+		kicker?: string;
+		subline?: string;
+		motif?: string;
+		highlight?: string;
+		generatedAt?: string;
+		modelUsed?: string;
+		mode?: string;
+	};
 }
 
 export interface ProjectDetail extends ProjectSummary {

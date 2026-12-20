@@ -1,0 +1,52 @@
+[
+  {
+    "word": "Living",
+    "start": 0.0,
+    "end": 0.24
+  },
+  {
+    "word": "here",
+    "start": 0.24,
+    "end": 0.44
+  },
+  {
+    "word": "feels",
+    "start": 0.44,
+    "end": 0.7
+  },
+  {
+    "word": "like",
+    "start": 0.7,
+    "end": 0.86
+  },
+  {
+    "word": "staying",
+    "start": 0.86,
+    "end": 1.12
+  },
+  {
+    "word": "inside",
+    "start": 1.12,
+    "end": 1.52
+  },
+  {
+    "word": "a",
+    "start": 1.52,
+    "end": 1.66
+  },
+  {
+    "word": "living",
+    "start": 1.66,
+    "end": 1.94
+  },
+  {
+    "word": "geological",
+    "start": 1.94,
+    "end": 2.28
+  },
+  {
+    "word": "museum",
+    "start": 2.28,
+    "end": 2.98
+  }
+]

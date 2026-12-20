@@ -1,0 +1,62 @@
+[
+  {
+    "word": "In",
+    "start": 0.06,
+    "end": 0.14
+  },
+  {
+    "word": "winter",
+    "start": 0.14,
+    "end": 0.4
+  },
+  {
+    "word": "the",
+    "start": 0.6,
+    "end": 0.66
+  },
+  {
+    "word": "crater",
+    "start": 0.66,
+    "end": 0.78
+  },
+  {
+    "word": "stores",
+    "start": 0.78,
+    "end": 1.06
+  },
+  {
+    "word": "heat",
+    "start": 1.06,
+    "end": 1.36
+  },
+  {
+    "word": "reducing",
+    "start": 1.62,
+    "end": 1.9
+  },
+  {
+    "word": "frost",
+    "start": 1.9,
+    "end": 2.2
+  },
+  {
+    "word": "in",
+    "start": 2.2,
+    "end": 2.5
+  },
+  {
+    "word": "the",
+    "start": 2.5,
+    "end": 2.56
+  },
+  {
+    "word": "town",
+    "start": 2.56,
+    "end": 2.72
+  },
+  {
+    "word": "below",
+    "start": 2.72,
+    "end": 2.96
+  }
+]

@@ -7,6 +7,9 @@
 	import AlertTriangle from '@lucide/svelte/icons/alert-triangle';
 	import Volume2 from '@lucide/svelte/icons/volume-2';
 	import Music from '@lucide/svelte/icons/music';
+	import Lock from '@lucide/svelte/icons/lock';
+	import LockOpen from '@lucide/svelte/icons/lock-open';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import * as Card from '$lib/components/ui/card';
 	import { Button } from '$lib/components/ui/button';
 	import { Badge } from '$lib/components/ui/badge';
@@ -16,6 +19,7 @@
 	import { Checkbox } from '$lib/components/ui/checkbox';
 	import { Spinner } from '$lib/components/ui/spinner';
 	import { Alert } from '$lib/components/ui/alert';
+	import RunKindBadge from './RunKindBadge.svelte';
 	import { cn } from '$lib/utils';
 	import { formatSec } from '$lib/production-utils';
 	import type {
@@ -31,10 +35,13 @@
 		synthBusyAll = false,
 		assembling = false,
 		audioMessage = null,
+		isStale = false,
 		onDismissMessage,
 		onSynthAll,
 		onSynthLine,
 		onAssemble,
+		onToggleLock,
+		onNextStep,
 		onDirty
 	}: {
 		doc: ProductionDocument;
@@ -43,10 +50,13 @@
 		synthBusyAll: boolean;
 		assembling: boolean;
 		audioMessage: { ok: boolean; text: string } | null;
+		isStale?: boolean;
 		onDismissMessage?: () => void;
 		onSynthAll: (opts: { engineOverride?: TtsEngineId; forceAll?: boolean }) => void | Promise<void>;
 		onSynthLine: (lineId: string, engineOverride?: TtsEngineId) => void | Promise<void>;
 		onAssemble: (opts: { includeMusic: boolean; includeSfx: boolean }) => void | Promise<void>;
+		onToggleLock?: () => void | Promise<void>;
+		onNextStep?: () => void;
 		onDirty: () => void;
 	} = $props();
 
@@ -81,6 +91,7 @@
 
 	let timeline = $derived(audioStatus?.timeline || null);
 	let totalTimelineSec = $derived(timeline?.totalDurationSec || 0);
+	let needsAssembly = $derived(lines.length > 0 && allClipsExist && !timeline);
 
 	function speakerColor(speakerId: string, idx: number): string {
 		if (speakerId.toLowerCase().includes('entity')) return 'bg-destructive/75';
@@ -107,84 +118,143 @@
 <div class="flex flex-col gap-6">
 	<!-- Controls Bar -->
 	<Card.Root>
-		<Card.Content class="flex flex-col gap-4 p-4 lg:flex-row lg:items-end lg:justify-between">
-			<div class="flex flex-1 flex-wrap items-end gap-3">
-				<div class="w-full min-w-[230px] sm:w-[250px]">
-					<Label for="audio-engine-override" class="mb-1.5 block text-xs">TTS Engine Override</Label>
-					<Select
-						id="audio-engine-override"
-						bind:value={engineOverrideValue}
-						options={engineOverrideOptions}
-						disabled={isBusy}
-						ariaLabel="TTS engine override"
-					/>
+		<Card.Content class="flex flex-col gap-4 p-4">
+			<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+				<div class="flex flex-1 flex-wrap items-end gap-3">
+					<div class="w-full min-w-[230px] sm:w-[250px]">
+						<Label for="audio-engine-override" class="mb-1.5 flex items-center gap-2 text-xs">
+							TTS Engine Override
+							<RunKindBadge kind="ai" label="AI · TTS" />
+						</Label>
+						<Select
+							id="audio-engine-override"
+							bind:value={engineOverrideValue}
+							options={engineOverrideOptions}
+							disabled={isBusy}
+							ariaLabel="TTS engine override"
+						/>
+					</div>
+
+					<Button
+						variant="default"
+						size="sm"
+						disabled={isBusy || lines.length === 0}
+						onclick={() => onSynthAll({ engineOverride, forceAll: missingCount === 0 && staleCount === 0 })}
+						title="Record every missing or stale narration line with the selected engine"
+					>
+						{#if synthBusyAll}
+							<Spinner class="size-3.5" />
+							Recording lines…
+						{:else}
+							<Sparkles data-icon="inline-start" aria-hidden="true" />
+							{missingCount + staleCount > 0
+								? `Generate ${missingCount + staleCount} Missing/Stale`
+								: 'Re-record All Lines'}
+						{/if}
+					</Button>
+
+					<Button
+						variant={needsAssembly ? 'default' : 'secondary'}
+						size="sm"
+						disabled={isBusy || !allClipsExist}
+						onclick={() => onAssemble({ includeMusic, includeSfx })}
+						title="Stitches cached line clips + pauses + music/SFX into timeline.json without re-running TTS"
+					>
+						{#if assembling}
+							<Spinner class="size-3.5" />
+							Assembling…
+						{:else}
+							<Layers data-icon="inline-start" aria-hidden="true" />
+							Assemble Master & Timeline
+						{/if}
+					</Button>
 				</div>
 
-				<Button
-					variant="default"
-					size="sm"
-					disabled={isBusy || lines.length === 0}
-					onclick={() => onSynthAll({ engineOverride, forceAll: missingCount === 0 && staleCount === 0 })}
-				>
-					{#if synthBusyAll}
-						<Spinner class="size-3.5" />
-						Recording lines…
-					{:else}
-						<Sparkles data-icon="inline-start" aria-hidden="true" />
-						{missingCount + staleCount > 0
-							? `Generate ${missingCount + staleCount} Missing/Stale`
-							: 'Re-record All Lines'}
-					{/if}
-				</Button>
-
-				<Button
-					variant="secondary"
-					size="sm"
-					disabled={isBusy || !allClipsExist}
-					onclick={() => onAssemble({ includeMusic, includeSfx })}
-					title="Stitches cached line clips + pauses + music/SFX into timeline.json without re-running TTS"
-				>
-					{#if assembling}
-						<Spinner class="size-3.5" />
-						Assembling…
-					{:else}
-						<Layers data-icon="inline-start" aria-hidden="true" />
-						Assemble Master & Timeline
-					{/if}
-				</Button>
+				<div class="flex flex-wrap items-center gap-3 text-xs text-muted-foreground tabular-nums lg:justify-end">
+					<label class="flex cursor-pointer items-center gap-1.5 text-foreground">
+						<Checkbox bind:checked={includeMusic} />
+						<span>Music</span>
+					</label>
+					<label class="flex cursor-pointer items-center gap-1.5 text-foreground">
+						<Checkbox bind:checked={includeSfx} />
+						<span>SFX</span>
+					</label>
+					<label class="flex items-center gap-1.5">
+						<span>Outro hold</span>
+						<input
+							type="number"
+							step="0.1"
+							min="0.1"
+							max="8"
+							value={doc.narration.outroHoldSec ?? 0.6}
+							oninput={(e) => {
+								const v = Number((e.currentTarget as HTMLInputElement).value);
+								if (Number.isFinite(v)) {
+									doc.narration.outroHoldSec = Math.max(0.1, Math.min(8, v));
+									onDirty();
+								}
+							}}
+							class="h-8 w-16 rounded-md border border-input bg-background px-2 font-mono text-xs text-foreground tabular-nums"
+						/>
+						<span>s</span>
+					</label>
+				</div>
 			</div>
 
-			<div class="flex flex-wrap items-center gap-3 text-xs text-muted-foreground tabular-nums">
-				<label class="flex cursor-pointer items-center gap-1.5 text-foreground">
-					<Checkbox bind:checked={includeMusic} />
-					<span>Music</span>
-				</label>
-				<label class="flex cursor-pointer items-center gap-1.5 text-foreground">
-					<Checkbox bind:checked={includeSfx} />
-					<span>SFX</span>
-				</label>
-				<label class="flex items-center gap-1.5">
-					<span>Outro hold</span>
-					<input
-						type="number"
-						step="0.1"
-						min="0.1"
-						max="8"
-						value={doc.narration.outroHoldSec ?? 0.6}
-						oninput={(e) => {
-							const v = Number((e.currentTarget as HTMLInputElement).value);
-							if (Number.isFinite(v)) {
-								doc.narration.outroHoldSec = Math.max(0.1, Math.min(8, v));
-								onDirty();
-							}
-						}}
-						class="h-8 w-16 rounded-md border border-input bg-background px-2 font-mono text-xs text-foreground tabular-nums"
+			<div class="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3">
+				<div class="flex flex-wrap items-center gap-2">
+					<RunKindBadge kind="ai" label="Cloud AI TTS: Gemini / Edge" />
+					<RunKindBadge
+						kind="local"
+						label="Local: Qwen3 / Kokoro · Whisper align · Music & SFX"
 					/>
-					<span>s</span>
-				</label>
+				</div>
+				<div class="flex flex-wrap items-center gap-2">
+					{#if timeline}
+						<Badge variant={doc.audio?.locked ? 'success' : 'warning'}>
+							{doc.audio?.locked ? 'Audio Ready' : 'Not marked ready'}
+						</Badge>
+					{/if}
+					{#if onToggleLock}
+						<Button
+							variant={doc.audio?.locked ? 'secondary' : 'outline'}
+							size="sm"
+							disabled={isBusy || !timeline}
+							onclick={onToggleLock}
+							title={!timeline ? 'Assemble the master timeline first' : undefined}
+						>
+							{#if doc.audio?.locked}
+								<Lock data-icon="inline-start" aria-hidden="true" class="text-success" />
+								Audio Ready (Unlock)
+							{:else}
+								<LockOpen data-icon="inline-start" aria-hidden="true" />
+								Mark Audio Ready
+							{/if}
+						</Button>
+					{/if}
+					{#if onNextStep}
+						<Button
+							variant="secondary"
+							size="sm"
+							disabled={isBusy || !timeline}
+							onclick={onNextStep}
+							title={!timeline ? 'Assemble Master & Timeline first' : undefined}
+						>
+							Video
+							<ArrowRight data-icon="inline-end" aria-hidden="true" />
+						</Button>
+					{/if}
+				</div>
 			</div>
 		</Card.Content>
 	</Card.Root>
+
+	{#if isStale}
+		<Alert variant="warning" class="text-xs">
+			<strong>Out of sync:</strong> Script or AV Blueprint changed after audio was assembled. Re-record stale
+			lines and re-assemble, then mark Audio Ready again.
+		</Alert>
+	{/if}
 
 	{#if engineOverrideValue === 'gemini-tts'}
 		<Alert variant="info" class="py-2 text-xs">
@@ -201,6 +271,28 @@
 		>
 			{audioMessage.text}
 		</Alert>
+	{/if}
+
+	{#if lines.length > 0}
+		{#if needsAssembly}
+			<Alert variant="info" class="text-xs">
+				All {lines.length} line clips are ready. Click <strong>Assemble Master &amp; Timeline</strong> above
+				to stitch them into <code class="font-mono">narration.mp3</code> +
+				<code class="font-mono">words.json</code> + <code class="font-mono">timeline.json</code>.
+				<strong>Mark Audio Ready</strong> and the Video tab unlock after assembly.
+			</Alert>
+		{:else if !timeline}
+			<Alert variant="info" class="text-xs">
+				Record all narration lines first ({missingCount} missing, {staleCount} stale), then click
+				<strong>Assemble Master &amp; Timeline</strong> above to build the audio timeline. Mark Audio Ready
+				and Video unlock after assembly.
+			</Alert>
+		{:else if !doc.audio?.locked}
+			<Alert variant="info" class="text-xs">
+				Master timeline is assembled. Click <strong>Mark Audio Ready</strong> above to lock audio and
+				unlock the Video tab.
+			</Alert>
+		{/if}
 	{/if}
 
 	{#if lines.length === 0}
@@ -244,7 +336,14 @@
 							<Card.Title class="text-base">Assembled Master & Timeline</Card.Title>
 						</div>
 						{#if timeline}
-							<Badge variant="success" class="font-mono text-[10px]">timeline.json ready</Badge>
+							<div class="flex flex-wrap items-center gap-2">
+								{#if doc.audio?.locked}
+									<Badge variant="success">Audio Ready</Badge>
+								{:else}
+									<Badge variant="warning">Not marked ready</Badge>
+								{/if}
+								<Badge variant="success" class="font-mono text-[10px]">timeline.json ready</Badge>
+							</div>
 						{/if}
 					</div>
 				</Card.Header>

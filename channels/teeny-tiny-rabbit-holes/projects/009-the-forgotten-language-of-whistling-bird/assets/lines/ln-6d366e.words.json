@@ -1,0 +1,47 @@
+[
+  {
+    "word": "In",
+    "start": 0.08,
+    "end": 0.14
+  },
+  {
+    "word": "the",
+    "start": 0.14,
+    "end": 0.22
+  },
+  {
+    "word": "Congo",
+    "start": 0.22,
+    "end": 0.42
+  },
+  {
+    "word": "the",
+    "start": 0.86,
+    "end": 0.94
+  },
+  {
+    "word": "whistling",
+    "start": 0.94,
+    "end": 1.34
+  },
+  {
+    "word": "shrike",
+    "start": 1.34,
+    "end": 1.68
+  },
+  {
+    "word": "doesn\u2019t",
+    "start": 1.68,
+    "end": 2.36
+  },
+  {
+    "word": "just",
+    "start": 2.36,
+    "end": 2.66
+  },
+  {
+    "word": "chirp",
+    "start": 2.66,
+    "end": 3.24
+  }
+]

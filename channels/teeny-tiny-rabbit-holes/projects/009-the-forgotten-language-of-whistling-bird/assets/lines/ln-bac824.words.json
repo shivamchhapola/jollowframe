@@ -1,0 +1,37 @@
+[
+  {
+    "word": "This",
+    "start": 0.0,
+    "end": 0.2
+  },
+  {
+    "word": "bird",
+    "start": 0.2,
+    "end": 0.54
+  },
+  {
+    "word": "has",
+    "start": 0.54,
+    "end": 0.9
+  },
+  {
+    "word": "grammar",
+    "start": 0.9,
+    "end": 1.18
+  },
+  {
+    "word": "You",
+    "start": 2.12,
+    "end": 2.18
+  },
+  {
+    "word": "probably",
+    "start": 2.18,
+    "end": 2.46
+  },
+  {
+    "word": "don't",
+    "start": 2.46,
+    "end": 3.1
+  }
+]

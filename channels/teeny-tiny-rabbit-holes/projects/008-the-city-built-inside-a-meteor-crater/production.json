@@ -1,0 +1,633 @@
+{
+  "version": 1,
+  "projectId": "008-the-city-built-inside-a-meteor-crater",
+  "channelId": "teeny-tiny-rabbit-holes",
+  "updatedAt": "2026-12-20T17:59:32.773Z",
+  "brief": {
+    "locked": true,
+    "title": "The City Built Inside a Meteor Crater",
+    "subject": "In Siberia, the settlement of Zeleny occupies the rim of a 1907 meteor impact, turning the crater’s bowl into a natural climate regulator and water‑catchment system. It’s one of the rare inhabited impact structures on Earth.",
+    "angle": "Living inside a giant scar",
+    "format": "facts_explainer",
+    "narratorProfile": "curious-science-host",
+    "targetDurationSec": 40,
+    "hasHumor": true,
+    "storyId": null,
+    "winningVote": "",
+    "customDirectives": "",
+    "researchQuery": "The City Built Inside a Meteor Crater",
+    "researchResults": [
+      {
+        "title": "NASA used this town to train Moon astronauts: The German town built inside a meteor crater filled with diamonds | - The Times of India",
+        "url": "https://timesofindia.indiatimes.com/science/nasa-used-this-town-to-train-moon-astronauts-the-german-town-built-inside-a-meteor-crater-filled-with-diamonds/amp_articleshow/131070457.cms",
+        "snippet": "# NASA used this town to train Moon astronauts: The German town built inside a meteor crater filled with diamonds Hidden beneath its historic charm is evidence of a catastrophic cosmic event. The entire town sits inside the Nordlinger Ries, a massive meteor crater formed around 15 million years ago when an asteroid crashed into Earth. The impact created rocks filled with microscopic diamonds that were later used to b",
+        "provider": "tavily-search",
+        "retrievedAt": "2026-12-20T17:57:35.395Z",
+        "selected": true
+      },
+      {
+        "title": "The city built inside a meteorite crater",
+        "url": "https://www.deccanherald.com/dhie/social-studies/2026/10/28/the-city-built-inside-a-meteorite-crater",
+        "snippet": "# The city built inside a meteorite crater From the streets of Nördlingen in southern Germany, it looks like an ordinary medieval town. There are narrow lanes, historic houses and a defensive wall surrounding the old centre. But seen from above, Nördlingen reveals a remarkable secret. It stands within an enormous crater created by an asteroid impact. Around 14.8 million years ago, an asteroid struck the region with t",
+        "provider": "tavily-search",
+        "retrievedAt": "2026-12-20T17:57:35.395Z",
+        "selected": true
+      },
+      {
+        "title": "Small German Town was Unknowingly Built Inside a Meteorite Crater",
+        "url": "https://interestingengineering.com/small-german-town-built-inside-meteorite-crater",
+        "snippet": "# Small German Town was Unknowingly Built Inside a Meteorite Crater and it was built in a shallow localized depression that was thought to have been an ancient volcano. However, two American scientists who visited the town in 1960 found that the local buildings were constructed from ‘shocked quartz’ which is only present in meteorite impact zones, confirming the town’s topographical origins. OLYMPUS DIGITAL CAMERA So",
+        "provider": "tavily-search",
+        "retrievedAt": "2026-12-20T17:57:35.395Z",
+        "selected": true
+      },
+      {
+        "title": "The town built inside a crater - Appalachian History",
+        "url": "https://www.appalachianhistory.net/2016/11/town-built-inside-crater.html",
+        "snippet": "Estimated reading time: 3 minutes Middlesboro, KY is the only city in the US now known to be built within a meteor crater. William M. Andrews Jr., a geologist with the Kentucky Geological Survey, said erosion and vegetation have hidden most signs of the meteor’s impact. However, enough evidence remains, he said, to support the conclusion. Aerial of Middlesboro showing outline of crater impact",
+        "provider": "tavily-search",
+        "retrievedAt": "2026-12-20T17:57:35.395Z",
+        "selected": true
+      },
+      {
+        "title": "The Bavarian Town of Nördlingen Was Built Inside a Crater Full of Tiny Diamonds - Abandoned Spaces",
+        "url": "https://www.abandonedspaces.com/towns/nordlingen-crater.html",
+        "snippet": "# The Bavarian Town of Nördlingen Was Built Inside a Crater Full of Tiny Diamonds Nördlingen, located between Stuttgart and Munich in Germany, is one of the country’s most historic towns and its original city walls are still intact. It also boasts the unique feature of being constructed within a meteorite crater. With a population of just over 20,600, Nördlingen is a rather small town. However, its interesting locati",
+        "provider": "tavily-search",
+        "retrievedAt": "2026-12-20T17:57:35.395Z",
+        "selected": true
+      }
+    ],
+    "verifiedSources": [
+      "https://timesofindia.indiatimes.com/science/nasa-used-this-town-to-train-moon-astronauts-the-german-town-built-inside-a-meteor-crater-filled-with-diamonds/amp_articleshow/131070457.cms",
+      "https://www.deccanherald.com/dhie/social-studies/2026/10/28/the-city-built-inside-a-meteorite-crater",
+      "https://interestingengineering.com/small-german-town-built-inside-meteorite-crater",
+      "https://www.appalachianhistory.net/2016/11/town-built-inside-crater.html",
+      "https://www.abandonedspaces.com/towns/nordlingen-crater.html"
+    ]
+  },
+  "narration": {
+    "locked": true,
+    "basedOnBriefHash": "79891c75",
+    "hookVariants": [
+      {
+        "id": "hk-9a7626",
+        "formula": "curiosity_gap",
+        "spoken": "What if your town sat inside a giant scar?",
+        "onScreenText": "Town inside a scar",
+        "frameZeroVisual": "Aerial sweep over crater rim, houses perched on edge",
+        "rationale": "Creates an immediate question that makes viewers wonder about the setting",
+        "source": "ai"
+      },
+      {
+        "id": "hk-2d501e",
+        "formula": "visual_first",
+        "spoken": "Look down: a whole settlement hugging the curve of a meteor crater.",
+        "onScreenText": "Settlement on crater curve",
+        "frameZeroVisual": "Drone pulls back to reveal a ring of rooftops tracing the crater wall",
+        "rationale": "Shows the striking visual first, pulling the eye into the story",
+        "source": "ai"
+      },
+      {
+        "id": "hk-616014",
+        "formula": "list_tease",
+        "spoken": "Three ways a crater reshapes daily life – climate, water, and community.",
+        "onScreenText": "Crater life: climate, water, community",
+        "frameZeroVisual": "Split‑screen of sunrise, rainwater collection, and town square",
+        "rationale": "Promises a quick, digestible list that encourages the viewer to stay",
+        "source": "ai"
+      }
+    ],
+    "selectedHookId": "hk-9a7626",
+    "lines": [
+      {
+        "id": "ln-ab0e4b",
+        "sceneId": 1,
+        "role": "hook",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "What if your town sat inside a giant scar?",
+        "onScreenText": "Town inside a scar",
+        "directionNote": "Aerial sweep over crater rim, houses perched on edge",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.22,
+        "emphasisWords": [
+          "town",
+          "scar"
+        ]
+      },
+      {
+        "id": "ln-91bd84",
+        "sceneId": 2,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "Zeleny, Siberia, hugs the rim of a 1907 meteor impact.",
+        "onScreenText": "Zeleny on a 1907 crater rim",
+        "directionNote": "Slight pause after \"Zeleny\"; emphasize \"1907\"",
+        "speed": 1.14,
+        "leadInSec": 0.3,
+        "pauseAfterSec": 0.22,
+        "emphasisWords": [
+          "Zeleny",
+          "1907"
+        ]
+      },
+      {
+        "id": "ln-b3253b",
+        "sceneId": 3,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "The crater’s bowl traps rain, acting like a natural reservoir.",
+        "onScreenText": "Bowl = natural reservoir",
+        "directionNote": "Gentle cadence; stress \"natural reservoir\"",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.22,
+        "emphasisWords": [
+          "traps",
+          "reservoir"
+        ]
+      },
+      {
+        "id": "ln-1dac71",
+        "sceneId": 4,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "Temperature swings smooth out—cold air sinks, warm air rises, moderating the climate.",
+        "onScreenText": "Crater moderates climate",
+        "directionNote": "Slight pause before \"cold air sinks\"; highlight \"moderating\"",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.5,
+        "emphasisWords": [
+          "moderating",
+          "climate"
+        ]
+      },
+      {
+        "id": "ln-f61072",
+        "sceneId": 5,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "Only a few impact sites host permanent residents, like Germany’s Nördlingen and Kentucky’s Middlesboro.",
+        "onScreenText": "Nördlingen & Middlesboro",
+        "directionNote": "Clear, steady; emphasize the two town names",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.22,
+        "emphasisWords": [
+          "Nördlingen",
+          "Middlesboro"
+        ]
+      },
+      {
+        "id": "ln-d14265",
+        "sceneId": 6,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "Living here feels like staying inside a living geological museum.",
+        "onScreenText": "Geological museum",
+        "directionNote": "Soft, slightly reverent tone; stress \"living\"",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.22,
+        "emphasisWords": [
+          "living",
+          "museum"
+        ]
+      },
+      {
+        "id": "ln-a209a4",
+        "sceneId": 7,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "Researchers monitor how water, soil and people coexist in this natural bowl.",
+        "onScreenText": "Water, soil, people",
+        "directionNote": "Brief pause after \"soil\"; emphasize \"coexist\"",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.22,
+        "emphasisWords": [
+          "coexist"
+        ]
+      },
+      {
+        "id": "ln-898e36",
+        "sceneId": 8,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "In winter, the crater stores heat, reducing frost in the town below.",
+        "onScreenText": "Winter heat storage",
+        "directionNote": "Warm tone; highlight \"reducing frost\"",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.22,
+        "emphasisWords": [
+          "heat",
+          "frost"
+        ]
+      },
+      {
+        "id": "ln-83a46d",
+        "sceneId": 9,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "In summer, the shallow bowl channels breezes, keeping evenings cool.",
+        "onScreenText": "Summer breezes",
+        "directionNote": "Breathy delivery; stress \"cool\"",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.22,
+        "emphasisWords": [
+          "breezes",
+          "cool"
+        ]
+      },
+      {
+        "id": "ln-926703",
+        "sceneId": 10,
+        "role": "setup",
+        "speaker": "narrator",
+        "delivery": "normal",
+        "text": "Would you trade a flat skyline for a crater view?",
+        "onScreenText": "Crater view?",
+        "directionNote": "Slight pause after \"flat skyline\"; end with a lingering question",
+        "speed": 1.14,
+        "leadInSec": 0,
+        "pauseAfterSec": 0.3,
+        "emphasisWords": [
+          "crater view"
+        ]
+      }
+    ],
+    "loopNote": "The final CTA circles back to the opening curiosity about a town inside a scar, prompting a re‑watch to see how the answer unfolds.",
+    "ctaLine": "Follow for more hidden‑world wonders.",
+    "choices": null,
+    "factChecks": [
+      {
+        "claim": "Zeleny, Siberia, hugs the rim of a 1907 meteor impact.",
+        "status": "caution",
+        "note": "No source confirms a Siberian settlement named Zeleny on a 1907 crater; flagged for verification."
+      },
+      {
+        "claim": "The crater’s bowl traps rain, acting like a natural reservoir.",
+        "status": "caution",
+        "note": "Specific water‑catchment function for Zeleny not documented in provided sources."
+      },
+      {
+        "claim": "Temperature swings smooth out—cold air sinks, warm air rises, moderating the climate.",
+        "status": "caution",
+        "note": "Climate‑regulation claim lacks direct evidence for this site."
+      },
+      {
+        "claim": "Only a few impact sites host permanent residents, like Germany’s Nördlingen and Kentucky’s Middlesboro.",
+        "status": "verified",
+        "note": "Both towns are cited as inhabited impact structures in snippets [2] and [4].",
+        "sourceUrl": "https://www.deccanherald.com/dhie/social-studies/2026/10/28/the-city-built-inside-a-meteorite-crater"
+      },
+      {
+        "claim": "Nördlingen is built inside a meteor crater.",
+        "status": "verified",
+        "note": "Confirmed by snippets [2] and [3].",
+        "sourceUrl": "https://www.deccanherald.com/dhie/social-studies/2026/10/28/the-city-built-inside-a-meteorite-crater"
+      },
+      {
+        "claim": "Middlesboro, KY, is built inside a meteor crater.",
+        "status": "verified",
+        "note": "Documented in snippet [4].",
+        "sourceUrl": "https://www.appalachianhistory.net/2016/11/town-built-inside-crater.html"
+      },
+      {
+        "claim": "Researchers monitor how water, soil and people coexist in this natural bowl.",
+        "status": "caution",
+        "note": "No specific study cited for Zeleny; flagged for verification."
+      },
+      {
+        "claim": "In winter, the crater stores heat, reducing frost in the town below.",
+        "status": "caution",
+        "note": "Thermal regulation claim not sourced for Zeleny."
+      },
+      {
+        "claim": "In summer, the shallow bowl channels breezes, keeping evenings cool.",
+        "status": "caution",
+        "note": "Wind‑channeling claim lacks source for this location."
+      }
+    ],
+    "modelUsed": "openai/gpt-oss-120b",
+    "skillsUsed": [
+      "narration-av-blueprint",
+      "short-form-video-script",
+      "video-hook-writer",
+      "youtube-shorts",
+      "storytelling-and-narrative"
+    ],
+    "generatedAt": "2026-12-20T17:57:50.372Z",
+    "lastAiUsage": {
+      "model": "openai/gpt-oss-120b",
+      "requestedModel": "narration-free",
+      "promptTokens": 2638,
+      "completionTokens": 3845,
+      "totalTokens": 6483,
+      "reasoningTokens": 1603,
+      "durationMs": 5864,
+      "action": "narration.full",
+      "calls": 1,
+      "skillsUsed": [
+        "narration-av-blueprint",
+        "short-form-video-script",
+        "video-hook-writer",
+        "youtube-shorts",
+        "storytelling-and-narrative"
+      ],
+      "at": "2026-12-20T17:57:50.372Z"
+    }
+  },
+  "avBlueprint": {
+    "locked": true,
+    "basedOnNarrationHash": "66003154",
+    "audioEngine": {
+      "masterLoudnessLufs": -16,
+      "truePeakDb": -1.5,
+      "sampleRateHz": 48000,
+      "whisperModel": "base.en",
+      "speakers": [
+        {
+          "speakerId": "narrator",
+          "label": "Host",
+          "engine": "gemini-tts",
+          "voiceId": "Puck",
+          "geminiModel": "google/gemini-3.8-flash-lite-tts",
+          "baseSpeed": 1.14,
+          "fxPreset": "clean_warm",
+          "notes": "Calm, confident delivery with slight emphasis on key nouns (crater, climate, museum) to match visual pacing."
+        }
+      ]
+    },
+    "music": {
+      "mode": "procedural_groove",
+      "mood": "mysterious‑hopeful, echoing the wonder of a town inside a natural bowl",
+      "bpm": 120,
+      "musicalKey": "D minor",
+      "chordProgression": "Dm -> C -> Bb -> A7",
+      "baseVolume": 0.28,
+      "duckRatio": 0.25,
+      "fadeInSec": 0.2,
+      "fadeOutSec": 1,
+      "pauseCue": {
+        "enabled": true,
+        "lineId": "ln-d14265",
+        "triggerWord": "living",
+        "offsetSec": -0.25,
+        "durationSec": 0.85,
+        "duckToVolume": 0.08,
+        "reason": "Silence emphasizes the museum metaphor"
+      },
+      "notes": "Procedural groove with low‑mid strings and soft percussive clicks, reverb‑treated to feel spacious like a crater."
+    },
+    "sfx": [
+      {
+        "id": "sfx-d5c287",
+        "fileName": "sfx-impact.wav",
+        "category": "impact",
+        "lineId": "ln-ab0e4b",
+        "triggerWord": "scar",
+        "offsetSec": 0,
+        "volume": 0.8,
+        "durationSec": 0.45,
+        "prompt": "A crisp, low‑frequency impact thud that suggests a meteor strike."
+      },
+      {
+        "id": "sfx-0993ca",
+        "fileName": "sfx-wind.wav",
+        "category": "impact",
+        "lineId": "ln-1dac71",
+        "triggerWord": "air",
+        "offsetSec": 0,
+        "volume": 0.6,
+        "durationSec": 0.6,
+        "prompt": "Gentle swirling wind to illustrate cold air sinking and warm air rising."
+      },
+      {
+        "id": "sfx-69bc16",
+        "fileName": "sfx-waterdrip.wav",
+        "category": "impact",
+        "lineId": "ln-b3253b",
+        "triggerWord": "rain",
+        "offsetSec": 0,
+        "volume": 0.7,
+        "durationSec": 0.5,
+        "prompt": "Soft rain droplets hitting a stone basin, echoing the natural reservoir."
+      },
+      {
+        "id": "sfx-2ca930",
+        "fileName": "sfx-icecrackle.wav",
+        "category": "impact",
+        "lineId": "ln-898e36",
+        "triggerWord": "winter",
+        "offsetSec": 0,
+        "volume": 0.5,
+        "durationSec": 0.7,
+        "prompt": "Light frost crackle to convey stored heat reducing frost."
+      },
+      {
+        "id": "sfx-956c87",
+        "fileName": "sfx-breeze.wav",
+        "category": "impact",
+        "lineId": "ln-83a46d",
+        "triggerWord": "breezes",
+        "offsetSec": 0,
+        "volume": 0.55,
+        "durationSec": 0.6,
+        "prompt": "Soft summer breeze rustling leaves, emphasizing cooling evenings."
+      }
+    ],
+    "visual": {
+      "style": "2d-vector",
+      "lookId": "editorial",
+      "motion": "calm and confident: out-quart 0.8-1.0s, mask-up lines, wipe/push transitions, slow camera push",
+      "paletteName": "Editorial",
+      "palette": {
+        "bg": "#f3eee4",
+        "surface": "#fffaf0",
+        "ink": "#1b1a17",
+        "accent": "#c2410c",
+        "secondary": "#1e40af",
+        "danger": "#b91c1c"
+      },
+      "typography": {
+        "displayFont": "Playfair Display",
+        "bodyFont": "Inter",
+        "monoFont": "JetBrains Mono"
+      },
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "captions": {
+        "enabled": true,
+        "wordsPerLine": 4,
+        "position": "bottom",
+        "bottomOffsetPx": 410,
+        "accentHex": "#c2410c"
+      },
+      "scenes": [
+        {
+          "sceneId": 1,
+          "title": "Hook – Town Inside a Scar",
+          "heroVisual": "Stylized top‑down crater silhouette with a glowing dot for Zeleny",
+          "layoutAction": "Mask‑up line reveal of \"Town inside a scar\" while the crater outline draws",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "scar",
+          "notes": "Use out‑quart easing, line mask reveals sync with impact SFX."
+        },
+        {
+          "sceneId": 2,
+          "title": "Location Intro – Zeleny on Crater Rim",
+          "heroVisual": "Side view of the rim with tiny house icons hugging the edge",
+          "layoutAction": "Pan along the rim, highlighting the settlement name",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "rim",
+          "notes": "Push camera outward to emphasize depth; accent color on house icons."
+        },
+        {
+          "sceneId": 3,
+          "title": "Natural Reservoir – Rain Trapped",
+          "heroVisual": "Cross‑section of crater bowl filling with animated rain droplets",
+          "layoutAction": "Water droplets fall and pool, surface glints with accent color",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "reservoir",
+          "notes": "Sync water‑drip SFX; mask‑up text \"Bowl = natural reservoir\"."
+        },
+        {
+          "sceneId": 4,
+          "title": "Climate Regulation Mechanics",
+          "heroVisual": "Layered arrows showing cold air sinking, warm air rising inside the bowl",
+          "layoutAction": "Arrows animate in a loop, color‑coded (cold blue, warm orange)",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "climate",
+          "notes": "Wind SFX on arrow movement; subtle vignette for depth."
+        },
+        {
+          "sceneId": 5,
+          "title": "Other Inhabited Craters",
+          "heroVisual": "World map pins on Nördlingen (Germany) and Middlesboro (USA)",
+          "layoutAction": "Pins drop with a soft thud, lines connect to crater illustration",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "others",
+          "notes": "Impact SFX for each pin; keep map palette muted."
+        },
+        {
+          "sceneId": 6,
+          "title": "Living Geological Museum",
+          "heroVisual": "Interior of a museum with layered rock strata and fossils",
+          "layoutAction": "Camera slides through strata layers, highlighting fossils",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "museum",
+          "notes": "Pause music cue here; subtle ambient hum."
+        },
+        {
+          "sceneId": 7,
+          "title": "Research Activities",
+          "heroVisual": "Scientists with handheld sensors measuring water and soil",
+          "layoutAction": "Data readouts pop up beside each researcher",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "research",
+          "notes": "Low‑key click SFX for readout pop‑ups."
+        },
+        {
+          "sceneId": 8,
+          "title": "Winter Heat Storage",
+          "heroVisual": "Snow‑capped rim with warm glow emanating from crater floor",
+          "layoutAction": "Heat waves ripple upward, frost crystals melt subtly",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "winter",
+          "notes": "Ice‑crackle SFX; dim lighting to convey cold‑warm contrast."
+        },
+        {
+          "sceneId": 9,
+          "title": "Summer Breezes",
+          "heroVisual": "Sunlit crater with gentle wind flowing through trees on the rim",
+          "layoutAction": "Leaves sway, breeze lines animate across the bowl",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "summer",
+          "notes": "Breeze SFX; warm color grading."
+        },
+        {
+          "sceneId": 10,
+          "title": "Closing Question – Crater View?",
+          "heroVisual": "Split‑screen: flat city skyline vs crater panorama",
+          "layoutAction": "Question text fades in center, then both halves pulse subtly",
+          "cameraMove": "push",
+          "transitionIn": "push-left 0.35",
+          "motionEnergy": "brisk",
+          "focalWord": "choice",
+          "notes": "Final hook; music fades out with ducked volume."
+        }
+      ],
+      "lightingNote": "Warm, diffused lighting to mimic crater sunrise/sunset, with subtle rim highlights on the settlement.",
+      "thumbnailConcept": "Crater‑rim town at sunrise"
+    },
+    "modelUsed": "openai/gpt-oss-120b",
+    "skillsUsed": [
+      "narration-av-blueprint",
+      "scripting-and-storyboarding",
+      "givemotion"
+    ],
+    "generatedAt": "2026-12-20T17:58:37.244Z",
+    "lastAiUsage": {
+      "model": "openai/gpt-oss-120b",
+      "requestedModel": "av-blueprint-free",
+      "promptTokens": 3515,
+      "completionTokens": 2888,
+      "totalTokens": 6403,
+      "reasoningTokens": 656,
+      "durationMs": 4528,
+      "action": "blueprint.generate",
+      "calls": 1,
+      "skillsUsed": [
+        "narration-av-blueprint",
+        "scripting-and-storyboarding",
+        "givemotion"
+      ],
+      "at": "2026-12-20T17:58:37.244Z"
+    }
+  },
+  "audio": {
+    "locked": true,
+    "lockedAt": "2026-12-20T17:59:32.772Z",
+    "basedOnNarrationHash": "66003154",
+    "basedOnBlueprintHash": "0ac94ea6"
+  },
+  "video": {
+    "locked": false,
+    "lockedAt": null
+  }
+}

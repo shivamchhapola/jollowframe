@@ -7,7 +7,8 @@ export const POST: RequestHandler = async ({ request }) => {
 		const body = await request.json();
 		const query = String(body?.query || '').trim();
 		const maxResults = Number(body?.maxResults) || 5;
-		const res = await searchWebViaGateway(query, maxResults);
+		const provider = typeof body?.provider === 'string' ? body.provider.trim() : undefined;
+		const res = await searchWebViaGateway(query, maxResults, provider ? { provider } : {});
 		return json(res, { status: res.ok ? 200 : 400 });
 	} catch (err) {
 		console.error('Error running web research:', err);

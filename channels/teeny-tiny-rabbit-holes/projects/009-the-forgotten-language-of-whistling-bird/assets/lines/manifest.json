@@ -1,0 +1,112 @@
+{
+  "ln-bac824": {
+    "lineId": "ln-bac824",
+    "fileName": "ln-bac824.wav",
+    "engine": "gemini-tts",
+    "voiceId": "Puck",
+    "durationSec": 3.205,
+    "textHash": "ba9108ad00",
+    "generatedAt": "2026-12-20T14:37:33.846Z",
+    "wordCount": 7
+  },
+  "ln-798ef9": {
+    "lineId": "ln-798ef9",
+    "fileName": "ln-798ef9.wav",
+    "engine": "gemini-tts",
+    "voiceId": "Puck",
+    "durationSec": 16.315,
+    "textHash": "6d0276dd45",
+    "generatedAt": "2026-12-20T14:37:33.846Z",
+    "wordCount": 37
+  },
+  "ln-e83ae7": {
+    "lineId": "ln-e83ae7",
+    "fileName": "ln-e83ae7.wav",
+    "engine": "gemini-tts",
+    "voiceId": "Puck",
+    "durationSec": 12.755,
+    "textHash": "86beb0c769",
+    "generatedAt": "2026-12-20T14:37:33.846Z",
+    "wordCount": 31
+  },
+  "ln-d4f61d": {
+    "lineId": "ln-d4f61d",
+    "fileName": "ln-d4f61d.wav",
+    "engine": "gemini-tts",
+    "voiceId": "Puck",
+    "durationSec": 9.83,
+    "textHash": "8868da1897",
+    "generatedAt": "2026-12-20T14:37:33.846Z",
+    "wordCount": 24
+  },
+  "ln-c786c2": {
+    "lineId": "ln-c786c2",
+    "fileName": "ln-c786c2.wav",
+    "engine": "gemini-tts",
+    "voiceId": "Puck",
+    "durationSec": 2.885,
+    "textHash": "80c4435421",
+    "generatedAt": "2026-12-20T15:17:50.892Z",
+    "wordCount": 6
+  },
+  "ln-6d366e": {
+    "lineId": "ln-6d366e",
+    "fileName": "ln-6d366e.wav",
+    "engine": "gemini-tts",
+    "voiceId": "Puck",
+    "durationSec": 3.515,
+    "textHash": "ae5acae3d7",
+    "generatedAt": "2026-12-20T15:17:50.892Z",
+    "wordCount": 9
+  },
+  "ln-061399": {
+    "lineId": "ln-061399",
+    "fileName": "ln-061399.wav",
+    "engine": "gemini-tts",
+    "voiceId": "Puck",
+    "durationSec": 3.625,
+    "textHash": "7e212b946a",
+    "generatedAt": "2026-12-20T15:17:50.892Z",
+    "wordCount": 9
+  },
+  "ln-927995": {
+    "lineId": "ln-927995",
+    "fileName": "ln-927995.wav",
+    "engine": "gemini-tts",
+    "voiceId": "Puck",
+    "durationSec": 3.545,
+    "textHash": "dd207c6e66",
+    "generatedAt": "2026-12-20T15:17:50.892Z",
+    "wordCount": 9
+  },
+  "ln-ca77e4": {
+    "lineId": "ln-ca77e4",
+    "fileName": "ln-ca77e4.wav",
+    "engine": "gemini-tts",
+    "voiceId": "Puck",
+    "durationSec": 3.205,
+    "textHash": "d8e985e950",
+    "generatedAt": "2026-12-20T15:17:50.892Z",
+    "wordCount": 9
+  },
+  "ln-891796": {
+    "lineId": "ln-891796",
+    "fileName": "ln-891796.wav",
+    "engine": "gemini-tts",
+    "voiceId": "Puck",
+    "durationSec": 4.505,
+    "textHash": "485dbcd6c3",
+    "generatedAt": "2026-12-20T15:17:50.892Z",
+    "wordCount": 11
+  },
+  "ln-b56b26": {
+    "lineId": "ln-b56b26",
+    "fileName": "ln-b56b26.wav",
+    "engine": "gemini-tts",
+    "voiceId": "Puck",
+    "durationSec": 2.88,
+    "textHash": "0296f3147b",
+    "generatedAt": "2026-12-20T15:17:50.892Z",
+    "wordCount": 6
+  }
+}

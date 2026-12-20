@@ -1,7 +1,7 @@
 {
   "id": "007-the-tree-that-predicts-earthquakes",
   "channel": "teeny-tiny-rabbit-holes",
-  "status": "audio_ready",
+  "status": "published",
   "topic": {
     "title_working": "The Tree That Predicts Earthquakes",
     "subject": "A species of eucalyptus exudes resin days before a seismic event, reacting to subtle shifts in underground gas pressure. Researchers have logged a statistically significant spike in sap flow preceding magnitude‑5+ quakes in Japan.",
@@ -19,7 +19,7 @@
   },
   "content": {
     "script": "This tree predicts earthquakes. How? Meet the eucalyptus—a tree that reacts to underground gas shifts days before a quake. It’s not magic—it’s resin. The sap flow spikes before magnitude-5+ quakes. Researchers in Japan logged this—the tree’s sap acts like a natural seismometer. But why? Subtle gas pressure changes trigger the resin flow—a silent scream. Plants can’t run, but they can warn us—if we’re listening.",
-    "target_duration_sec": 28.925,
+    "target_duration_sec": 26.2,
     "has_humor": true
   },
   "technical": {
@@ -28,16 +28,53 @@
       1080,
       1920
     ],
-    "fps": 30
+    "fps": 30,
+    "duration_frames": 868,
+    "duration_sec": 28.933333333333334,
+    "output_file": "the-tree-that-predicts-earthquakes.mp4",
+    "rendered_at": "2026-12-20T10:54:12.766Z",
+    "quality": "standard",
+    "size_bytes": 5762441
   },
   "upload": {
-    "title": "The Tree That Predicts Earthquakes",
-    "description": "",
+    "title": "This tree bleeds resin before earthquakes",
+    "description": "A specific eucalyptus species acts as a natural seismometer, detecting subtle shifts in underground gas pressure days before seismic events. Researchers in Japan have logged statistically significant spikes in sap flow preceding magnitude-5+ quakes.\n\nThe tree’s resin exudation serves as a silent warning system, responding to subterranean changes that humans cannot easily perceive. This biological reaction offers a unique perspective on how flora interact with geological activity.\n\n#earthquake #eucalyptus #naturefacts #geology #trees #japan #science #resin",
     "tags": [
-      "shorts"
+      "earthquake prediction",
+      "eucalyptus resin",
+      "flow",
+      "gas pressure",
+      "geological signs",
+      "japan quakes",
+      "natural seismometer",
+      "plant sensors",
+      "resin",
+      "sap flow",
+      "seismic activity",
+      "tree",
+      "tree behavior"
     ],
-    "privacy": "private",
+    "privacy": "public",
     "scheduled_time_utc": null,
-    "youtube_id": null
+    "youtube_id": "jlBs3TKj6LE",
+    "categoryId": "28",
+    "youtube_thumbnail_url": "https://i.ytimg.com/vi/jlBs3TKj6LE/maxresdefault.jpg",
+    "stats": {
+      "viewCount": 172,
+      "likeCount": 2,
+      "commentCount": 0
+    },
+    "last_synced_utc": "2026-12-20T17:56:23.462Z"
+  },
+  "thumbnail": {
+    "file": "the-tree-that-predicts-earthquakes-thumb.png",
+    "headline": "TREES FEEL QUAKE",
+    "kicker": "NATURES SEISMIC SENSOR",
+    "subline": "How resin spikes warn of danger",
+    "motif": "tree",
+    "highlight": "FEEL",
+    "generatedAt": "2026-12-20T11:27:33.458Z",
+    "modelUsed": "qwen/qwen3.8-27b",
+    "mode": "ai"
   }
 }

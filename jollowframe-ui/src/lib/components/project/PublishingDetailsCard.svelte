@@ -2,6 +2,7 @@
 	import RefreshCw from '@lucide/svelte/icons/refresh-cw';
 	import Upload from '@lucide/svelte/icons/upload';
 	import Link2 from '@lucide/svelte/icons/link-2';
+	import Sparkles from '@lucide/svelte/icons/sparkles';
 	import * as Card from '$lib/components/ui/card';
 	import { Button } from '$lib/components/ui/button';
 	import { Badge } from '$lib/components/ui/badge';
@@ -13,8 +14,12 @@
 	import { Label } from '$lib/components/ui/label';
 	import { Alert } from '$lib/components/ui/alert';
 	import { Spinner } from '$lib/components/ui/spinner';
+	import ExtraPromptField from '$lib/components/studio/ExtraPromptField.svelte';
+	import AiUsageLine from '$lib/components/studio/AiUsageLine.svelte';
+	import RunKindBadge from '$lib/components/studio/RunKindBadge.svelte';
 	import { cn } from '$lib/utils';
 	import type { ProjectDetail, YouTubeStatus } from '$lib/types';
+	import type { AiCallRecord } from '$lib/types/production';
 
 	export interface UploadResult {
 		ok: boolean;
@@ -37,8 +42,17 @@
 		editCategory = $bindable('28'),
 		editSchedule = $bindable(''),
 		editAiDisclosure = $bindable(true),
+		publishModel = $bindable('auto'),
+		publishModelOptions = [],
+		gatewayReady = false,
+		publishExtraPrompt = $bindable(''),
+		generatingMetadata = false,
+		metadataMessage = null,
+		metadataUsage = null,
 		uploading = false,
 		uploadResult = null,
+		uploadBlockedReason = null,
+		onGenerateMetadata,
 		onUpload,
 		onRequestReupload
 	}: {
@@ -52,8 +66,17 @@
 		editCategory?: string;
 		editSchedule?: string;
 		editAiDisclosure?: boolean;
+		publishModel?: string;
+		publishModelOptions?: SelectOption[];
+		gatewayReady?: boolean;
+		publishExtraPrompt?: string;
+		generatingMetadata?: boolean;
+		metadataMessage?: { ok: boolean; text: string } | null;
+		metadataUsage?: AiCallRecord | null;
 		uploading?: boolean;
 		uploadResult?: UploadResult | null;
+		uploadBlockedReason?: string | null;
+		onGenerateMetadata?: (mode: 'ai' | 'local') => void | Promise<void>;
 		onUpload: () => void | Promise<void>;
 		onRequestReupload: () => void;
 	} = $props();
@@ -116,6 +139,65 @@
 	</Card.Header>
 
 	<Card.Content class="flex flex-col gap-5">
+		<div class="flex flex-col gap-2.5 rounded-lg border border-border/70 bg-muted/25 p-3">
+			<div class="flex flex-wrap items-end gap-2">
+				<div class="min-w-[230px] flex-1">
+					<Label for="publish-model" class="mb-1.5 flex items-center gap-2 text-xs">
+						Metadata Model / Combo
+						<RunKindBadge kind="ai" label="AI · LLM · tiny JSON" />
+					</Label>
+					<Select
+						id="publish-model"
+						bind:value={publishModel}
+						options={publishModelOptions}
+						disabled={!gatewayReady || generatingMetadata}
+						ariaLabel="Model for publish metadata generation"
+					/>
+				</div>
+				<Button
+					size="sm"
+					disabled={!gatewayReady || generatingMetadata}
+					onclick={() => onGenerateMetadata?.('ai')}
+				>
+					{#if generatingMetadata}
+						<Spinner class="size-3.5" />
+						Generating…
+					{:else}
+						<Sparkles data-icon="inline-start" aria-hidden="true" />
+						Generate Metadata
+					{/if}
+				</Button>
+				<Button
+					variant="outline"
+					size="sm"
+					disabled={generatingMetadata}
+					title="Deterministic zero-token draft from the brief and script"
+					onclick={() => onGenerateMetadata?.('local')}
+				>
+					Local draft (0 tok)
+				</Button>
+			</div>
+			<ExtraPromptField
+				id="publish-extra-prompt"
+				bind:value={publishExtraPrompt}
+				label="Extra prompt"
+				placeholder='Optional: "more curious", "emphasize the Japan study", "no hashtags"'
+				disabled={generatingMetadata}
+				onSubmit={() => onGenerateMetadata?.('ai')}
+			/>
+			<p class="text-[11px] text-muted-foreground">
+				Sends only the title, subject, hook, and a short script excerpt — no HTML. The cheap
+				<span class="font-mono">publish-free</span> combo writes title + description + tags and saves them to
+				<span class="font-mono">video.json</span>. Local draft uses 0 tokens.
+			</p>
+			{#if metadataMessage}
+				<Alert variant={metadataMessage.ok ? 'success' : 'destructive'} class="text-xs">
+					{metadataMessage.text}
+				</Alert>
+			{/if}
+			<AiUsageLine usage={metadataUsage} />
+		</div>
+
 		<div class="flex flex-col gap-1.5">
 			<div class="flex items-center justify-between">
 				<Label for="yt-title">Title</Label>
@@ -235,25 +317,34 @@
 					<Link2 data-icon="inline-start" aria-hidden="true" />
 					Connect YouTube to Upload
 				</Button>
-			{:else if !project.hasVideo}
-				<Button disabled size="sm">Render MP4 first</Button>
 			{:else if !project.upload?.youtube_id}
-				<Button variant="default" size="sm" onclick={onUpload} disabled={uploading}>
-					{#if uploading}
-						<Spinner class="size-3.5" />
-						Uploading…
-					{:else}
-						<Upload data-icon="inline-start" aria-hidden="true" />
-						{editVisibility === 'schedule' ? 'Schedule on YouTube' : 'Upload to YouTube'}
-					{/if}
-				</Button>
+				{#if uploadBlockedReason}
+					<Button disabled size="sm" title={uploadBlockedReason}>Release checks pending</Button>
+					<p class="max-w-[300px] text-[11px] text-muted-foreground">{uploadBlockedReason}</p>
+				{:else}
+					<Button variant="default" size="sm" onclick={onUpload} disabled={uploading}>
+						{#if uploading}
+							<Spinner class="size-3.5" />
+							Uploading…
+						{:else}
+							<Upload data-icon="inline-start" aria-hidden="true" />
+							{editVisibility === 'schedule' ? 'Schedule on YouTube' : 'Upload to YouTube'}
+						{/if}
+					</Button>
+				{/if}
 			{:else}
 				<Badge variant="success">Published ID: {project.upload.youtube_id}</Badge>
 			{/if}
 		</div>
 
 		{#if project.upload?.youtube_id && ytStatus?.connected && project.hasVideo}
-			<Button variant="ghost" size="sm" onclick={onRequestReupload} disabled={uploading}>
+			<Button
+				variant="ghost"
+				size="sm"
+				onclick={onRequestReupload}
+				disabled={uploading || Boolean(uploadBlockedReason)}
+				title={uploadBlockedReason || undefined}
+			>
 				Re-upload New Copy
 			</Button>
 		{/if}
