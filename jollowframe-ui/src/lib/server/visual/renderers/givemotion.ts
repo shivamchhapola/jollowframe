@@ -1,8 +1,8 @@
 import path from 'node:path';
 import fs from 'fs-extra';
-import { BASE_DIR } from '../../paths';
+import { BASE_DIR } from '../../paths.ts';
 import type { VisualShot } from '../types';
-import { runCommand } from './ffmpeg';
+import { runCommand } from './ffmpeg.ts';
 
 const GIVEMOTION_CLI_REL = path.join('node_modules', 'givemotion', 'src', 'cli.js');
 
@@ -61,7 +61,7 @@ export function buildGivemotionTemplateHtml(
     width: ${opts.width}px; height: ${opts.height}px; overflow: hidden;
     background: ${bg}; color: ${ink}; font-family: Inter, system-ui, sans-serif;
   }
-  .scene { position: relative; width: 100%; height: 100%; padding: 180px 72px 380px; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+  .scene { position: relative; width: 100%; height: 100%; padding: 180px 72px 380px; display: flex; flex-direction: column; justify-content: center; gap: 36px; background: radial-gradient(circle at 72% 34%, ${accent}22 0 180px, transparent 182px), linear-gradient(135deg, ${bg}, ${surface}); }
   .badge { position: absolute; top: 156px; left: 72px; padding: 8px 16px; border-radius: 999px; background: ${surface}; color: ${secondary}; font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.08em; }
   .eyebrow { color: ${accent}; font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
   .headline { font-family: 'Space Grotesk', Inter, sans-serif; font-size: 86px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }

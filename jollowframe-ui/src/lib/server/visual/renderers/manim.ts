@@ -1,7 +1,7 @@
 import path from 'node:path';
 import fs from 'fs-extra';
 import type { VisualShot } from '../types';
-import { runCommand } from './ffmpeg';
+import { runCommand } from './ffmpeg.ts';
 
 const SCENE_MAP: Record<string, string> = {
 	map_location_markers: 'MapMarkerScene',

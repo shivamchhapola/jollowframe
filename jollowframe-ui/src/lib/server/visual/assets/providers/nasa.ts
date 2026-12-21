@@ -1,6 +1,6 @@
 import type { AssetCandidate, AssetMediaType, AssetProviderId, LicensePolicy } from '../../types';
 import type { AssetProvider } from './wikimedia';
-import { buildAttributionText, evaluateLicense } from '../licensing';
+import { buildAttributionText, evaluateLicense } from '../licensing.ts';
 
 const USER_AGENT = 'JollowframeVisualPipeline/1.0 (https://github.com/shivamchhapola/jollowframe)';
 
@@ -43,8 +43,17 @@ export class NasaLibraryProvider implements AssetProvider {
 
 			const links: any[] = Array.isArray(item.links) ? item.links : [];
 			const previewLink = links.find((l) => l.rel === 'preview' && l.render === 'image') || links[0];
-			const downloadUrl = mediaType === 'image' ? String(previewLink?.href || '') : '';
-			if (!downloadUrl && mediaType === 'image') continue;
+			let downloadUrl = mediaType === 'image' ? String(previewLink?.href || '') : '';
+			if (mediaType === 'video') {
+				try {
+					const assetRes = await fetch(`https://images-assets.nasa.gov/video/${encodeURIComponent(meta.nasa_id)}/${encodeURIComponent(meta.nasa_id)}~orig.mp4`, {
+						headers: { 'User-Agent': USER_AGENT },
+						signal: AbortSignal.timeout(12_000),
+					});
+					if (assetRes.ok) downloadUrl = assetRes.url;
+				} catch { /* fall through to details page */ }
+			}
+			if (!downloadUrl) continue;
 
 			const title = String(meta.title || meta.nasa_id).trim();
 			const creator = String(meta.photographer || meta.center || 'NASA').trim();

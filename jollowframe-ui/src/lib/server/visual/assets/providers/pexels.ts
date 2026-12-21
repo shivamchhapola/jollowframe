@@ -1,6 +1,6 @@
 import type { AssetCandidate, AssetMediaType, AssetProviderId, LicensePolicy } from '../../types';
 import type { AssetProvider } from './wikimedia';
-import { buildAttributionText, evaluateLicense } from '../licensing';
+import { buildAttributionText, evaluateLicense } from '../licensing.ts';
 
 /**
  * Optional Pexels API adapter.

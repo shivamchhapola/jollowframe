@@ -59,6 +59,75 @@ export type LicenseEvaluation = {
 	reason: string;
 };
 
+export type DirectorShotKind = 'photo' | 'diagram' | 'illustration';
+
+export type DirectorMotif =
+	| 'map-route'
+	| 'crater-cross-section'
+	| 'erosion-layers'
+	| 'impact-speed'
+	| 'stat-cards'
+	| 'split-comparison'
+	| 'timeline'
+	| 'title-card';
+
+export type DirectorMetric = {
+	value: string;
+	label: string;
+};
+
+export type DirectorPlace = {
+	name: string;
+	lat: number | null;
+	lon: number | null;
+};
+
+export type DirectorShotPlan = {
+	sceneId: number;
+	kind: DirectorShotKind;
+	motif: DirectorMotif;
+	headline: string;
+	eyebrow: string;
+	subline?: string;
+	focalWord?: string;
+	chips: string[];
+	metrics: DirectorMetric[];
+	annotations: string[];
+	places: DirectorPlace[];
+	subject: string;
+	artNote: string;
+	searchQueries: string[];
+	mustShow: string;
+	mustAvoid: string[];
+	illustrationBrief: string;
+};
+
+export type DirectorPlan = {
+	version: 1;
+	projectId: string;
+	channelId: string;
+	generatedAt: string;
+	basedOnTimelineHash: string;
+	overallDirection: string;
+	shots: DirectorShotPlan[];
+	tokenUsage: TokenUsageLog[];
+	model: string;
+	usedFallback: boolean;
+};
+
+export type ImageVerificationVerdict = {
+	accepted: boolean;
+	score: number;
+	description: string;
+	issues: string[];
+	reason: string;
+	/** Exact named-subject match vs a clearly relevant topical/representative match. */
+	matchLevel?: 'exact' | 'topical';
+	modelUsed?: string;
+	cached?: boolean;
+	error?: string;
+};
+
 export type AssetCandidate = {
 	id: string;
 	provider: AssetProviderId;
@@ -81,6 +150,7 @@ export type AssetCandidate = {
 	scoreBreakdown?: {
 		subjectScore: number;
 		geoScore: number;
+		topicScore?: number;
 		qualityScore: number;
 		licenseScore: number;
 		mediaMatchScore: number;
@@ -88,6 +158,7 @@ export type AssetCandidate = {
 	};
 	licenseEvaluation: LicenseEvaluation;
 	localCachedPath: string | null;
+	verification?: ImageVerificationVerdict;
 };
 
 export type FallbackStrategy = {
@@ -136,6 +207,7 @@ export type VisualShot = {
 	usesIllustrativeFallback: boolean;
 	isRealMedia: boolean;
 	factCheckRefs: string[];
+	director?: DirectorShotPlan;
 };
 
 export type TokenUsageLog = {
@@ -227,6 +299,8 @@ export type PipelineState = {
 	finalOutputValid: boolean;
 	tokenBudget: number;
 	tokensUsed: number;
+	/** Per-call usage for non-blueprint stages (e.g. vision verification). */
+	tokenUsage?: TokenUsageLog[];
 };
 
 export type AssetAttributionEntry = {

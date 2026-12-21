@@ -1,6 +1,6 @@
 import type { AssetCandidate, AssetMediaType, AssetProviderId, LicensePolicy } from '../../types';
 import type { AssetProvider } from './wikimedia';
-import { buildAttributionText, evaluateLicense } from '../licensing';
+import { buildAttributionText, evaluateLicense } from '../licensing.ts';
 
 const USER_AGENT = 'JollowframeVisualPipeline/1.0 (https://github.com/shivamchhapola/jollowframe)';
 
@@ -67,10 +67,28 @@ export class InternetArchiveProvider implements AssetProvider {
 			const rawLicense = String(doc.licenseurl || doc.rights || '').trim();
 			const description = String(Array.isArray(doc.description) ? doc.description[0] : doc.description || '').slice(0, 600);
 			const originalUrl = `https://archive.org/details/${encodeURIComponent(id)}`;
-			const downloadUrl =
+			let downloadUrl =
 				mediaType === 'image'
 					? `https://archive.org/services/img/${encodeURIComponent(id)}`
-					: `https://archive.org/download/${encodeURIComponent(id)}`;
+					: '';
+			if (mediaType === 'video') {
+				try {
+					const metadataRes = await fetch(`https://archive.org/metadata/${encodeURIComponent(id)}`, {
+						headers: { 'User-Agent': USER_AGENT },
+						signal: AbortSignal.timeout(12_000),
+					}).catch(() => null);
+					if (metadataRes?.ok) {
+						const metadata = await metadataRes.json().catch(() => null) as any;
+						const files = Array.isArray(metadata?.files) ? metadata.files : [];
+						const playable = files.find((f: any) => {
+							const name = String(f?.name || '').toLowerCase();
+							return /\.(mp4|webm)$/i.test(name) && !/\.ogv\.mp4$/i.test(name);
+						});
+						if (playable?.name) downloadUrl = `https://archive.org/download/${encodeURIComponent(id)}/${encodeURIComponent(String(playable.name))}`;
+					}
+				} catch { /* candidate rejected by missing download URL */ }
+			}
+			if (!downloadUrl) continue;
 
 			const licenseEvaluation = evaluateLicense(rawLicense, 'internet-archive', creator, opts.policy);
 

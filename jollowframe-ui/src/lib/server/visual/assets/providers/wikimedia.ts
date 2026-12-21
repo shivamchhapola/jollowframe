@@ -1,5 +1,5 @@
 import type { AssetCandidate, AssetMediaType, AssetProviderId, LicensePolicy } from '../../types';
-import { buildAttributionText, evaluateLicense } from '../licensing';
+import { buildAttributionText, evaluateLicense } from '../licensing.ts';
 
 export interface AssetProvider {
 	readonly id: AssetProviderId;
@@ -35,12 +35,15 @@ export class WikimediaCommonsProvider implements AssetProvider {
 		query: string,
 		opts: { mediaTypes: AssetMediaType[]; limit: number; policy: LicensePolicy },
 	): Promise<AssetCandidate[]> {
+		const wantsVideo = opts.mediaTypes.includes('video');
+		const wantsImage = opts.mediaTypes.includes('image');
+		const fileType = wantsVideo && !wantsImage ? 'filetype:video' : wantsImage && !wantsVideo ? 'filetype:bitmap' : 'filetype:bitmap OR filetype:video';
 		const params = new URLSearchParams({
 			action: 'query',
 			format: 'json',
 			generator: 'search',
 			gsrnamespace: '6', // File namespace
-			gsrsearch: `${query} filetype:bitmap`,
+			gsrsearch: `${query} ${fileType}`,
 			gsrlimit: String(Math.min(20, Math.max(5, opts.limit))),
 			prop: 'imageinfo',
 			iiprop: 'url|size|mime|extmetadata',
@@ -66,7 +69,10 @@ export class WikimediaCommonsProvider implements AssetProvider {
 			const mime = String(info.mime || '').toLowerCase();
 			const mediaType: AssetMediaType = mime.startsWith('video/') ? 'video' : 'image';
 			if (!opts.mediaTypes.includes(mediaType)) continue;
-			if (!mime.startsWith('image/jpeg') && !mime.startsWith('image/png') && !mime.startsWith('image/webp') && mediaType === 'image') {
+			if (mediaType === 'image' && !mime.startsWith('image/jpeg') && !mime.startsWith('image/png') && !mime.startsWith('image/webp')) {
+				continue;
+			}
+			if (mediaType === 'video' && !mime.startsWith('video/')) {
 				continue;
 			}
 
