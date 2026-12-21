@@ -41,7 +41,7 @@ export const DEFAULT_VISUAL_CONFIG: VisualPipelineConfig = {
   fps: 30,
   realMediaTargetPct: 45,
   maxShotRetries: 2,
-  tokenBudget: 7000,
+  tokenBudget: 15000,
   useLlmPlanning: false,
   allowUnverifiedClaims: false,
   licensePolicy: {

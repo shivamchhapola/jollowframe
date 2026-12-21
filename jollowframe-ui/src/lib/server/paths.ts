@@ -57,15 +57,22 @@ export function resolveProjectMedia(
 	projectId: string,
 	manifest: Record<string, any>,
 	rootFiles: string[],
-	assetFiles: string[]
+	assetFiles: string[],
+	pipelineFiles: string[] = []
 ): { videoPath: string | null; thumbnailUrl: string | null } {
 	const rootVideo = rootFiles.find((f) => f.endsWith('.mp4'));
 	const assetVideo = assetFiles.find((f) => f.endsWith('.mp4'));
-	const videoPath = rootVideo
-		? `/static/channels/${channelId}/projects/${projectId}/${rootVideo}`
-		: assetVideo
-			? `/static/channels/${channelId}/projects/${projectId}/assets/${assetVideo}`
-			: null;
+	const pipelineVideo =
+		pipelineFiles.find((f) => f === `${projectId}-ttrh.mp4`) ||
+		pipelineFiles.find((f) => f.endsWith('.mp4'));
+	// Prefer the newer automated visual-pipeline deliverable when present.
+	const videoPath = pipelineVideo
+		? `/static/channels/${channelId}/projects/${projectId}/visual-pipeline/${pipelineVideo}`
+		: rootVideo
+			? `/static/channels/${channelId}/projects/${projectId}/${rootVideo}`
+			: assetVideo
+				? `/static/channels/${channelId}/projects/${projectId}/assets/${assetVideo}`
+				: null;
 
 	const localThumb = findProjectThumbnailFile(assetFiles, projectId);
 	const thumbnailUrl = localThumb

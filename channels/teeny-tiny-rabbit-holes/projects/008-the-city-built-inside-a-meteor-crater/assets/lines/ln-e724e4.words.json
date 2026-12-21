@@ -1,0 +1,42 @@
+[
+  {
+    "word": "So",
+    "start": 0.13,
+    "end": 0.23
+  },
+  {
+    "word": "you\u2019re",
+    "start": 0.23,
+    "end": 0.71
+  },
+  {
+    "word": "technically",
+    "start": 0.71,
+    "end": 1.09
+  },
+  {
+    "word": "living",
+    "start": 1.09,
+    "end": 1.51
+  },
+  {
+    "word": "on",
+    "start": 1.51,
+    "end": 1.71
+  },
+  {
+    "word": "a",
+    "start": 1.71,
+    "end": 1.79
+  },
+  {
+    "word": "crash",
+    "start": 1.79,
+    "end": 1.91
+  },
+  {
+    "word": "site",
+    "start": 1.91,
+    "end": 2.23
+  }
+]

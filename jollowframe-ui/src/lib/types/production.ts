@@ -462,6 +462,18 @@ export interface VideoStatusPayload {
 	check: VideoCheckSummary | null;
 	render: VideoRenderProgress | null;
 	output: VideoOutputInfo | null;
+	/** Which workflow produced `output` (automated pipeline vs legacy composition). */
+	outputSource?: 'visual-pipeline' | 'legacy-render' | null;
+	visualPipeline?: {
+		hasPipeline: boolean;
+		sceneCount: number;
+		realMediaActualPct: number;
+		tokensUsed: number;
+		tokenBudget: number;
+		directorModel: string | null;
+		finalOutputUrl: string | null;
+		finalOutputValid: boolean;
+	} | null;
 	technical: Record<string, any> | null;
 	allApproved: boolean;
 	videoLocked: boolean;

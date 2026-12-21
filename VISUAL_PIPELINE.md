@@ -15,6 +15,14 @@ POST /api/studio/teeny-tiny-rabbit-holes/008-the-city-built-inside-a-meteor-crat
 
 The current 008 fixture is intentionally blocked by its factual gate because Zeleny/1907 and related climate/water claims are unverified.
 
+For visual testing only, run:
+
+```powershell
+npm run visual -- teeny-tiny-rabbit-holes 008-the-city-built-inside-a-meteor-crater --override-facts
+```
+
+This override does not change locked narration, audio, or fact-check records. It marks the run as a visual-test override and should not be used for publication.
+
 ## Outputs
 
 For a project, outputs are stored under:

@@ -30,10 +30,11 @@ export const GET: RequestHandler = async ({ params }) => {
 		return json({ error: 'Video not found' }, { status: 404 });
 	}
 
-	const [projectFiles, sourceFiles, assetFiles] = await Promise.all([
+	const [projectFiles, sourceFiles, assetFiles, pipelineFiles] = await Promise.all([
 		fs.readdir(projectPath).catch(() => []),
 		fs.readdir(path.join(projectPath, 'src')).catch(() => []),
-		fs.readdir(path.join(projectPath, 'assets')).catch(() => [])
+		fs.readdir(path.join(projectPath, 'assets')).catch(() => []),
+		fs.readdir(path.join(projectPath, 'visual-pipeline')).catch(() => [])
 	]);
 
 	const { videoPath, thumbnailUrl } = resolveProjectMedia(
@@ -41,7 +42,8 @@ export const GET: RequestHandler = async ({ params }) => {
 		projectId,
 		manifest,
 		projectFiles,
-		assetFiles
+		assetFiles,
+		pipelineFiles
 	);
 
 	return json({

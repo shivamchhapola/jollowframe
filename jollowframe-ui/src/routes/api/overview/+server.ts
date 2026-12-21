@@ -41,16 +41,18 @@ export const GET: RequestHandler = async () => {
 						const manifest = await fs.readJson(path.join(projPath, 'video.json')).catch(() => null);
 						if (!manifest) return null;
 
-						const [rootFiles, assetFiles] = await Promise.all([
+						const [rootFiles, assetFiles, pipelineFiles] = await Promise.all([
 							fs.readdir(projPath).catch(() => []),
-							fs.readdir(path.join(projPath, 'assets')).catch(() => [])
+							fs.readdir(path.join(projPath, 'assets')).catch(() => []),
+							fs.readdir(path.join(projPath, 'visual-pipeline')).catch(() => [])
 						]);
 						const { videoPath, thumbnailUrl } = resolveProjectMedia(
 							channelId,
 							projDir,
 							manifest,
 							rootFiles,
-							assetFiles
+							assetFiles,
+							pipelineFiles
 						);
 
 						return {

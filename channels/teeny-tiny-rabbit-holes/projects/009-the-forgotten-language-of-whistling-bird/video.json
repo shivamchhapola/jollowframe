@@ -40,25 +40,32 @@
     "title": "This Bird Actually Uses Grammar",
     "description": "In the Congo, the whistling long-tailed shrike is rewriting what we know about animal communication. It doesn't just chirp; it constructs complex sentences using specific pitch and rhythm variations.\n\nScientists have decoded this syntax, revealing that high notes signal predators while low notes mark food sources. The melody’s structure even encodes social rank, making this the first non-human species shown to use combinatorial communication.\n\nThese birds are having a real conversation, and the grammar is precise.\n\n#birdlanguage #shrike #animalintelligence #congo #sciencefacts",
     "tags": [
-      "whistling shrike",
-      "bird grammar",
       "animal communication",
-      "congo wildlife",
-      "combinatorial language",
+      "bird grammar",
       "bird syntax",
-      "nature science",
-      "long-tailed shrike",
-      "whistling",
-      "predators",
+      "combinatorial language",
       "complex",
-      "sources",
+      "congo wildlife",
       "grammar",
-      "shrike"
+      "long-tailed shrike",
+      "nature science",
+      "predators",
+      "shrike",
+      "sources",
+      "whistling",
+      "whistling shrike"
     ],
-    "privacy": "private",
+    "privacy": "public",
     "scheduled_time_utc": null,
     "youtube_id": "W9HmCjiFre0",
-    "categoryId": "28"
+    "categoryId": "28",
+    "youtube_thumbnail_url": "https://i.ytimg.com/vi/W9HmCjiFre0/maxresdefault.jpg",
+    "stats": {
+      "viewCount": 96,
+      "likeCount": 1,
+      "commentCount": 0
+    },
+    "last_synced_utc": "2026-12-20T18:29:21.069Z"
   },
   "thumbnail": {
     "file": "the-forgotten-language-of-whistling-bird-thumb.png",

@@ -1,0 +1,137 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="5.135">
+<head><meta charset="utf-8" />
+<style>
+
+  :root {
+    --bg: #f3eee4; --surface: #fffaf0; --ink: #1b1a17;
+    --accent: #c2410c; --secondary: #1e40af;
+    --display: 'Playfair Display', Georgia, serif; --body: Inter, system-ui, sans-serif; --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--body); }
+  #root { position: absolute; inset: 0; overflow: hidden; }
+  .paper {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(620px 620px at 88% 6%, rgba(194, 65, 12, 0.14), transparent 70%),
+      radial-gradient(680px 680px at 4% 98%, rgba(30, 64, 175, 0.12), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, rgba(27, 26, 23, 0.03) 100%);
+  }
+  .dots {
+    position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(rgba(27, 26, 23, 0.16) 1.5px, transparent 1.5px);
+    background-size: 36px 36px;
+  }
+  .vignette { position: absolute; inset: 0; box-shadow: inset 0 0 180px rgba(27, 26, 23, 0.08); pointer-events: none; }
+  .head { position: absolute; left: 64px; right: 64px; top: 152px; z-index: 6; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 16px;
+    font-family: var(--mono); font-size: 27px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+  }
+  .eyebrow i { display: block; width: 46px; height: 5px; border-radius: 3px; background: var(--accent); }
+  h1 {
+    margin-top: 22px; font-family: var(--display); font-weight: 900;
+    line-height: 1.02; letter-spacing: -.028em; color: var(--ink);
+  }
+  h1 em.focal { font-style: italic; color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .chip {
+    font-family: var(--mono); font-size: 24px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; padding: 11px 18px; border-radius: 999px;
+    background: var(--surface); border: 1.5px solid rgba(27, 26, 23, 0.2); color: var(--ink);
+    white-space: nowrap;
+  }
+  .foot {
+    position: absolute; left: 64px; right: 64px; top: 1344px; height: 40px; z-index: 8;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 22px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: rgba(27, 26, 23, 0.55);
+  }
+  .foot .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 10px; vertical-align: middle; }
+  .stage { position: absolute; left: 64px; right: 64px; top: 610px; height: 700px; z-index: 3; transform-origin: 50% 50%; }
+  .bgrings { position: absolute; left: -30px; top: -10px; width: 1020px; height: 720px; z-index: 0; overflow: visible; }
+  .spin { transform-origin: 450px 350px; animation: spin 17.134999999999998s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .credit-pill {
+    position: absolute; right: 26px; top: 622px; z-index: 7;
+    font-family: var(--mono); font-size: 21px; font-weight: 600; letter-spacing: .04em;
+    padding: 9px 15px; border-radius: 999px; background: rgba(27, 26, 23, 0.72); color: #fff;
+    max-width: 720px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+.stage { top: 600px; height: 720px; }
+.split { position: absolute; left: 0; right: 0; top: 26px; display: flex; gap: 28px; justify-content: space-between; }
+.cmp { flex: 1; height: 520px; background: rgba(255, 250, 240, 0.97); border-radius: 28px; border: 1.5px solid rgba(27, 26, 23, 0.12); box-shadow: 0 28px 54px rgba(27, 26, 23, 0.12); padding: 30px 26px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; overflow: hidden; position: relative; }
+.cmp:before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--accent); }
+.cmp.right:before { background: var(--secondary); }
+.cmp .kicker { font-family: var(--mono); font-size: 23px; font-weight: 700; letter-spacing: .14em; color: var(--accent); }
+.cmp.right .kicker { color: var(--secondary); }
+.cmp .name { font-family: var(--display); font-weight: 900; font-size: 58px; line-height: .98; letter-spacing: -.025em; text-align: center; color: var(--ink); }
+.cmp .icon { flex: 1; display: flex; align-items: center; justify-content: center; }
+.crater { animation: breathe 2.4s ease-in-out infinite alternate both; }
+.cmp.right .crater { animation-delay: .5s; }
+@keyframes breathe { from { transform: scale(.96) rotate(-2deg); } to { transform: scale(1.05) rotate(2deg); } }
+.cta { position: absolute; left: 50%; top: 586px; transform: translateX(-50%); z-index: 6; display: inline-flex; align-items: center; gap: 16px; padding: 22px 40px; border-radius: 999px; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 26px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 18px 40px rgba(27, 26, 23, 0.28); }
+.cta svg { flex: none; }
+.versus { position: absolute; left: 50%; top: 250px; transform: translateX(-50%); width: 74px; height: 74px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 700; font-size: 22px; letter-spacing: .04em; z-index: 8; box-shadow: 0 0 0 10px var(--bg); }
+</style></head>
+<body>
+<main id="root">
+  <div class="paper"></div><div class="dots"></div>
+  <header class="head">
+    <div class="eyebrow"><i></i>FINAL VERDICT</div>
+    <h1 style="font-size:94px">Living on a <em class="focal">Crash</em> Site</h1>
+    
+  </header>
+  <section class="stage">
+    <div class="split">
+      <div class="cmp left">
+        <div class="kicker">GERMANY</div>
+        <div class="icon"><svg viewBox="0 0 220 220" width="220" height="220" class="crater" style="animation-delay:0s" aria-hidden="true">
+    <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(194, 65, 12, 0.25)" stroke-width="5" stroke-dasharray="8 10"/>
+    <circle cx="110" cy="110" r="72" fill="none" stroke="#1b1a17" stroke-width="7"/>
+    <circle cx="110" cy="110" r="46" fill="none" stroke="#c2410c" stroke-width="6" stroke-dasharray="10 8"/>
+    <circle cx="110" cy="110" r="24" fill="#c2410c"/>
+    <path d="M 96 112 L 110 88 L 124 112 Z" fill="#fffaf0" stroke="#1b1a17" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="101" y="109" width="18" height="20" fill="#fffaf0" stroke="#1b1a17" stroke-width="5"/>
+  </svg></div>
+        <div class="name">Nördlingen</div>
+      </div>
+      <div class="cmp right">
+        <div class="kicker">KENTUCKY, USA</div>
+        <div class="icon"><svg viewBox="0 0 220 220" width="220" height="220" class="crater" style="animation-delay:0.4s" aria-hidden="true">
+    <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(30, 64, 175, 0.25)" stroke-width="5" stroke-dasharray="8 10"/>
+    <circle cx="110" cy="110" r="72" fill="none" stroke="#1b1a17" stroke-width="7"/>
+    <circle cx="110" cy="110" r="46" fill="none" stroke="#1e40af" stroke-width="6" stroke-dasharray="10 8"/>
+    <circle cx="110" cy="110" r="24" fill="#1e40af"/>
+    <path d="M 96 112 L 110 88 L 124 112 Z" fill="#fffaf0" stroke="#1b1a17" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="101" y="109" width="18" height="20" fill="#fffaf0" stroke="#1b1a17" stroke-width="5"/>
+  </svg></div>
+        <div class="name">Middlesboro</div>
+      </div>
+    </div>
+    <div class="versus">VS</div>
+    <div class="cta">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M 5 17 H 28 M 19 7 L 29 17 L 19 27" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Follow For More
+    </div>
+  </section>
+  <footer class="foot"><span><span class="dot"></span>Teeny Tiny Rabbit Holes</span><span>SIDE-BY-SIDE</span></footer>
+  <div class="vignette"></div>
+</main>
+<script>
+  const D = 5.135;
+  gm.timeline('#root')
+    .to('.stage', { scale: 1.03, duration: D, ease: 'sine.inOut' }, 0)
+    .from('.eyebrow', { opacity: 0, y: 16, duration: .5, ease: 'expo.out' }, 0)
+    .from('h1', { opacity: 0, y: 44, filter: 'blur(8px)', duration: .7, ease: 'expo.out' }, .08)
+    
+    .from('.cmp.left', { opacity: 0, x: -110, rotate: -4, duration: .85, ease: 'expo.out' }, .22)
+    .from('.cmp.right', { opacity: 0, x: 110, rotate: 4, duration: .85, ease: 'expo.out' }, .38)
+    .from('.versus', { opacity: 0, scale: 0, rotate: -90, duration: .55, ease: 'back.out(1.7)' }, .8)
+    .from('.cta', { opacity: 0, y: 34, scale: .9, duration: .65, ease: 'back.out(1.5)' }, 1.15)
+    .from('.cta svg', { x: -10, opacity: 0, duration: .45, ease: 'expo.out' }, 1.45)
+    .from('.foot', { opacity: 0, duration: .5 }, 1.2);
+</script>
+</body></html>

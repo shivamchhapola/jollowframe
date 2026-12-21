@@ -1,0 +1,47 @@
+[
+  {
+    "word": "Geologists",
+    "start": 0.17,
+    "end": 0.39
+  },
+  {
+    "word": "say",
+    "start": 0.39,
+    "end": 0.87
+  },
+  {
+    "word": "erosion",
+    "start": 0.87,
+    "end": 1.25
+  },
+  {
+    "word": "and",
+    "start": 1.25,
+    "end": 1.71
+  },
+  {
+    "word": "plants",
+    "start": 1.71,
+    "end": 1.95
+  },
+  {
+    "word": "hid",
+    "start": 1.95,
+    "end": 2.33
+  },
+  {
+    "word": "the",
+    "start": 2.33,
+    "end": 2.49
+  },
+  {
+    "word": "impact",
+    "start": 2.49,
+    "end": 2.69
+  },
+  {
+    "word": "signs",
+    "start": 2.69,
+    "end": 2.95
+  }
+]

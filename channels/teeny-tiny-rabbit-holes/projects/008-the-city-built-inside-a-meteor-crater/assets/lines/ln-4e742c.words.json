@@ -1,0 +1,42 @@
+[
+  {
+    "word": "Kentucky\u2019s",
+    "start": 0.19,
+    "end": 0.59
+  },
+  {
+    "word": "only",
+    "start": 0.59,
+    "end": 0.85
+  },
+  {
+    "word": "city",
+    "start": 0.85,
+    "end": 1.17
+  },
+  {
+    "word": "built",
+    "start": 1.17,
+    "end": 1.45
+  },
+  {
+    "word": "inside",
+    "start": 1.45,
+    "end": 1.87
+  },
+  {
+    "word": "a",
+    "start": 1.87,
+    "end": 2.05
+  },
+  {
+    "word": "verified",
+    "start": 2.05,
+    "end": 2.33
+  },
+  {
+    "word": "crater",
+    "start": 2.33,
+    "end": 2.87
+  }
+]

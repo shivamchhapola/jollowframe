@@ -51,7 +51,9 @@ export const DEFAULT_VISUAL_PIPELINE_CONFIG: VisualPipelineConfig = {
   fps: 30,
   realMediaTargetPct: 45,
   maxShotRetries: 2,
-  tokenBudget: 7000,
+  // Includes vision verification calls (~4.4k tokens per candidate image) plus
+  // the director plan (~4.5k). Typical 30s video with one photo scene ≈ 9k.
+  tokenBudget: 15000,
   useLlmPlanning: true,
   allowUnverifiedClaims: false,
   licensePolicy: DEFAULT_LICENSE_POLICY,
@@ -321,6 +323,9 @@ export async function runVisualPipeline(
           tokenBudget: config.tokenBudget,
           tokensUsed: 0,
         };
+
+  // Keep the persisted budget in sync with the current config default.
+  state.tokenBudget = config.tokenBudget;
 
   const saveState = async () => {
     state.updatedAt = new Date().toISOString();

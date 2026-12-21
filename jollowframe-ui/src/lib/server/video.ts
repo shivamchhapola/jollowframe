@@ -4,6 +4,7 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { BASE_DIR, CHANNELS_DIR, isValidId, resolveSafeChild } from "./paths";
 import { formatSkillsPromptBlock, loadSkillsForStage } from "./skills";
 import { callGatewayContent } from "./production";
+import { getVisualPipelineStatus } from "./visual/status";
 import { getVideoLook } from "$lib/video-looks";
 import type {
   AiCallRecord,
@@ -1918,6 +1919,15 @@ export async function getVideoStatus(
     .stat(path.join(paths.projectDir, outputFile))
     .catch(() => null);
   const base = staticBase(channelId, projectId);
+  // The automated visual pipeline writes its own deliverable under
+  // visual-pipeline/<projectId>-ttrh.mp4. When present, it is the real output
+  // (the legacy root MP4 is often a stale placeholder from an earlier compose).
+  const pipelineStatus = await getVisualPipelineStatus(channelId, projectId).catch(
+    () => null,
+  );
+  const pipelineOutput = pipelineStatus?.finalOutput?.exists
+    ? pipelineStatus.finalOutput
+    : null;
   const hasComposition = Boolean(compStat?.isFile());
   const compVersion = compStat ? Math.round(compStat.mtimeMs) : 0;
 
@@ -2028,21 +2038,35 @@ export async function getVideoStatus(
       }
     : null;
 
-  const output = outStat
-    ? {
-        exists: true,
-        fileName: outputFile,
-        url: `${base}/${outputFile}?v=${Math.round(outStat.mtimeMs)}`,
-        bytes: outStat.size,
-        updatedAt: new Date(outStat.mtimeMs).toISOString(),
-      }
-    : {
-        exists: false,
-        fileName: outputFile,
-        url: null,
-        bytes: 0,
-        updatedAt: null,
-      };
+  let output: VideoStatusPayload["output"];
+  let outputSource: VideoStatusPayload["outputSource"] = null;
+  if (pipelineOutput?.url) {
+    output = {
+      exists: true,
+      fileName: pipelineOutput.fileName || outputFile,
+      url: pipelineOutput.url,
+      bytes: pipelineOutput.bytes,
+      updatedAt: pipelineOutput.updatedAt,
+    };
+    outputSource = "visual-pipeline";
+  } else if (outStat) {
+    output = {
+      exists: true,
+      fileName: outputFile,
+      url: `${base}/${outputFile}?v=${Math.round(outStat.mtimeMs)}`,
+      bytes: outStat.size,
+      updatedAt: new Date(outStat.mtimeMs).toISOString(),
+    };
+    outputSource = "legacy-render";
+  } else {
+    output = {
+      exists: false,
+      fileName: outputFile,
+      url: null,
+      bytes: 0,
+      updatedAt: null,
+    };
+  }
 
   return {
     ok: true,
@@ -2066,6 +2090,19 @@ export async function getVideoStatus(
     check,
     render,
     output,
+    outputSource,
+    visualPipeline: pipelineStatus
+      ? {
+          hasPipeline: pipelineStatus.hasPipeline,
+          sceneCount: pipelineStatus.summary.sceneCount,
+          realMediaActualPct: pipelineStatus.summary.realMediaActualPct,
+          tokensUsed: pipelineStatus.summary.tokensUsed,
+          tokenBudget: pipelineStatus.summary.tokenBudget,
+          directorModel: pipelineStatus.summary.directorModel,
+          finalOutputUrl: pipelineStatus.finalOutputUrl,
+          finalOutputValid: pipelineStatus.finalOutput.valid,
+        }
+      : null,
     technical: manifest?.technical || null,
     allApproved,
     videoLocked: Boolean(doc?.video?.locked),
@@ -2075,11 +2112,14 @@ export async function getVideoStatus(
         timelineStat &&
         Math.round(compStat.mtimeMs) + 5 < Math.round(timelineStat.mtimeMs),
       ),
-      renderVsComposition: Boolean(
-        outStat &&
-        compStat &&
-        Math.round(outStat.mtimeMs) + 50 < Math.round(compStat.mtimeMs),
-      ),
+      renderVsComposition:
+        outputSource === "visual-pipeline"
+          ? false
+          : Boolean(
+              outStat &&
+              compStat &&
+              Math.round(outStat.mtimeMs) + 50 < Math.round(compStat.mtimeMs),
+            ),
       checkVsComposition,
       stillsVsComposition,
     },

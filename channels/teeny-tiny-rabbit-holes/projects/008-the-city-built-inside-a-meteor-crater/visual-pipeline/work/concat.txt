@@ -1,0 +1,5 @@
+file 'D:/Jollowframe/channels/teeny-tiny-rabbit-holes/projects/008-the-city-built-inside-a-meteor-crater/visual-pipeline/shots/shot-01.mp4'
+file 'D:/Jollowframe/channels/teeny-tiny-rabbit-holes/projects/008-the-city-built-inside-a-meteor-crater/visual-pipeline/shots/shot-02.mp4'
+file 'D:/Jollowframe/channels/teeny-tiny-rabbit-holes/projects/008-the-city-built-inside-a-meteor-crater/visual-pipeline/shots/shot-03.mp4'
+file 'D:/Jollowframe/channels/teeny-tiny-rabbit-holes/projects/008-the-city-built-inside-a-meteor-crater/visual-pipeline/shots/shot-04.mp4'
+file 'D:/Jollowframe/channels/teeny-tiny-rabbit-holes/projects/008-the-city-built-inside-a-meteor-crater/visual-pipeline/shots/shot-05.mp4'

@@ -1,0 +1,34 @@
+{
+  "provider": "nasa",
+  "query": "Geologists aerial view",
+  "savedAt": "2026-12-20T21:11:06.828Z",
+  "candidates": [
+    {
+      "id": "nasa:iss013e65526",
+      "provider": "nasa",
+      "title": "Earth Observations taken by the Expedition 13 crew",
+      "sourceWebsite": "https://images.nasa.gov",
+      "originalUrl": "https://images.nasa.gov/details/iss013e65526",
+      "downloadUrl": "https://images-assets.nasa.gov/image/iss013e65526/iss013e65526~thumb.jpg",
+      "creator": "JSC",
+      "license": "NASA Public Domain",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attributionRequired": true,
+      "attributionText": "\"Earth Observations taken by the Expedition 13 crew\" by JSC via NASA Image and Video Library (NASA Public Domain)",
+      "mediaType": "image",
+      "width": null,
+      "height": null,
+      "durationSec": null,
+      "searchQuery": "Geologists aerial view",
+      "description": "ISS013-E-65526 (8 Aug. 2006) --- Issaouane Dune Sea, Eastern Algeria is featured in this image photographed by an Expedition 13 crewmember on the International Space Station. This view from one of the smaller dune seas in the central Sahara shows the complex but regular patterns produced by winds in deserts where abundant sand is available. Geologists now know that dune seas (also called ergs) comprise at least three orders of dune size. In this image the largest and oldest appear here as chains oriented about 60 degrees apart, that is, one oriented almost north-south, the other southwest-nort",
+      "relevanceScore": 0,
+      "licenseEvaluation": {
+        "allowed": true,
+        "normalizedLicense": "NASA Public Domain",
+        "requiresAttribution": true,
+        "reason": "Public domain / CC0 license verified."
+      },
+      "localCachedPath": null
+    }
+  ]
+}

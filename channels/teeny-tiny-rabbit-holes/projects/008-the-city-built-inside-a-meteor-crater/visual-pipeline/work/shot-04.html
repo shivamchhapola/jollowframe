@@ -1,0 +1,140 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="3.64">
+<head><meta charset="utf-8" />
+<style>
+
+  :root {
+    --bg: #f3eee4; --surface: #fffaf0; --ink: #1b1a17;
+    --accent: #c2410c; --secondary: #1e40af;
+    --display: 'Playfair Display', Georgia, serif; --body: Inter, system-ui, sans-serif; --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--body); }
+  #root { position: absolute; inset: 0; overflow: hidden; }
+  .paper {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(620px 620px at 88% 6%, rgba(194, 65, 12, 0.14), transparent 70%),
+      radial-gradient(680px 680px at 4% 98%, rgba(30, 64, 175, 0.12), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, rgba(27, 26, 23, 0.03) 100%);
+  }
+  .dots {
+    position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(rgba(27, 26, 23, 0.16) 1.5px, transparent 1.5px);
+    background-size: 36px 36px;
+  }
+  .vignette { position: absolute; inset: 0; box-shadow: inset 0 0 180px rgba(27, 26, 23, 0.08); pointer-events: none; }
+  .head { position: absolute; left: 64px; right: 64px; top: 152px; z-index: 6; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 16px;
+    font-family: var(--mono); font-size: 27px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+  }
+  .eyebrow i { display: block; width: 46px; height: 5px; border-radius: 3px; background: var(--accent); }
+  h1 {
+    margin-top: 22px; font-family: var(--display); font-weight: 900;
+    line-height: 1.02; letter-spacing: -.028em; color: var(--ink);
+  }
+  h1 em.focal { font-style: italic; color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .chip {
+    font-family: var(--mono); font-size: 24px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; padding: 11px 18px; border-radius: 999px;
+    background: var(--surface); border: 1.5px solid rgba(27, 26, 23, 0.2); color: var(--ink);
+    white-space: nowrap;
+  }
+  .foot {
+    position: absolute; left: 64px; right: 64px; top: 1344px; height: 40px; z-index: 8;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 22px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: rgba(27, 26, 23, 0.55);
+  }
+  .foot .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 10px; vertical-align: middle; }
+  .stage { position: absolute; left: 64px; right: 64px; top: 610px; height: 700px; z-index: 3; transform-origin: 50% 50%; }
+  .bgrings { position: absolute; left: -30px; top: -10px; width: 1020px; height: 720px; z-index: 0; overflow: visible; }
+  .spin { transform-origin: 450px 350px; animation: spin 15.64s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .credit-pill {
+    position: absolute; right: 26px; top: 622px; z-index: 7;
+    font-family: var(--mono); font-size: 21px; font-weight: 600; letter-spacing: .04em;
+    padding: 9px 15px; border-radius: 999px; background: rgba(27, 26, 23, 0.72); color: #fff;
+    max-width: 720px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+.stage { top: 604px; height: 716px; }
+.cross-svg { position: absolute; left: 0; top: 14px; width: 952px; height: 700px; z-index: 2; overflow: visible; }
+.tree { animation: grow .7s cubic-bezier(.2,1.4,.4,1) both; }
+.tree:nth-of-type(2) { animation-delay: .25s; }
+.tree:nth-of-type(3) { animation-delay: .45s; }
+.tree:nth-of-type(4) { animation-delay: .65s; }
+.tree:nth-of-type(5) { animation-delay: .85s; }
+.tree:nth-of-type(6) { animation-delay: 1.05s; }
+@keyframes grow { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+.lbl { position: absolute; z-index: 5; font-family: var(--mono); font-size: 24px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); background: rgba(255, 250, 240, 0.96); border: 1.5px solid rgba(27, 26, 23, 0.2); padding: 9px 14px; border-radius: 10px; box-shadow: 0 8px 20px rgba(27, 26, 23, 0.12); white-space: nowrap; }
+.lbl.l0 { left: 4px; top: 40px; }
+.lbl.l1 { left: 350px; top: 576px; }
+.lbl.l2 { right: 4px; top: 126px; }
+.leader { position: absolute; z-index: 4; width: 4px; background: rgba(27, 26, 23, 0.35); transform-origin: 50% 0; }
+.leader.a { left: 132px; top: 96px; height: 208px; transform: rotate(-14deg); }
+.leader.b { left: 472px; top: 470px; height: 100px; transform: rotate(-6deg); }
+.leader.c { right: 148px; top: 168px; height: 120px; transform: rotate(-16deg); }
+.badge { position: absolute; left: 50%; top: -2px; transform: translateX(-50%); z-index: 5; font-family: var(--mono); font-size: 23px; font-weight: 700; letter-spacing: .14em; color: var(--accent); background: rgba(194, 65, 12, 0.1); border: 1.5px solid rgba(194, 65, 12, 0.35); padding: 8px 16px; border-radius: 999px; white-space: nowrap; }
+</style></head>
+<body>
+<main id="root">
+  <div class="paper"></div><div class="dots"></div>
+  <header class="head">
+    <div class="eyebrow"><i></i>GEOLOGICAL HIDE</div>
+    <h1 style="font-size:112px">Hidden by <em class="focal">Erosion</em></h1>
+    <div class="chips"><span class="chip">Erosion</span><span class="chip">Plants</span><span class="chip">Hidden Signs</span></div>
+  </header>
+  <section class="stage">
+    <div class="badge">WHAT THE SURFACE HIDES</div>
+    <svg class="cross-svg" viewBox="0 0 952 700" aria-hidden="true">
+      <defs>
+        <clipPath id="ground"><rect x="0" y="286" width="952" height="414" rx="18"/></clipPath>
+        <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(194, 65, 12, 0.22)"/><stop offset="1" stop-color="rgba(194, 65, 12, 0.04)"/></linearGradient>
+      </defs>
+      <path class="old-rim" d="M 78 286 C 190 286, 232 606, 470 606 C 708 606, 754 286, 870 286" fill="none" stroke="#c2410c" stroke-width="6" stroke-dasharray="16 12" opacity=".75"/>
+      <g clip-path="url(#ground)">
+        <rect x="0" y="286" width="952" height="420" fill="#fffaf0"/>
+        <rect x="0" y="286" width="952" height="100" fill="url(#soil)"/>
+        <path d="M 0 388 C 240 356, 356 470, 470 470 C 584 470, 712 356, 952 388 L 952 700 L 0 700 Z" fill="rgba(30, 64, 175, 0.14)"/>
+        <path d="M 0 486 C 260 452, 348 560, 470 560 C 592 560, 692 452, 952 486 L 952 700 L 0 700 Z" fill="rgba(27, 26, 23, 0.09)"/>
+        <path d="M 0 586 C 250 560, 360 644, 470 644 C 580 644, 700 560, 952 586 L 952 700 L 0 700 Z" fill="rgba(27, 26, 23, 0.16)"/>
+        <g stroke="rgba(27, 26, 23, 0.16)" stroke-width="2" stroke-dasharray="4 9">
+          <line x1="0" y1="340" x2="952" y2="340"/><line x1="0" y1="438" x2="952" y2="438"/><line x1="0" y1="538" x2="952" y2="538"/>
+        </g>
+      </g>
+      <path d="M 56 286 L 96 286 C 200 286, 250 462, 470 462 C 690 462, 752 286, 856 286 L 896 286" fill="none" stroke="#1b1a17" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 56 286 C 190 286, 250 462, 470 462 C 690 462, 752 286, 896 286 L 952 700 L 0 700 L 0 286 Z" fill="none" stroke="none"/>
+      <g class="tree" style="transform-origin:170px 300px"><rect x="166" y="268" width="8" height="36" rx="3" fill="#1b1a17" opacity=".8"/><path d="M 170 196 L 200 272 L 140 272 Z" fill="#c2410c"/></g><g class="tree" style="transform-origin:250px 300px"><rect x="246" y="268" width="8" height="36" rx="3" fill="#1b1a17" opacity=".8"/><path d="M 250 196 L 280 272 L 220 272 Z" fill="#1e40af"/></g><g class="tree" style="transform-origin:330px 300px"><rect x="326" y="268" width="8" height="36" rx="3" fill="#1b1a17" opacity=".8"/><path d="M 330 196 L 360 272 L 300 272 Z" fill="#c2410c"/></g><g class="tree" style="transform-origin:640px 300px"><rect x="636" y="268" width="8" height="36" rx="3" fill="#1b1a17" opacity=".8"/><path d="M 640 196 L 670 272 L 610 272 Z" fill="#1e40af"/></g><g class="tree" style="transform-origin:720px 300px"><rect x="716" y="268" width="8" height="36" rx="3" fill="#1b1a17" opacity=".8"/><path d="M 720 196 L 750 272 L 690 272 Z" fill="#c2410c"/></g><g class="tree" style="transform-origin:800px 300px"><rect x="796" y="268" width="8" height="36" rx="3" fill="#1b1a17" opacity=".8"/><path d="M 800 196 L 830 272 L 770 272 Z" fill="#1e40af"/></g>
+      <g opacity=".65" stroke="rgba(27, 26, 23, 0.5)" stroke-width="3" fill="none">
+        <path d="M 120 690 L 120 676 M 110 690 L 110 680 M 130 690 L 130 680"/>
+        <path d="M 820 688 L 820 674 M 810 688 L 810 678 M 830 688 L 830 678"/>
+      </g>
+    </svg>
+    <div class="leader a"></div><div class="leader b"></div><div class="leader c"></div>
+    <div class="lbl l0">Impact Layer</div>
+    <div class="lbl l1">Surface Layer</div>
+    <div class="lbl l2">Vegetation Cover</div>
+  </section>
+  <footer class="foot"><span><span class="dot"></span>Teeny Tiny Rabbit Holes</span><span>CROSS-SECTION DIAGRAM</span></footer>
+  <div class="vignette"></div>
+</main>
+<script>
+  const D = 3.64;
+  gm.timeline('#root')
+    .to('.stage', { scale: 1.03, duration: D, ease: 'sine.inOut' }, 0)
+    .from('.eyebrow', { opacity: 0, y: 16, duration: .5, ease: 'expo.out' }, 0)
+    .from('h1', { opacity: 0, y: 44, filter: 'blur(8px)', duration: .7, ease: 'expo.out' }, .08)
+    .from('.chip', { opacity: 0, y: 16, stagger: .07, duration: .45, ease: 'back.out(1.4)' }, .32)
+    .from('.badge', { opacity: 0, y: -12, duration: .5, ease: 'expo.out' }, .35)
+    .from('.cross-svg', { opacity: 0, y: 26, duration: .7, ease: 'expo.out' }, .3)
+    .from('.old-rim', { draw: 0, duration: 1.1, ease: 'power2.inOut' }, .7)
+    .from('.lbl.l0', { opacity: 0, y: 14, scale: .92, duration: .5, ease: 'back.out(1.5)' }, 1.1)
+    .from('.lbl.l1', { opacity: 0, y: 14, scale: .92, duration: .5, ease: 'back.out(1.5)' }, 1.45)
+    .from('.lbl.l2', { opacity: 0, y: 14, scale: .92, duration: .5, ease: 'back.out(1.5)' }, 1.8)
+    .from('.leader', { opacity: 0, scaleY: 0, stagger: .18, duration: .45, ease: 'expo.out' }, 1.15)
+    .from('.foot', { opacity: 0, duration: .5 }, 1.2);
+</script>
+</body></html>

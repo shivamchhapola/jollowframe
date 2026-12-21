@@ -1,0 +1,19 @@
+{
+  "shotId": "shot-03",
+  "templateId": "map_location_markers",
+  "duration": 5.68,
+  "title": "Middlesboro, Kentucky",
+  "eyebrow": "Impact Mechanics",
+  "label": "Illustrative visualization",
+  "accentHex": "#c2410c",
+  "secondaryHex": "#1e40af",
+  "bgHex": "#f3eee4",
+  "inkHex": "#1b1a17",
+  "params": {
+    "title": "Impact Mechanics",
+    "focalWord": "velocity",
+    "onScreenText": "Middlesboro, Kentucky",
+    "narrationText": "Across the Atlantic, there’s Middlesboro. Kentucky’s only city built inside a verified crater.",
+    "isIllustrative": true
+  }
+}

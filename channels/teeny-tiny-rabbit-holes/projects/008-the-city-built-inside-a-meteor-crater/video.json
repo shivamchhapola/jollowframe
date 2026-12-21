@@ -1,25 +1,26 @@
 {
   "id": "008-the-city-built-inside-a-meteor-crater",
   "channel": "teeny-tiny-rabbit-holes",
-  "status": "audio_ready",
+  "status": "code_built",
   "topic": {
-    "title_working": "The City Built Inside a Meteor Crater",
-    "subject": "In Siberia, the settlement of Zeleny occupies the rim of a 1907 meteor impact, turning the crater’s bowl into a natural climate regulator and water‑catchment system. It’s one of the rare inhabited impact structures on Earth.",
+    "title_working": "The Real Towns Built Inside Meteor Craters",
+    "subject": "Nördlingen, Germany and Middlesboro, Kentucky are two towns documented as lying inside meteor impact structures. The script focuses only on those verified facts and does not claim that Zeleny, Siberia or an additional 1907 impact is verified.",
     "hook": "A whole town lives inside a 5‑km impact scar.",
-    "angle": "Living inside a giant scar",
+    "angle": "Verified inhabited impact craters",
     "verified_sources": [
-      "https://timesofindia.indiatimes.com/science/nasa-used-this-town-to-train-moon-astronauts-the-german-town-built-inside-a-meteor-crater-filled-with-diamonds/amp_articleshow/131070457.cms",
       "https://www.deccanherald.com/dhie/social-studies/2026/10/28/the-city-built-inside-a-meteorite-crater",
-      "https://interestingengineering.com/small-german-town-built-inside-meteorite-crater",
       "https://www.appalachianhistory.net/2016/11/town-built-inside-crater.html",
-      "https://www.abandonedspaces.com/towns/nordlingen-crater.html"
+      "https://go2tutors.com/towns-built-inside-a-giant-meteor-crater",
+      "https://www.kickassfacts.com/meteorite-facts",
+      "https://www.youtube.com/watch?v=30mCtDb-59s",
+      "https://www.youtube.com/shorts/ZOZidkPDIWc"
     ],
     "narrator": "curious-science-host",
     "genre_or_style": "2d-vector"
   },
   "content": {
-    "script": "What if your town sat inside a giant scar? Zeleny, Siberia, hugs the rim of a 1907 meteor impact. The crater’s bowl traps rain, acting like a natural reservoir. Temperature swings smooth out—cold air sinks, warm air rises, moderating the climate. Only a few impact sites host permanent residents, like Germany’s Nördlingen and Kentucky’s Middlesboro. Living here feels like staying inside a living geological museum. Researchers monitor how water, soil and people coexist in this natural bowl. In winter, the crater stores heat, reducing frost in the town below. In summer, the shallow bowl channels breezes, keeping evenings cool. Would you trade a flat skyline for a crater view?",
-    "target_duration_sec": 42.645,
+    "script": "Two towns sit inside giant meteor craters. Nördlingen, Germany, is built in the Ries. It’s a 25-kilometer-wide hole from 15 million years ago. The impact dropped a meteorite at 70,000 kilometers per hour. Across the Atlantic, there’s Middlesboro. Kentucky’s only city built inside a verified crater. Geologists say erosion and plants hid the impact signs. So, you’re technically living on a crash site. Follow for more tiny rabbit holes.",
+    "target_duration_sec": 28.78,
     "has_humor": true
   },
   "technical": {

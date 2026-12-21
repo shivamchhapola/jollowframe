@@ -301,15 +301,18 @@ export async function getStudioQueue(): Promise<StudioQueueItem[]> {
 			const manifest = await fs.readJson(path.join(projectDir, 'video.json')).catch(() => null);
 			if (!manifest) continue;
 
-			const [prod, rootFiles, assetFiles] = await Promise.all([
+			const [prod, rootFiles, assetFiles, pipelineFiles] = await Promise.all([
 				fs.readJson(path.join(projectDir, 'production.json')).catch(() => null) as Promise<ProductionDocument | null>,
 				fs.readdir(projectDir).catch(() => []),
-				fs.readdir(path.join(projectDir, 'assets')).catch(() => [])
+				fs.readdir(path.join(projectDir, 'assets')).catch(() => []),
+				fs.readdir(path.join(projectDir, 'visual-pipeline')).catch(() => [])
 			]);
 
 			const hasAudio = assetFiles.some((f) => /^narration\.(mp3|wav|m4a)$/i.test(f));
 			const hasVideo =
-				rootFiles.some((f) => f.endsWith('.mp4')) || assetFiles.some((f) => f.endsWith('.mp4'));
+				rootFiles.some((f) => f.endsWith('.mp4')) ||
+				assetFiles.some((f) => f.endsWith('.mp4')) ||
+				pipelineFiles.some((f) => f.endsWith('.mp4'));
 			const hasThumbnail = Boolean(findProjectThumbnailFile(assetFiles, p.name) || manifest.upload?.youtube_thumbnail_url);
 
 			const lines = Array.isArray(prod?.narration?.lines) ? prod!.narration.lines : [];
@@ -361,12 +364,13 @@ export async function loadOrCreateProductionDoc(channelId: string, projectId: st
 	const paths = projectPaths(channelId, projectId);
 	if (!paths) return null;
 
-	const [manifest, channelJson, existingProd, assetFiles, rootFiles] = await Promise.all([
+	const [manifest, channelJson, existingProd, assetFiles, rootFiles, pipelineFiles] = await Promise.all([
 		fs.readJson(paths.manifestJson).catch(() => null),
 		fs.readJson(paths.channelJson).catch(() => null),
 		fs.readJson(paths.productionJson).catch(() => null) as Promise<ProductionDocument | null>,
 		fs.readdir(paths.assetsDir).catch(() => []),
-		fs.readdir(paths.projectDir).catch(() => [])
+		fs.readdir(paths.projectDir).catch(() => []),
+		fs.readdir(path.join(paths.projectDir, 'visual-pipeline')).catch(() => [])
 	]);
 
 	if (!manifest) return null;
@@ -458,7 +462,9 @@ export async function loadOrCreateProductionDoc(channelId: string, projectId: st
 
 	const hasAudio = assetFiles.some((f) => /^narration\.(mp3|wav|m4a)$/i.test(f));
 	const hasVideo =
-		rootFiles.some((f) => f.endsWith('.mp4')) || assetFiles.some((f) => f.endsWith('.mp4'));
+		rootFiles.some((f) => f.endsWith('.mp4')) ||
+		assetFiles.some((f) => f.endsWith('.mp4')) ||
+		pipelineFiles.some((f) => f.endsWith('.mp4'));
 	const thumbFile = findProjectThumbnailFile(assetFiles, projectId);
 
 	return {
@@ -943,7 +949,7 @@ export async function generateNarrationStage(
 		loaded.channel.narratorTone ? `Channel voice tone: ${loaded.channel.narratorTone}.` : '',
 		`Strict anti-slop rules: NEVER use delve, tapestry, testament, realm, embark, beacon, seamless, game-changer, unleash, unlock, elevate, "Did you know", "Hey guys", "In this video", "Here's the thing", "Let that sink in", or AI names Priya/Marcus/Lena/Elara/Acme.`,
 		doc.brief.format === 'facts_explainer'
-			? `STRICT FACT RULE: Do NOT invent statistics, species names, towns, or studies. Use ONLY claims supported by the provided brief or verified research snippets. If a claim in the user's subject looks suspicious or unsupported, flag it inside factChecks with status "caution" or "needs_check" instead of embellishing it.`
+			? `STRICT FACT RULE: Do NOT invent statistics, species names, towns, places, dates, studies or causal mechanisms. Use ONLY claims supported by the provided brief or attached verified research snippets. If the specific place/person/date/mechanism is not explicitly supported, mark it caution/needs_check and do not present it as established fact. Never infer Zeleny from Nördlingen or Middlesboro. Never infer a 1907 impact, crater climate, or water-catchment mechanism from unrelated crater footage. If evidence conflicts with the subject, describe the documented place(s) rather than preserving the premise.`
 			: `SERIALIZED RULE: Play dread straight so comedy hits harder. End with TWO equally disastrous, funny viewer vote choices A and B.`,
 		skillsBlock ? `Active engine skills:\n\n${skillsBlock}` : '',
 		`Respond with ONLY a valid JSON object (no markdown commentary outside JSON).`

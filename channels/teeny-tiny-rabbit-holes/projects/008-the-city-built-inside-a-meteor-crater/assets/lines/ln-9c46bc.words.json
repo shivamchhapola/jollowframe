@@ -1,0 +1,32 @@
+[
+  {
+    "word": "Follow",
+    "start": 0.07,
+    "end": 0.19
+  },
+  {
+    "word": "for",
+    "start": 0.19,
+    "end": 0.41
+  },
+  {
+    "word": "more",
+    "start": 0.41,
+    "end": 0.53
+  },
+  {
+    "word": "tiny",
+    "start": 0.53,
+    "end": 0.73
+  },
+  {
+    "word": "rabbit",
+    "start": 0.73,
+    "end": 0.97
+  },
+  {
+    "word": "holes",
+    "start": 0.97,
+    "end": 1.17
+  }
+]

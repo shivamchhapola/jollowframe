@@ -1,0 +1,34 @@
+{
+  "provider": "wikimedia",
+  "query": "Middlesboro Kentucky aerial photograph",
+  "savedAt": "2026-12-20T21:10:52.726Z",
+  "candidates": [
+    {
+      "id": "wikimedia:6719940",
+      "provider": "wikimedia",
+      "title": "Middlesboro",
+      "sourceWebsite": "https://commons.wikimedia.org",
+      "originalUrl": "https://commons.wikimedia.org/wiki/File:Middlesboro.JPG",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Middlesboro.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "creator": "5kings 123",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionRequired": true,
+      "attributionText": "\"Middlesboro\" by 5kings 123 via Wikimedia Commons (CC BY-SA 3.0)",
+      "mediaType": "image",
+      "width": 1600,
+      "height": 1067,
+      "durationSec": null,
+      "searchQuery": "Middlesboro Kentucky aerial photograph",
+      "description": "Aerial view of Middlesboro Kentucky by Michael W. King",
+      "relevanceScore": 0,
+      "licenseEvaluation": {
+        "allowed": true,
+        "normalizedLicense": "CC BY-SA 3.0",
+        "requiresAttribution": true,
+        "reason": "Creative Commons license permitted by policy."
+      },
+      "localCachedPath": null
+    }
+  ]
+}

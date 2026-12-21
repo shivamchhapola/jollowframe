@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "projectId": "008-the-city-built-inside-a-meteor-crater",
+  "channelId": "teeny-tiny-rabbit-holes",
+  "generatedAt": "2026-12-21T08:12:56.223Z",
+  "basedOnTimelineHash": "e4551927ffec",
+  "overallDirection": "A high-contrast editorial vector style that blends clean cartographic zooms with bold typographic data cards, using a warm cream background and deep ink accents to make the geological scale feel intimate and punchy.",
+  "shots": [
+    {
+      "sceneId": 1,
+      "kind": "diagram",
+      "motif": "map-route",
+      "headline": "Towns Inside Meteor Craters",
+      "eyebrow": "IMPACT ZONES",
+      "subline": "Nördlingen, Germany",
+      "focalWord": "Craters",
+      "chips": [
+        "Nördlingen, Germany",
+        "Ries Crater",
+        "Two Towns"
+      ],
+      "metrics": [],
+      "annotations": [
+        "Europe Map",
+        "Ries Crater Outline",
+        "Nördlingen Pin"
+      ],
+      "places": [
+        {
+          "name": "Nördlingen",
+          "lat": 48.85,
+          "lon": 10.49
+        }
+      ],
+      "subject": "A stylized map of Europe zooming into the Ries crater region.",
+      "artNote": "Fast zoom from a flat vector Europe map to the Ries crater, highlighting Nördlingen with a pulsing accent dot.",
+      "searchQueries": [],
+      "mustShow": "A ground-level view of the historic town of Nördlingen, showing its old town buildings, church or market square.",
+      "mustAvoid": [
+        "satellite view",
+        "aerial view",
+        "false-color",
+        "map",
+        "logo",
+        "text overlay"
+      ],
+      "illustrationBrief": "Start with a minimalist vector map of Europe in surface color. A circular crater outline in secondary blue expands around Nördlingen. The camera zooms rapidly into the crater, leaving a motion trail. The town name appears in bold display font at the center."
+    },
+    {
+      "sceneId": 2,
+      "kind": "diagram",
+      "motif": "stat-cards",
+      "headline": "25km Wide, 15 Million Years",
+      "eyebrow": "RIES CRATER",
+      "subline": "70,000 km/h Impact",
+      "focalWord": "Wide",
+      "chips": [
+        "25 km wide",
+        "15 million years",
+        "70,000 km/h"
+      ],
+      "metrics": [
+        {
+          "value": "25 km",
+          "label": "Crater Width"
+        },
+        {
+          "value": "15 million",
+          "label": "Years Ago"
+        },
+        {
+          "value": "70,000 km/h",
+          "label": "Impact Speed"
+        }
+      ],
+      "annotations": [
+        "Crater Diameter",
+        "Age",
+        "Velocity"
+      ],
+      "places": [],
+      "subject": "Animated data cards displaying the scale and speed of the Ries impact.",
+      "artNote": "Three large stat cards slide in sequentially with a subtle parallax effect, using mono font for numbers and display font for labels.",
+      "searchQueries": [],
+      "mustShow": "",
+      "mustAvoid": [
+        "satellite view",
+        "aerial view",
+        "false-color",
+        "map",
+        "logo",
+        "text overlay"
+      ],
+      "illustrationBrief": "A clean layout with three distinct cards. The first card shows a circular icon with '25 km' in large bold text. The second shows a clock icon with '15 million'. The third shows a speedometer icon with '70,000 km/h'. Each card animates in with a slight bounce, emphasizing the magnitude of the numbers."
+    },
+    {
+      "sceneId": 3,
+      "kind": "photo",
+      "motif": "title-card",
+      "headline": "Middlesboro, Kentucky",
+      "eyebrow": "ACROSS THE ATLANTIC",
+      "subline": "Only US city in a crater",
+      "focalWord": "Middlesboro",
+      "chips": [
+        "Middlesboro, Kentucky",
+        "Verified Crater",
+        "Only City"
+      ],
+      "metrics": [],
+      "annotations": [
+        "Downtown View",
+        "Kentucky"
+      ],
+      "places": [
+        {
+          "name": "Middlesboro",
+          "lat": 36.61,
+          "lon": -83.72
+        }
+      ],
+      "subject": "A ground-level view of Middlesboro, Kentucky, showing its urban landscape.",
+      "artNote": "High-quality documentary photograph with a slight warm grade to match the palette, overlaid with a subtle vector border.",
+      "searchQueries": [
+        "Middlesboro Kentucky downtown",
+        "Middlesboro Kentucky main street",
+        "Middlesboro Kentucky city view"
+      ],
+      "mustShow": "Ground-level view of Middlesboro, Kentucky, including recognizable buildings or street scenes.",
+      "mustAvoid": [
+        "satellite view",
+        "aerial view",
+        "false-color",
+        "map",
+        "diagram",
+        "logo",
+        "old postcard",
+        "text overlay"
+      ],
+      "illustrationBrief": "Across the Atlantic"
+    },
+    {
+      "sceneId": 4,
+      "kind": "diagram",
+      "motif": "erosion-layers",
+      "headline": "Hidden by Erosion",
+      "eyebrow": "GEOLOGICAL HIDE",
+      "subline": "Plants hid the impact signs",
+      "focalWord": "Erosion",
+      "chips": [
+        "Erosion",
+        "Plants",
+        "Hidden Signs"
+      ],
+      "metrics": [],
+      "annotations": [
+        "Surface Layer",
+        "Impact Layer",
+        "Vegetation Cover"
+      ],
+      "places": [],
+      "subject": "A cross-section diagram showing how erosion and vegetation mask the impact structure.",
+      "artNote": "A layered cross-section where the top layer (soil/plants) slides over the underlying impact rock, visually 'hiding' the crater shape.",
+      "searchQueries": [],
+      "mustShow": "",
+      "mustAvoid": [
+        "satellite view",
+        "aerial view",
+        "false-color",
+        "map",
+        "logo",
+        "text overlay"
+      ],
+      "illustrationBrief": "A vertical cross-section of the ground. The bottom layer is dark rock with a distinct impact shape. The middle layer is lighter soil. The top layer is green vegetation. Animation shows the vegetation layer growing and the soil layer settling, obscuring the impact shape below. Text labels point to each layer."
+    },
+    {
+      "sceneId": 5,
+      "kind": "illustration",
+      "motif": "split-comparison",
+      "headline": "Living on a Crash Site",
+      "eyebrow": "FINAL VERDICT",
+      "subline": "Follow for more tiny rabbit holes",
+      "focalWord": "Crash",
+      "chips": [
+        "Nördlingen",
+        "Middlesboro",
+        "Follow For More"
+      ],
+      "metrics": [],
+      "annotations": [
+        "Nördlingen",
+        "Middlesboro",
+        "CTA"
+      ],
+      "places": [
+        {
+          "name": "Nördlingen",
+          "lat": 48.85,
+          "lon": 10.49
+        },
+        {
+          "name": "Middlesboro",
+          "lat": 36.61,
+          "lon": -83.72
+        }
+      ],
+      "subject": "A split-screen comparison of the two towns with a call-to-action.",
+      "artNote": "Two vector icons representing the towns side-by-side, with a bold 'Follow' button animating in at the bottom.",
+      "searchQueries": [],
+      "mustShow": "",
+      "mustAvoid": [
+        "satellite view",
+        "aerial view",
+        "false-color",
+        "map",
+        "logo",
+        "text overlay"
+      ],
+      "illustrationBrief": "A vertical split screen. Left side: a stylized vector icon of Nördlingen's church spire. Right side: a stylized vector icon of Middlesboro's downtown skyline. Both icons have a subtle glow. At the bottom, a large button with the text 'Follow for more' pulses gently. The background is the cream palette color with a fain"
+    }
+  ],
+  "tokenUsage": [
+    {
+      "stage": "visual_director.plan",
+      "promptTokens": 2617,
+      "completionTokens": 1875,
+      "totalTokens": 4492,
+      "model": "qwen/qwen3.8-27b",
+      "cached": false,
+      "at": "2026-12-21T08:12:56.221Z"
+    }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "usedFallback": false
+}

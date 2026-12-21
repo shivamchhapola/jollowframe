@@ -66,9 +66,9 @@
 	let message = $state<{ ok: boolean; text: string } | null>(null);
 	let quality = $state('standard');
 	let extraPrompt = $state('');
-	let visualStatus = $state<any>(null);
+	let pipeline = $state<any>(null);
+	let pipelineLoading = $state(false);
 	let visualError = $state<string | null>(null);
-	let visualOverride = $state(false);
 
 	let pollTimer: ReturnType<typeof setTimeout> | null = null;
 	let lastKey = '';
@@ -312,13 +312,31 @@
 		}
 	}
 
+	async function loadPipeline(silent = true) {
+		if (!channelId || !projectId) return;
+		if (!silent) pipelineLoading = true;
+		try {
+			const res = await fetch(api('/pipeline'));
+			const data = await res.json().catch(() => null);
+			if (data && typeof data === 'object' && (res.ok || data.ok === false)) {
+				pipeline = data;
+			}
+		} catch {
+			/* pipeline panel simply stays empty until Generate is clicked */
+		} finally {
+			if (!silent) pipelineLoading = false;
+		}
+	}
+
 	$effect(() => {
 		const key = projectKey;
 		if (!channelId || !projectId || key === lastKey) return;
 		lastKey = key;
 		status = null;
+		pipeline = null;
 		message = null;
 		loadError = null;
+		visualError = null;
 		loading = true;
 		busy = null;
 		refreshingSceneId = null;
@@ -327,6 +345,7 @@
 		void loadStatus(false).finally(() => {
 			loading = false;
 		});
+		void loadPipeline(false);
 	});
 
 	onDestroy(() => {
@@ -346,7 +365,7 @@
 		return { destroy: () => ro.disconnect() };
 	}
 
-	async function handleVisualPipeline() {
+	async function handleVisualPipeline(forceBlueprint = false) {
 		if (busy) return;
 		busy = 'visual';
 		visualError = null;
@@ -355,23 +374,42 @@
 			const res = await fetch(`/api/studio/${encodeURIComponent(channelId)}/${encodeURIComponent(projectId)}/visual`, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ overrideFactGate: visualOverride })
+				body: JSON.stringify({ forceBlueprint })
 			});
 			const data = await res.json().catch(() => ({}));
-			visualStatus = data;
+			if (data && (data.factGate || data.summary || data.scenes || data.state)) {
+				pipeline = { ...(pipeline || {}), ...data };
+			}
 			if (!res.ok || !data.ok) {
 				visualError = String(data.factGate?.summary || data.error || 'Visual pipeline failed.');
 				message = { ok: false, text: visualError };
 			} else {
-				message = { ok: true, text: 'Visual pipeline complete. 1080×1920 final MP4 and attribution manifest generated.' };
-				onVideoChanged?.({ hasVideo: true, status: 'rendered' });
+				const parts = [
+					`${data.scenes?.length || data.summary?.sceneCount || 0} scenes`,
+					data.summary ? `${data.summary.realMediaActualPct}% real media` : '',
+					data.summary ? `${data.summary.tokensUsed}/${data.summary.tokenBudget} tokens` : ''
+				].filter(Boolean);
+				message = {
+					ok: true,
+					text: `Visual pipeline complete${parts.length ? ` (${parts.join(' · ')})` : ''}. 1080×1920 final MP4 and attribution manifest generated.`
+				};
+				onVideoChanged?.({ hasVideo: Boolean(data.finalOutputUrl), status: data.state?.finalOutputValid ? 'rendered' : undefined });
+				void loadStatus(true);
 			}
 		} catch (err) {
 			visualError = err instanceof Error ? err.message : 'Visual pipeline request failed.';
 			message = { ok: false, text: visualError };
 		} finally {
 			busy = null;
+			void loadPipeline(true);
 		}
+	}
+
+	function kindLabel(kind: string | undefined): string {
+		if (kind === 'photo') return 'Verified photo';
+		if (kind === 'illustration') return 'Illustration';
+		if (kind === 'diagram') return 'Motion graphic';
+		return kind || 'Scene';
 	}
 
 	async function handleCompose() {
@@ -643,7 +681,9 @@
 				{#if staleRender}
 					<Badge variant="warning">MP4 stale</Badge>
 				{:else if hasOutput}
-					<Badge variant="success">MP4 rendered</Badge>
+					<Badge variant="success">
+						{status?.outputSource === 'visual-pipeline' ? 'Pipeline MP4' : 'MP4 rendered'}
+					</Badge>
 				{:else if hasComposition}
 					<Badge variant="info">Composition authored</Badge>
 				{/if}
@@ -734,65 +774,273 @@
 
 		<!-- Automated visual production pipeline -->
 		<div class="rounded-xl border border-border bg-card p-4">
-			<div class="mb-3 flex items-start justify-between gap-3">
-				<div>
+			<div class="mb-3 flex flex-wrap items-start justify-between gap-3">
+				<div class="min-w-0">
 					<h3 class="flex items-center gap-2 text-sm font-semibold">
 						<Camera size={14} aria-hidden="true" />
-						Teeny Tiny Visual Production
-						<RunKindBadge kind="local" label="Headless · no HTML authoring" />
+						Automated Visual Production
+						<RunKindBadge kind="local" label="LLM Director · Verified Photos · GiveMotion" />
 					</h3>
 					<p class="mt-0.5 max-w-2xl text-[11px] text-muted-foreground">
-						Uses the locked timeline and existing audio, validates factual claims, researches licensed media,
-						renders reusable FFmpeg/Givemotion/Manim shots, and produces the final 1080×1920 MP4 automatically.
+						Uses the locked timeline and existing audio, validates factual claims, has an LLM visual director plan
+						each scene, researches licensed photos (vision-verified; topical matches allowed), fills every other
+						scene with a designed GiveMotion motion graphic, and renders the final 1080×1920 MP4 automatically.
 					</p>
 				</div>
-				<label class="flex max-w-[280px] items-start gap-2 text-[11px] text-amber-700 dark:text-amber-300">
-					<input
-						type="checkbox"
-						bind:checked={visualOverride}
-						disabled={busy !== null || renderRunning}
-						class="mt-0.5"
-					/>
-					<span><strong>Visual-test override</strong> — render unverified claims as test visuals only.</span>
-				</label>
-				<Button
-					variant="default"
-					size="sm"
-					disabled={busy !== null || renderRunning || !hasAudio}
-					onclick={handleVisualPipeline}
-				>
-					{#if busy === 'visual'}
-						<Spinner class="size-3.5" />
-						Generating visuals…
-					{:else}
-						<Sparkles data-icon="inline-start" aria-hidden="true" />
-						Generate Visual Production
+				<div class="flex shrink-0 flex-wrap items-center gap-2">
+					{#if pipeline?.hasPipeline}
+						<Button
+							variant="outline"
+							size="sm"
+							disabled={busy !== null || renderRunning || !hasAudio}
+							onclick={() => handleVisualPipeline(true)}
+							title="Re-run the LLM visual director and rebuild the blueprint"
+						>
+							<RefreshCw data-icon="inline-start" aria-hidden="true" />
+							Rebuild Plan
+						</Button>
 					{/if}
-				</Button>
+					<Button
+						variant="default"
+						size="sm"
+						disabled={busy !== null || renderRunning || !hasAudio}
+						onclick={() => handleVisualPipeline(false)}
+					>
+						{#if busy === 'visual'}
+							<Spinner class="size-3.5" />
+							Generating visuals…
+						{:else}
+							<Sparkles data-icon="inline-start" aria-hidden="true" />
+							{pipeline?.hasPipeline ? 'Regenerate Visual Production' : 'Generate Visual Production'}
+						{/if}
+					</Button>
+				</div>
 			</div>
-			{#if visualStatus?.factGate && !visualStatus.factGate.passed}
-				<Alert variant="warning" class="text-xs">
-					<strong>Visual generation blocked by factual validation.</strong>
-					<span class="ml-1">{visualStatus.factGate.summary}</span>
-				</Alert>
-			{:else if visualStatus?.finalOutput}
-				<Alert variant="success" class="text-xs">
-					Final MP4: <code class="font-mono">{visualStatus.finalOutput}</code>
-				</Alert>
+
+			{#if pipelineLoading && !pipeline}
+				<div class="flex items-center gap-2 text-xs text-muted-foreground">
+					<Spinner class="size-3.5" /> Loading existing visual pipeline…
+				</div>
 			{/if}
-			{#if visualStatus?.finalOutputUrl}
-				<!-- svelte-ignore a11y_media_has_caption (captions are burned into the final MP4) -->
+
+			{#if pipeline?.factGate}
+				{#if pipeline.factGate.passed}
+					<Alert variant="success" class="text-xs">
+						<strong>Factual gate passed</strong> — {pipeline.factGate.verifiedCount}/{pipeline.factGate.totalClaims} claims verified.
+					</Alert>
+				{:else}
+					<Alert variant="warning" class="text-xs">
+						<strong>Visual generation blocked by factual validation.</strong>
+						<span class="ml-1">{pipeline.factGate.summary}</span>
+					</Alert>
+				{/if}
+			{/if}
+
+			{#if pipeline?.hasPipeline && pipeline?.summary}
+				<div class="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
+					<Badge variant="outline">{pipeline.summary.sceneCount} scenes</Badge>
+					<Badge variant="muted">
+						{Number(pipeline.summary.totalDurationSec || 0).toFixed(2)}s · {pipeline.summary.width}×{pipeline.summary.height} · {pipeline.summary.fps}fps
+					</Badge>
+					<Badge variant="muted">
+						{pipeline.summary.realMediaActualPct}% real media (target {pipeline.summary.realMediaTargetPct}%)
+					</Badge>
+					<Badge variant={pipeline.summary.tokensUsed <= pipeline.summary.tokenBudget ? 'success' : 'warning'}>
+						{pipeline.summary.tokensUsed}/{pipeline.summary.tokenBudget} tokens
+					</Badge>
+					{#if pipeline.summary.directorModel}
+						<Badge variant="muted">
+							director: {pipeline.summary.directorModel}{pipeline.summary.directorUsedFallback ? ' (fallback)' : ''}
+						</Badge>
+					{/if}
+					{#if pipeline.state?.finalOutputValid}
+						<Badge variant="success">Final MP4 valid</Badge>
+					{/if}
+				</div>
+				{#if pipeline.summary.overallDirection}
+					<p class="mt-2 text-xs italic text-muted-foreground">“{pipeline.summary.overallDirection}”</p>
+				{/if}
+				{#if pipeline.summary.lastError}
+					<Alert variant="destructive" class="mt-2 text-xs">{pipeline.summary.lastError}</Alert>
+				{/if}
+			{/if}
+
+			{#if pipeline?.finalOutputUrl}
 				<div class="mt-3 overflow-hidden rounded-lg border border-border bg-black">
+					<!-- svelte-ignore a11y_media_has_caption (captions are burned into the final MP4) -->
 					<video
 						controls
 						preload="metadata"
-						src={visualStatus.finalOutputUrl}
+						playsinline
+						src={pipeline.finalOutputUrl}
 						class="mx-auto aspect-[9/16] max-h-[480px] w-full object-contain"
 					></video>
 				</div>
+				<div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
+					<span>
+						Final MP4: <code class="font-mono">{pipeline.finalOutput?.fileName || pipeline.finalOutputPath || 'final.mp4'}</code>
+						{#if pipeline.finalOutput?.bytes} · {formatBytes(pipeline.finalOutput.bytes)}{/if}
+						{#if pipeline.finalOutput?.updatedAt} · {fmtDate(pipeline.finalOutput.updatedAt)}{/if}
+					</span>
+					<span class="flex gap-2">
+						<Button variant="outline" size="sm" href={pipeline.finalOutputUrl} target="_blank" rel="noopener">
+							<ExternalLink data-icon="inline-start" aria-hidden="true" /> Open
+						</Button>
+						<Button
+							variant="outline"
+							size="sm"
+							href={pipeline.finalOutputUrl}
+							download={pipeline.finalOutput?.fileName || 'final.mp4'}
+						>
+							<Download data-icon="inline-start" aria-hidden="true" /> Download
+						</Button>
+					</span>
+				</div>
 			{/if}
+
+			{#if pipeline?.scenes?.length}
+				<div class="mt-4">
+					<h4 class="mb-2 text-xs font-semibold">Scenes &amp; Stills ({pipeline.scenes.length})</h4>
+					<div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+						{#each pipeline.scenes as scene}
+							<div class="flex flex-col overflow-hidden rounded-lg border border-border bg-background/50">
+								<div class="relative aspect-[9/16] w-full overflow-hidden bg-muted">
+									{#if scene.stillUrl}
+										<img
+											src={scene.stillUrl}
+											alt={scene.headline || scene.shotId}
+											class="h-full w-full object-cover"
+											loading="lazy"
+										/>
+									{:else}
+										<div class="flex h-full items-center justify-center text-[11px] text-muted-foreground">
+											{scene.status === 'rendered' ? 'Still extracting…' : 'Not rendered yet'}
+										</div>
+									{/if}
+									<div class="absolute left-2 top-2 flex flex-wrap gap-1">
+										<Badge variant={scene.isRealMedia ? 'success' : 'muted'}>{kindLabel(scene.kind)}</Badge>
+									</div>
+									{#if scene.rendererUsed || scene.rendererRequested}
+										<div class="absolute right-2 top-2">
+											<Badge variant="outline">{scene.rendererUsed || scene.rendererRequested}</Badge>
+										</div>
+									{/if}
+								</div>
+								<div class="flex flex-1 flex-col gap-1.5 p-2.5 text-[11px]">
+									<div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
+										<span>{scene.shotId} · {scene.motif}</span>
+										<span>{fmtTime(scene.startSec)}–{fmtTime(scene.endSec)}</span>
+									</div>
+									{#if scene.eyebrow}
+										<div class="font-mono text-[10px] uppercase tracking-wide text-primary">{scene.eyebrow}</div>
+									{/if}
+									<div class="text-sm font-semibold leading-snug">{scene.headline}</div>
+									{#if scene.chips?.length}
+										<div class="flex flex-wrap gap-1">
+											{#each scene.chips as chip}
+												<span class="rounded-full border border-border px-1.5 py-0.5 text-[10px]">{chip}</span>
+											{/each}
+										</div>
+									{/if}
+									{#if scene.narration}
+										<p class="text-[11px] italic text-muted-foreground">“{scene.narration}”</p>
+									{/if}
+									{#if scene.artNote}
+										<p class="text-[11px] text-muted-foreground">
+											<strong class="font-medium text-foreground">Direction:</strong> {scene.artNote}
+										</p>
+									{/if}
+									{#if scene.asset}
+										<div class="mt-1 rounded-md border border-border bg-card p-2 text-[10px] leading-relaxed">
+											<div class="font-medium text-foreground">{scene.asset.title}</div>
+											<div class="text-muted-foreground">
+												{scene.asset.creator || 'Unknown creator'} · {scene.asset.license} · {scene.asset.provider}
+											</div>
+											{#if scene.asset.attributionText}
+												<div class="text-muted-foreground">{scene.asset.attributionText}</div>
+											{/if}
+											{#if scene.asset.verification}
+												<div class="mt-0.5 text-muted-foreground">
+													Vision score {scene.asset.verification.score}
+													{#if scene.asset.verification.matchLevel}
+														· {scene.asset.verification.matchLevel} match
+													{/if}
+													· {scene.asset.verification.modelUsed || 'vision model'}
+												</div>
+											{/if}
+											{#if scene.asset.originalUrl}
+												<a
+													href={scene.asset.originalUrl}
+													target="_blank"
+													rel="noopener"
+													class="text-primary underline-offset-2 hover:underline"
+												>
+													Source
+												</a>
+											{/if}
+										</div>
+									{:else if !scene.isRealMedia}
+										<div class="mt-1 rounded-md border border-dashed border-border p-2 text-[10px] text-muted-foreground">
+											Designed GiveMotion scene — {scene.visualDescription || scene.illustrationBrief || scene.motif}
+										</div>
+									{/if}
+									<div class="mt-auto flex items-center justify-between gap-2 pt-1 text-[10px] text-muted-foreground">
+										<span>status: {scene.status}{scene.attempts > 1 ? ` (${scene.attempts} attempts)` : ''}</span>
+										{#if scene.videoUrl}
+											<a href={scene.videoUrl} target="_blank" rel="noopener" class="underline-offset-2 hover:underline">
+												Shot MP4 ↗
+											</a>
+										{/if}
+									</div>
+									{#if scene.lastError}
+										<div class="text-[10px] text-destructive">{scene.lastError}</div>
+									{/if}
+								</div>
+							</div>
+						{/each}
+					</div>
+				</div>
+			{/if}
+
+			{#if pipeline?.summary?.tokenUsage?.length}
+				<details class="mt-3 text-[11px]">
+					<summary class="cursor-pointer select-none text-muted-foreground">
+						Token usage by call ({pipeline.summary.tokenUsage.length})
+					</summary>
+					<table class="mt-2 w-full text-left text-[10px]">
+						<thead class="text-muted-foreground">
+							<tr>
+								<th class="py-1 pr-2 font-medium">Stage</th>
+								<th class="py-1 pr-2 font-medium">Model</th>
+								<th class="py-1 pr-2 text-right font-medium">Prompt</th>
+								<th class="py-1 pr-2 text-right font-medium">Completion</th>
+								<th class="py-1 text-right font-medium">Total</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each pipeline.summary.tokenUsage as u}
+								<tr class="border-t border-border/60">
+									<td class="py-1 pr-2 font-mono">{u.stage}</td>
+									<td class="py-1 pr-2 font-mono">{u.model}</td>
+									<td class="py-1 pr-2 text-right font-mono">{u.promptTokens}</td>
+									<td class="py-1 pr-2 text-right font-mono">{u.completionTokens}</td>
+									<td class="py-1 text-right font-mono">{u.totalTokens}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</details>
+			{/if}
+
 			{#if visualError && !message}
-				<Alert variant="destructive" class="text-xs">{visualError}</Alert>
+				<Alert variant="destructive" class="mt-2 text-xs">{visualError}</Alert>
+			{/if}
+			{#if !pipelineLoading && !pipeline?.hasPipeline && !visualError}
+				<p class="text-[11px] text-muted-foreground">
+					No automated visual production exists for this project yet. Click
+					<strong>Generate Visual Production</strong> to plan scenes, source verified photos, render designed
+					motion graphics, and compose the final MP4.
+				</p>
 			{/if}
 		</div>
 
@@ -1363,6 +1611,9 @@
 								<Badge variant={staleRender ? 'warning' : 'success'}>
 									{staleRender ? 'Stale render' : 'Rendered'}
 								</Badge>
+								{#if status?.outputSource === 'visual-pipeline'}
+									<Badge variant="info">Automated visual pipeline output</Badge>
+								{/if}
 								{#if videoLocked}
 									<Badge variant="success">Video Ready · Publish unlocked</Badge>
 								{:else}

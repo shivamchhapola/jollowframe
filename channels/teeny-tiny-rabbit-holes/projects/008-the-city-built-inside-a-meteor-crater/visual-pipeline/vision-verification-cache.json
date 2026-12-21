@@ -1,0 +1,11 @@
+{
+  "v3:71ca80a392e4b935600f2890:a84deba1c28d5bdf07f2": {
+    "accepted": true,
+    "score": 85,
+    "description": "A large red-brick building with arched windows and decorative trim, identified as the People's Bank Building in Middlesboro, Kentucky. The building has a prominent 'HOME' sign and a banner for 'WRIL-FM The One.' There is a UPS drop box and a traffic light in front of the building, and a small park with a fountain across the street.",
+    "issues": [],
+    "reason": "The image is a clear, ground-level photograph of a recognizable building in Middlesboro, Kentucky, which matches the visual brief and video topic.",
+    "matchLevel": "exact",
+    "modelUsed": "command-a-vision-07-2025"
+  }
+}

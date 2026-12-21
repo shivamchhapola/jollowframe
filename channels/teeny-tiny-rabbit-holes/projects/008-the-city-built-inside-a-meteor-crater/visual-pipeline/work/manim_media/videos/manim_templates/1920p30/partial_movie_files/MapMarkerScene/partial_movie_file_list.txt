@@ -1,0 +1,4 @@
+# This file records the segment order used by Manim.
+file 'file:D:/Jollowframe/channels/teeny-tiny-rabbit-holes/projects/008-the-city-built-inside-a-meteor-crater/visual-pipeline/work/manim_media/videos/manim_templates/1920p30/partial_movie_files/MapMarkerScene/uncached_00000.mp4'
+file 'file:D:/Jollowframe/channels/teeny-tiny-rabbit-holes/projects/008-the-city-built-inside-a-meteor-crater/visual-pipeline/work/manim_media/videos/manim_templates/1920p30/partial_movie_files/MapMarkerScene/uncached_00001.mp4'
+file 'file:D:/Jollowframe/channels/teeny-tiny-rabbit-holes/projects/008-the-city-built-inside-a-meteor-crater/visual-pipeline/work/manim_media/videos/manim_templates/1920p30/partial_movie_files/MapMarkerScene/uncached_00002.mp4'

@@ -1,0 +1,34 @@
+{
+  "provider": "internet-archive",
+  "query": "Nördlinger Ries satellite image",
+  "savedAt": "2026-12-20T21:10:44.626Z",
+  "candidates": [
+    {
+      "id": "internet-archive:ge_08554",
+      "provider": "internet-archive",
+      "title": "Ries Crater, Germany: Image of the Day",
+      "sourceWebsite": "https://archive.org",
+      "originalUrl": "https://archive.org/details/ge_08554",
+      "downloadUrl": "https://archive.org/services/img/ge_08554",
+      "creator": "NASA -- NASA Image Of The Day",
+      "license": "Public Domain",
+      "licenseUrl": null,
+      "attributionRequired": false,
+      "attributionText": "\"Ries Crater, Germany: Image of the Day\" by NASA -- NASA Image Of The Day via Internet Archive (Public Domain)",
+      "mediaType": "image",
+      "width": null,
+      "height": null,
+      "durationSec": null,
+      "searchQuery": "Nördlinger Ries satellite image",
+      "description": "Unlike Mauritania's earthobservatory.nasa.gov/Newsroom/NewImages/images.php3?img_id=17954 Tenoumer Crater or Australia's earthobservatory.nasa.gov/Newsroom/NewImages/images.php3?img_id=17937 Wolfe Creek Crater, Germany's Ries Crater (or Nördlinger Ries) is not easily discerned in space-based images. The crater's existence was probably just as subtle to the medieval Europeans who established a settlement inside it and unknowingly matched their 1-kilometer- (0.6-mile-) wide city to the likely diameter of the meteorite that formed the crater. The city's church of St. George is composed primarily ",
+      "relevanceScore": 0,
+      "licenseEvaluation": {
+        "allowed": true,
+        "normalizedLicense": "Public Domain",
+        "requiresAttribution": false,
+        "reason": "Public domain / CC0 license verified."
+      },
+      "localCachedPath": null
+    }
+  ]
+}

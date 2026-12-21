@@ -1,0 +1,47 @@
+[
+  {
+    "word": "It\u2019s",
+    "start": 0.11,
+    "end": 0.19
+  },
+  {
+    "word": "a",
+    "start": 0.19,
+    "end": 0.25
+  },
+  {
+    "word": "25-kilometer-wide",
+    "start": 0.25,
+    "end": 1.39
+  },
+  {
+    "word": "hole",
+    "start": 1.55,
+    "end": 1.85
+  },
+  {
+    "word": "from",
+    "start": 1.85,
+    "end": 2.17
+  },
+  {
+    "word": "15",
+    "start": 2.17,
+    "end": 2.65
+  },
+  {
+    "word": "million",
+    "start": 2.65,
+    "end": 2.99
+  },
+  {
+    "word": "years",
+    "start": 2.99,
+    "end": 3.33
+  },
+  {
+    "word": "ago",
+    "start": 3.33,
+    "end": 3.61
+  }
+]

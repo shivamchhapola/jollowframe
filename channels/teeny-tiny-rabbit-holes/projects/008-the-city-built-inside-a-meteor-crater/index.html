@@ -1,0 +1,425 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="42.645" data-safe-zone="shorts" data-words="assets/words.json">
+<head>
+  <style>
+    :root {
+      --bg: #f3eee4;
+      --surface: #fffaf0;
+      --ink: #1b1a17;
+      --accent: #c2410c;
+      --secondary: #1e40af;
+      --danger: #b91c1c;
+      --display-font: 'Playfair Display', serif;
+      --body-font: 'Inter', sans-serif;
+      --mono-font: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body-font);
+      overflow: hidden;
+      width: 1080px; height: 1920px;
+    }
+    .scene {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      padding: 160px 64px;
+    }
+    
+    /* Layout Zones */
+    .headline-block { position: absolute; top: 190px; left: 64px; right: 64px; height: 370px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-zone { position: absolute; top: 560px; left: 64px; right: 64px; height: 500px; display: flex; align-items: center; justify-content: center; }
+    .annotation-row { position: absolute; top: 1060px; left: 64px; right: 64px; height: 140px; display: flex; align-items: center; justify-content: space-around; }
+
+    h1 { font-family: var(--display-font); font-size: 110px; line-height: 1.1; margin: 0; font-weight: 900; letter-spacing: -0.02em; }
+    .eyebrow { font-family: var(--mono-font); font-size: 32px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 16px; }
+    .sub { font-size: 42px; line-height: 1.4; opacity: 0.8; margin-top: 20px; max-width: 800px; }
+    
+    .card { background: var(--surface); border: 2px solid var(--ink); padding: 20px 30px; border-radius: 4px; box-shadow: 8px 8px 0 var(--ink); }
+    .label { font-family: var(--mono-font); font-size: 28px; font-weight: 700; }
+    
+    /* Captions */
+    #captions { 
+      position: absolute; left: 64px; right: 64px; bottom: 410px; text-align: center;
+      font-family: var(--body-font); font-size: 78px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em;
+      z-index: 100; pointer-events: none;
+    }
+    #captions .cw { display: inline-block; margin: 0 0.12em; opacity: 0.4; transform: scale(0.95); }
+    #captions .cw.on { opacity: 1; color: var(--accent); transform: scale(1); }
+
+    /* SVG Elements */
+    svg { overflow: visible; }
+    .crater-path { fill: none; stroke: var(--ink); stroke-width: 6; stroke-dasharray: 2000; stroke-dashoffset: 2000; }
+    .dot { fill: var(--accent); }
+    .line-reveal { clip-path: inset(0 100% 0 0); }
+    
+    /* Scene Specifics */
+    #s6 .strata-layer { width: 100%; height: 60px; border-bottom: 2px solid rgba(0,0,0,0.1); }
+  </style>
+<style id="jollowframe-sequence-safety">
+.scene { opacity: 1; }
+.scene[data-jollowframe-hidden="true"] { visibility: hidden; }
+.scene:not([data-jollowframe-hidden="true"]){ visibility: visible; }
+</style>
+</head>
+<body>
+
+  <!-- Audio Tracks -->
+  <audio src="assets/narration.mp3" data-start="0"></audio>
+  <audio id="music" src="assets/music.mp3" data-volume="0.28" data-fade-in="0.2" data-fade-out="1" data-duck="0.25" loop></audio>
+  
+  <audio src="assets/sfx-impact.wav" data-start="2.2" data-duration="0.45" data-volume="0.8"></audio>
+  <audio src="assets/sfx-waterdrip.wav" data-start="9.11" data-duration="0.5" data-volume="0.7"></audio>
+  <audio src="assets/sfx-wind.wav" data-start="13.575" data-duration="0.6" data-volume="0.6"></audio>
+  <audio src="assets/sfx-icecrackle.wav" data-start="32.295" data-duration="0.7" data-volume="0.5"></audio>
+  <audio src="assets/sfx-breeze.wav" data-start="37.2" data-duration="0.6" data-volume="0.55"></audio>
+
+  <main id="scenes" data-sequence data-cuts="0 3.435 8.09 11.655 17.35 23.265 26.82 32.155 35.61 39.365" data-transition="push-left 0.35">
+    
+    <!-- Scene 1: Hook -->
+    <section class="scene" id="s1">
+      <div class="headline-block">
+        <div class="eyebrow line-reveal">Siberian Mystery</div>
+        <h1 class="line-reveal">Town inside a <span style="color:var(--accent)">scar</span></h1>
+      </div>
+      <div class="hero-zone">
+        <svg width="600" height="400" viewBox="0 0 600 400">
+          <ellipse class="crater-path" cx="300" cy="200" rx="280" ry="150" />
+          <ellipse class="crater-path" cx="300" cy="200" rx="220" ry="110" style="opacity:0.3; stroke-width:2" />
+          <circle class="dot" cx="450" cy="140" r="15" />
+          <g class="label-grp" opacity="0">
+            <rect x="475" y="125" width="120" height="40" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" />
+            <text x="485" y="153" font-family="var(--mono-font)" font-size="20" fill="var(--ink)">ZELENY</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Scene 2: Location -->
+    <section class="scene" id="s2">
+      <div class="headline-block">
+        <div class="eyebrow">The 1907 Impact</div>
+        <h1>Living on the <span style="color:var(--accent)">Rim</span></h1>
+      </div>
+      <div class="hero-zone">
+        <svg width="800" height="400" viewBox="0 0 800 400">
+          <path class="rim-line" d="M0,350 Q200,340 350,100 Q400,50 450,100 Q600,340 800,350" fill="none" stroke="var(--ink)" stroke-width="8" />
+          <g class="houses">
+            <rect class="house" x="330" y="80" width="30" height="30" fill="var(--accent)" stroke="var(--ink)" stroke-width="2" />
+            <rect class="house" x="370" y="60" width="25" height="25" fill="var(--accent)" stroke="var(--ink)" stroke-width="2" />
+            <rect class="house" x="410" y="85" width="35" height="35" fill="var(--accent)" stroke="var(--ink)" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+      <div class="annotation-row">
+        <div class="card label">Siberia, Russia</div>
+        <div class="card label">Elevated Edge</div>
+      </div>
+    </section>
+
+    <!-- Scene 3: Reservoir -->
+    <section class="scene" id="s3">
+      <div class="headline-block">
+        <div class="eyebrow">Hydrology</div>
+        <h1>Natural <span style="color:var(--secondary)">Reservoir</span></h1>
+      </div>
+      <div class="hero-zone">
+        <svg width="700" height="400" viewBox="0 0 700 400">
+          <path d="M50,100 Q350,450 650,100" fill="var(--surface)" stroke="var(--ink)" stroke-width="4" />
+          <path class="water-fill" d="M150,280 Q350,380 550,280 L550,350 Q350,450 150,350 Z" fill="var(--secondary)" opacity="0.4" />
+          <g class="rain-drops"></g>
+        </svg>
+      </div>
+      <div class="annotation-row">
+        <div class="card label">Catchment: 100%</div>
+      </div>
+    </section>
+
+    <!-- Scene 4: Climate -->
+    <section class="scene" id="s4">
+      <div class="headline-block">
+        <div class="eyebrow">Thermodynamics</div>
+        <h1>Climate <span style="color:var(--accent)">Moderator</span></h1>
+      </div>
+      <div class="hero-zone">
+        <svg width="800" height="400" viewBox="0 0 800 400">
+          <path class="air-arrow cold" d="M100,50 C100,300 400,350 400,350" fill="none" stroke="var(--secondary)" stroke-width="6" stroke-dasharray="15,10" />
+          <path class="air-arrow warm" d="M700,50 C700,300 400,350 400,350" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="15,10" />
+          <text x="80" y="40" font-family="var(--mono-font)" font-size="24" fill="var(--secondary)">COLD SINKS</text>
+          <text x="580" y="40" font-family="var(--mono-font)" font-size="24" fill="var(--accent)">WARM RISES</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Scene 5: Others -->
+    <section class="scene" id="s5">
+      <div class="headline-block">
+        <div class="eyebrow">Global Context</div>
+        <h1>The <span style="color:var(--accent)">Inhabited</span> Few</h1>
+      </div>
+      <div class="hero-zone">
+        <svg width="900" height="500" viewBox="0 0 900 500">
+          <path d="M100,250 L800,250 M450,100 L450,400" stroke="rgba(0,0,0,0.05)" stroke-width="2" />
+          <g class="pin" id="pin-ger">
+            <circle r="12" fill="var(--accent)" cx="400" cy="180" />
+            <text x="420" y="185" font-family="var(--mono-font)" font-size="22">Nördlingen</text>
+          </g>
+          <g class="pin" id="pin-usa">
+            <circle r="12" fill="var(--accent)" cx="200" cy="220" />
+            <text x="220" y="225" font-family="var(--mono-font)" font-size="22">Middlesboro</text>
+          </g>
+          <g class="pin" id="pin-sib">
+            <circle r="15" fill="var(--secondary)" cx="700" cy="150" />
+            <text x="720" y="155" font-family="var(--mono-font)" font-size="22" font-weight="bold">Zeleny</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Scene 6: Museum -->
+    <section class="scene" id="s6">
+      <div class="headline-block">
+        <div class="eyebrow">Geology</div>
+        <h1>Living <span style="color:var(--accent)">Museum</span></h1>
+      </div>
+      <div class="hero-zone" style="flex-direction:column; gap:4px; align-items:stretch;">
+        <div class="strata-layer" style="background:#d9d2c5"></div>
+        <div class="strata-layer" style="background:#c9c2b5"></div>
+        <div class="strata-layer" style="background:#b9b2a5"></div>
+        <div class="strata-layer" style="background:#a9a295">
+           <svg width="100" height="40" style="margin-left:200px"><path d="M10,20 Q30,5 50,20 T90,20" fill="none" stroke="var(--ink)" opacity="0.3" /></svg>
+        </div>
+        <div class="strata-layer" style="background:#999285"></div>
+      </div>
+      <div class="annotation-row">
+        <div class="card label">Exposed Strata</div>
+      </div>
+    </section>
+
+    <!-- Scene 7: Research -->
+    <section class="scene" id="s7">
+      <div class="headline-block">
+        <div class="eyebrow">Science</div>
+        <h1>Data in the <span style="color:var(--secondary)">Bowl</span></h1>
+      </div>
+      <div class="hero-zone">
+        <svg width="800" height="400" viewBox="0 0 800 400">
+          <rect x="100" y="300" width="60" height="0" fill="var(--accent)" class="bar" />
+          <rect x="200" y="300" width="60" height="0" fill="var(--secondary)" class="bar" />
+          <rect x="300" y="300" width="60" height="0" fill="var(--accent)" class="bar" />
+          <path d="M450,100 L750,100 L750,300 L450,300 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" />
+          <path class="graph-line" d="M460,280 L500,220 L550,250 L600,150 L650,180 L740,120" fill="none" stroke="var(--accent)" stroke-width="4" />
+        </svg>
+      </div>
+      <div class="annotation-row">
+        <div class="card label">Soil Analysis</div>
+        <div class="card label">Water Quality</div>
+      </div>
+    </section>
+
+    <!-- Scene 8: Winter -->
+    <section class="scene" id="s8">
+      <div class="headline-block">
+        <div class="eyebrow">Seasonal Shift</div>
+        <h1>Winter <span style="color:var(--secondary)">Heat</span></h1>
+      </div>
+      <div class="hero-zone">
+        <div style="position:relative; width:600px; height:400px; background:linear-gradient(to bottom, #fff, #e0e0e0); border-radius:200px 200px 20px 20px; overflow:hidden; border:4px solid var(--ink);">
+          <div class="heat-glow" style="position:absolute; bottom:-50px; left:50%; transform:translateX(-50%); width:400px; height:300px; background:radial-gradient(circle, var(--accent) 0%, transparent 70%); opacity:0.6;"></div>
+          <div style="position:absolute; top:20px; width:100%; text-align:center; font-family:var(--mono-font); font-size:24px;">FROST PROTECTION</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 9: Summer -->
+    <section class="scene" id="s9">
+      <div class="headline-block">
+        <div class="eyebrow">Seasonal Shift</div>
+        <h1>Summer <span style="color:var(--accent)">Breezes</span></h1>
+      </div>
+      <div class="hero-zone">
+        <svg width="800" height="400" viewBox="0 0 800 400">
+          <g class="tree" transform="translate(150, 350)">
+            <rect x="-5" y="-60" width="10" height="60" fill="#5d4037" />
+            <circle cx="0" cy="-80" r="40" fill="#2e7d32" />
+          </g>
+          <g class="tree" transform="translate(650, 350)">
+            <rect x="-5" y="-60" width="10" height="60" fill="#5d4037" />
+            <circle cx="0" cy="-80" r="45" fill="#2e7d32" />
+          </g>
+          <path class="breeze-line" d="M0,150 Q400,100 800,150" fill="none" stroke="var(--secondary)" stroke-width="2" opacity="0.3" stroke-dasharray="100,50" />
+          <path class="breeze-line" d="M0,200 Q400,150 800,200" fill="none" stroke="var(--secondary)" stroke-width="2" opacity="0.3" stroke-dasharray="80,40" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Scene 10: Closing -->
+    <section class="scene" id="s10">
+      <div class="headline-block">
+        <h1 style="text-align:center; font-size:90px;">The Choice is <span style="color:var(--accent)">Yours</span></h1>
+      </div>
+      <div class="hero-zone" style="gap:0; border:4px solid var(--ink); padding:0; overflow:hidden;">
+        <div style="flex:1; height:100%; background:var(--surface); display:flex; align-items:center; justify-content:center; border-right:2px solid var(--ink);">
+          <div style="text-align:center;">
+            <div style="font-size:80px;">🏙️</div>
+            <div class="label" style="margin-top:20px;">FLAT SKYLINE</div>
+          </div>
+        </div>
+        <div style="flex:1; height:100%; background:var(--bg); display:flex; align-items:center; justify-content:center; border-left:2px solid var(--ink);">
+          <div style="text-align:center;">
+            <div style="font-size:80px;">☄️</div>
+            <div class="label" style="margin-top:20px;">CRATER VIEW</div>
+          </div>
+        </div>
+      </div>
+      <div class="annotation-row">
+        <div class="card label" style="background:var(--accent); color:white; border-color:var(--accent);">Would you live here?</div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="captions" data-check="pace-ignore"></div>
+
+  <script>
+    // --- Captions Logic ---
+    const CAP_MAX = 4;
+    let capChunks = [];
+    gm.wait(fetch('assets/words.json').then(r => r.json()).then(words => {
+      let cur = [];
+      for (const w of words) {
+        const prev = cur[cur.length - 1];
+        if (cur.length && (cur.length >= CAP_MAX || (prev && prev.lineId !== w.lineId))) {
+          capChunks.push(cur); cur = [];
+        }
+        cur.push(w);
+      }
+      if (cur.length) capChunks.push(cur);
+    }));
+
+    gm.onFrame((t) => {
+      const el = document.getElementById('captions');
+      let active = null;
+      for (const chunk of capChunks) {
+        if (t >= chunk[0].start - 0.05 && t < chunk[chunk.length - 1].end + 0.1) {
+          active = chunk; break;
+        }
+      }
+      if (!active) { el.innerHTML = ''; return; }
+      el.innerHTML = active.map(w => {
+        const on = t >= w.start - 0.05 && t < w.end + 0.05;
+        return `<span class="cw ${on ? 'on' : ''}">${w.word}</span>`;
+      }).join(' ');
+
+      // Music Silence Drop (23.015 - 23.865)
+      const music = document.getElementById('music');
+      if (t >= 23.015 && t <= 23.865) {
+        music.volume = 0.08;
+      } else {
+        music.volume = 0.28;
+      }
+    });
+
+    // --- Scene Timelines ---
+    
+    // S1
+    gm.timeline('#s1')
+      .to('#s1 .line-reveal', { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'expo.out', stagger: 0.2 }, 0.2)
+      .to('#s1 .crater-path', { strokeDashoffset: 0, duration: 1.5, ease: 'power2.out' }, 0.5)
+      .from('#s1 .dot', { scale: 0, duration: 0.5, ease: 'back.out(2)' }, 1.8)
+      .to('#s1 .label-grp', { opacity: 1, y: -10, duration: 0.6 }, 2.0)
+      .to('#s1 .dot', { scale: 1.2, repeat: -1, yoyo: true, duration: 0.8 }, 2.2);
+
+    // S2
+    gm.timeline('#s2')
+      .from('#s2 .rim-line', { drawSVG: 0, duration: 1.2, ease: 'power2.out' }, 0.2)
+      .from('#s2 .house', { scale: 0, opacity: 0, stagger: 0.1, duration: 0.6, ease: 'back.out' }, 0.8)
+      .from('#s2 .card', { y: 40, opacity: 0, stagger: 0.2, duration: 0.8 }, 1.2)
+      .to('#s2 .houses', { y: -5, repeat: -1, yoyo: true, duration: 2, ease: 'sine.inOut' }, 0);
+
+    // S3
+    const s3tl = gm.timeline('#s3');
+    s3tl.from('#s3 .water-fill', { scaleY: 0, transformOrigin: 'bottom', duration: 2, ease: 'sine.inOut' }, 0.5);
+    for(let i=0; i<15; i++) {
+      const x = 150 + Math.random() * 400;
+      const d = 0.5 + Math.random() * 2;
+      s3tl.fromTo(gm.create('circle', '#s3 .rain-drops', { cx: x, cy: 0, r: 3, fill: 'var(--secondary)' }), 
+        { cy: 0, opacity: 1 }, { cy: 300, opacity: 0, duration: 0.8, ease: 'power1.in', repeat: -1 }, d);
+    }
+
+    // S4
+    gm.timeline('#s4')
+      .from('#s4 .air-arrow', { strokeDashoffset: 100, duration: 1, stagger: 0.3 }, 0.2)
+      .to('#s4 .air-arrow', { strokeDashoffset: -100, duration: 2, repeat: -1, ease: 'linear' }, 1.2);
+
+    // S5
+    gm.timeline('#s5')
+      .from('#s5 .pin', { scale: 0, opacity: 0, stagger: 0.4, duration: 0.6, ease: 'back.out' }, 0.3)
+      .to('#s5 .pin circle', { r: '+=3', repeat: -1, yoyo: true, duration: 1, ease: 'sine.inOut' }, 1);
+
+    // S6
+    gm.timeline('#s6')
+      .from('#s6 .strata-layer', { x: -1080, stagger: 0.1, duration: 0.8, ease: 'expo.out' }, 0.2)
+      .to('#s6 .hero-zone', { y: -20, repeat: -1, yoyo: true, duration: 3, ease: 'sine.inOut' }, 0);
+
+    // S7
+    gm.timeline('#s7')
+      .to('#s7 .bar', { height: (i) => [180, 240, 150][i], duration: 1, stagger: 0.2, ease: 'expo.out' }, 0.5)
+      .from('#s7 .graph-line', { pathLength: 0, duration: 1.5, ease: 'power2.out' }, 1.2)
+      .to('#s7 .bar', { scaleY: 1.05, repeat: -1, yoyo: true, duration: 1.5, ease: 'sine.inOut' }, 1.5);
+
+    // S8
+    gm.timeline('#s8')
+      .from('#s8 .hero-zone', { scale: 0.9, opacity: 0, duration: 1 }, 0.2)
+      .to('#s8 .heat-glow', { opacity: 0.3, scale: 1.2, repeat: -1, yoyo: true, duration: 2 }, 0);
+
+    // S9
+    gm.timeline('#s9')
+      .to('#s9 .tree', { rotate: 3, transformOrigin: 'bottom', duration: 2, repeat: -1, yoyo: true, ease: 'sine.inOut' }, 0)
+      .fromTo('#s9 .breeze-line', { strokeDashoffset: 500 }, { strokeDashoffset: 0, duration: 3, repeat: -1, ease: 'linear' }, 0);
+
+    // S10
+    gm.timeline('#s10')
+      .from('#s10 .hero-zone', { width: 0, duration: 1, ease: 'expo.inOut' }, 0.2)
+      .to('#s10 .hero-zone div', { scale: 1.05, repeat: -1, yoyo: true, duration: 2, ease: 'sine.inOut' }, 1.2);
+
+  </script>
+<script id="jollowframe-sequence-safety">
+(() => {
+  const main = document.querySelector('main[data-sequence]');
+  if (!main) return;
+  const scenes = Array.from(main.querySelectorAll('.scene'));
+  if (!scenes.length) return;
+  const cuts = [0,3.435,8.09,11.655,17.35,23.265,26.82,32.155,35.61,39.365];
+  const duration = 42.645;
+  const activate = (t) => {
+    let active = 0;
+    for (let i = cuts.length - 1; i >= 0; i--) {
+      if (t >= cuts[i]) { active = i; break; }
+    }
+    if (active >= scenes.length) active = scenes.length - 1;
+    scenes.forEach((scene, i) => {
+      const on = i === active;
+      scene.dataset.jollowframeHidden = on ? 'false' : 'true';
+      scene.style.visibility = on ? 'visible' : 'hidden';
+      scene.style.pointerEvents = on ? 'auto' : 'none';
+      scene.style.zIndex = on ? '10' : '1';
+    });
+  };
+  activate(0);
+  if (window.gm && typeof window.gm.onFrame === 'function') {
+    gm.onFrame((t) => activate(Math.max(0, Math.min(duration, Number(t) || 0))));
+  } else {
+    let started = performance.now();
+    const tick = () => {
+      activate(Math.min(duration, (performance.now() - started) / 1000));
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

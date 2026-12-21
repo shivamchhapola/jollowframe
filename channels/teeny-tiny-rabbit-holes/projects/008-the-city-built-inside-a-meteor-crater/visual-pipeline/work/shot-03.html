@@ -1,0 +1,95 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="5.68">
+<head><meta charset="utf-8" />
+<style>
+
+  :root {
+    --bg: #f3eee4; --surface: #fffaf0; --ink: #1b1a17;
+    --accent: #c2410c; --secondary: #1e40af;
+    --display: 'Playfair Display', Georgia, serif; --body: Inter, system-ui, sans-serif; --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--body); }
+  #root { position: absolute; inset: 0; overflow: hidden; }
+  .paper {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(620px 620px at 88% 6%, rgba(194, 65, 12, 0.14), transparent 70%),
+      radial-gradient(680px 680px at 4% 98%, rgba(30, 64, 175, 0.12), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, rgba(27, 26, 23, 0.03) 100%);
+  }
+  .dots {
+    position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(rgba(27, 26, 23, 0.16) 1.5px, transparent 1.5px);
+    background-size: 36px 36px;
+  }
+  .vignette { position: absolute; inset: 0; box-shadow: inset 0 0 180px rgba(27, 26, 23, 0.08); pointer-events: none; }
+  .head { position: absolute; left: 64px; right: 64px; top: 152px; z-index: 6; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 16px;
+    font-family: var(--mono); font-size: 27px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+  }
+  .eyebrow i { display: block; width: 46px; height: 5px; border-radius: 3px; background: var(--accent); }
+  h1 {
+    margin-top: 22px; font-family: var(--display); font-weight: 900;
+    line-height: 1.02; letter-spacing: -.028em; color: var(--ink);
+  }
+  h1 em.focal { font-style: italic; color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .chip {
+    font-family: var(--mono); font-size: 24px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; padding: 11px 18px; border-radius: 999px;
+    background: var(--surface); border: 1.5px solid rgba(27, 26, 23, 0.2); color: var(--ink);
+    white-space: nowrap;
+  }
+  .foot {
+    position: absolute; left: 64px; right: 64px; top: 1344px; height: 40px; z-index: 8;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 22px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: rgba(27, 26, 23, 0.55);
+  }
+  .foot .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 10px; vertical-align: middle; }
+  .stage { position: absolute; left: 64px; right: 64px; top: 610px; height: 700px; z-index: 3; transform-origin: 50% 50%; }
+  .bgrings { position: absolute; left: -30px; top: -10px; width: 1020px; height: 720px; z-index: 0; overflow: visible; }
+  .spin { transform-origin: 450px 350px; animation: spin 17.68s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .credit-pill {
+    position: absolute; right: 26px; top: 622px; z-index: 7;
+    font-family: var(--mono); font-size: 21px; font-weight: 600; letter-spacing: .04em;
+    padding: 9px 15px; border-radius: 999px; background: rgba(27, 26, 23, 0.72); color: #fff;
+    max-width: 720px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+.topband { position: absolute; left: 0; right: 0; top: 0; height: 596px; background: var(--bg); z-index: 5; overflow: hidden; }
+.topband:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--accent); }
+.photo { position: absolute; left: 0; right: 0; top: 596px; bottom: 0; overflow: hidden; background: #101012; }
+.photo img { position: absolute; left: -3%; top: -3%; width: 106%; height: 106%; object-fit: cover; will-change: transform; }
+.photo .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27, 26, 23, 0) 0%, rgba(27, 26, 23, 0) 58%, rgba(10, 10, 12, 0.78) 100%); }
+.foot { color: rgba(255,255,255,.9); text-shadow: 0 2px 12px rgba(0,0,0,.55); }
+.foot .dot { background: var(--accent); }
+</style></head>
+<body>
+<main id="root">
+  <div class="topband"><div class="paper"></div><div class="dots"></div></div>
+  <header class="head">
+    <div class="eyebrow"><i></i>ACROSS THE ATLANTIC</div>
+    <h1 style="font-size:112px"><em class="focal">Middlesboro</em>, Kentucky</h1>
+    <div class="chips"><span class="chip">Middlesboro, Kentucky</span><span class="chip">Verified Crater</span><span class="chip">Only City</span></div>
+  </header>
+  <div class="photo"><img src="shot-03-asset.jpg" alt="" /><div class="shade"></div></div>
+  <div class="credit-pill">Photo: Nyttend</div>
+  <footer class="foot"><span><span class="dot"></span>Teeny Tiny Rabbit Holes</span><span>VERIFIED PHOTOGRAPH</span></footer>
+</main>
+<script>
+  const D = 5.68;
+  gm.timeline('#root')
+    .from('.paper', { opacity: 0, duration: .5, ease: 'sine.out' }, 0)
+    .from('.eyebrow', { opacity: 0, y: 16, duration: .5, ease: 'expo.out' }, .06)
+    .from('h1', { opacity: 0, y: 44, filter: 'blur(8px)', duration: .75, ease: 'expo.out' }, .14)
+    .from('.chip', { opacity: 0, y: 18, scale: .92, duration: .5, ease: 'back.out(1.5)', stagger: .08 }, .42)
+    .from('.photo', { opacity: 0, scale: 1.03, duration: .6, ease: 'sine.out' }, 0)
+    .fromTo('.photo img', { scale: 1.07, x: 0, y: 0 }, { scale: 1.16, x: -18, y: -22, duration: D, ease: 'sine.inOut' }, 0)
+    .from('.credit-pill', { opacity: 0, y: -12, duration: .5, ease: 'expo.out' }, .55)
+    .from('.foot', { opacity: 0, duration: .6, ease: 'sine.out' }, .7);
+</script>
+</body></html>
